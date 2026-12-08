@@ -81,7 +81,7 @@ html.lock{overflow:hidden}
   <button class="ai" data-go="controls">CONTROLS</button>
  </nav>
  <p class="tiny">↑ ↓ CHOOSE · ENTER SELECT</p></div>
- <div class="hcoin" id="hCoin"></div><div class="hver">VERSION 12.7-G</div></div>
+ <div class="hcoin" id="hCoin"></div><div class="hver">VERSION 12.7-H</div></div>
 <header class="top"><h1>Fusion <b>Bowl</b></h1><nav><a href="#play">Play</a><a href="#packs">Packs</a><a href="#me">Create Player</a><a href="#locker">Customize</a><a href="#lab">Player Lab</a><a href="#team">My Players</a><a href="#teams">My Teams</a><a href="#book">Collection</a><a href="#controls">Controls</a></nav></header>
 
 <style>
@@ -172,7 +172,7 @@ html.lock{overflow:hidden}
     <div class="mgrp"><h3>On this computer</h3><div class="diffrow"><span>CPU difficulty</span><div class="seg" id="diffSeg"></div></div><div class="modes"><button class="btn hot" id="goCpu">1P vs CPU</button><button class="btn" id="goLocal">2P same keyboard</button><button class="btn" id="goTut">Tutorial</button></div><button class="btn hot" id="poBtn"></button><p class="trophies" id="trophies"></p></div>
     <div class="mgrp"><h3>Online with a friend</h3><p class="mnote">One player hosts and reads out the 4-letter code. The other types it in and joins.</p>
     <details class="hsd"><summary>Host settings: 5 on 5, 4 quarters of 3 min</summary><div class="hostset"><label>Players per side<select id="hsSize"><option value="5">5 on 5</option><option value="7">7 on 7</option></select></label><label>Quarter length<select id="hsQL"><option value="60">1 min</option><option value="120">2 min</option><option value="180" selected>3 min</option><option value="300">5 min</option></select></label><label>Quarters<select id="hsQ"><option value="2">2</option><option value="4" selected>4</option></select></label><label>Pass-rush wall<select id="hsWall"><option value="1">On</option><option value="0">Off</option></select></label></div></details><div class="online"><button class="btn" id="goHost">Host online</button><input id="code" maxlength="4" placeholder="CODE" aria-label="Room code"><button class="btn" id="goJoin">Join</button></div></div>
-    <p class="status" id="status" role="status"></p><p class="mver">Game version 12.7-G</p>
+    <p class="status" id="status" role="status"></p><p class="mver">Game version 12.7-H</p>
    </div>
   </div>
   <div class="ov" id="final" hidden><div class="final"><h2 id="fbig"></h2><p id="fsmall"></p><div id="fpo"></div><div id="fstats"></div><div class="row"><button class="btn hot" id="again">Rematch</button><button class="btn" id="tomenu">Main menu</button></div></div></div>
@@ -564,7 +564,7 @@ const COM={snap:[[0,'{p} under center. Here we go.','Let\'s see what they dial u
 const CPRI={td:10,final:9,int:9,half:8,fg:7,nofg:7,slam:7,sack:7,two:6,brk:6,spin:5,juke:5,broke:5,hit:5,catch:3,first:3,punt:3,x:2,tb:2,inc:2,dive:2,ko:1,snap:0};
 const ANN=['CHUCK','SAL'];
 function say(k,e){if(!M||M.tut!=null||!COM[k])return;const pr=CPRI[k]|0;if(M.cmP&&(CPRI[M.cmP.k]|0)>pr)return;const L=COM[k],[w,a,b]=L[(rnd()*L.length)|0],nm=e&&e.p?pname(e.p):'he';M.cmP={k,w,a:a.replace('{p}',nm),b:b.replace('{p}',nm)}}
-function talkFlush(){const P=M.cmP;M.cmP=null;if(!P)return;M.cmN=(M.cmN|0)+1;const must=['td','final','half'].includes(P.k);if(!must&&M.cmN<3)return;M.cmN=0;M.cm={id:(M.cm?M.cm.id:0)+1,w:P.w,a:P.a,b:P.b}}
+function talkFlush(){const P=M.cmP;M.cmP=null;if(!P)return;M.cmN=(M.cmN|0)+1;if((CPRI[P.k]|0)<5)return;M.cmN=0;M.cm={id:(M.cm?M.cm.id:0)+1,w:P.w,a:P.a,b:P.b}}
 function pop(e,txt,c){if(!M.pops)M.pops=[];M.pops.push({x:e.x,z:e.z,t:0,txt,c:c|0});if(M.pops.length>6)M.pops.shift()}
 function buildEnts(){const o=M.poss,d=1-o,L=M.los;M.E=[];const TL=tutLesson(),TR=TL?TUT_ROLES[TL]:(M.size===7?null:SIZE5);
  OR.forEach((r,i)=>{if(TR&&!TR.o.includes(r))return;const f=FO[r];M.E.push(mk(M.lu[o][i],o,true,r,f[0],clamp(L+f[1],-8,108),o*14+i))});
@@ -1003,12 +1003,12 @@ function standPix(h,u,WB,far){let c;if(h<WB){const seg=((Math.floor((u+200)/10)%
  const ui=Math.floor(u*1.6),fu=u*1.6-ui,hh=(h-WB)*1.6,hi=Math.floor(hh),fh=hh-hi;if(fh<.14&&!far)return[138,138,156];const hs=(Math.imul(ui,73856093)^Math.imul(hi,19349663))>>>0;
  if(hs%100<12||(!far&&(fu<.12||fu>.88)))return[110,110,128];if(fh>.62)return fh>.86?[42,26,16]:FSK[hs%5];return FANP[(hs>>>3)%FANP.length]}
 function bleachers(){const D=wimg.data;D.fill(0);const WH=13,WB=1.6,bf=0,TT=performance.now()/1000,bob=()=>0;
- {const ZW=SG>0?113:-13,dW=(ZW-cZ)*SG;if(dW>2){const yb=Math.min(CH-1,Math.floor(HZ+cH*FOC/dW)),yt=Math.max(0,Math.ceil(HZ+(cH-7)*FOC/dW)),fog=clamp((dW-30)/150,0,.38);
-  for(let y=yt;y<=yb;y++){const h=cH-(y-HZ)*dW/FOC;for(let sx=0;sx<CW;sx++){const wx=cXw-SG*(sx-CW/2)*dW/FOC;if(Math.abs(wx)>33)continue;const c=standPix(h-bob(wx,h),wx,WB,dW>40),i=(y*CW+sx)*4;D[i]=c[0]+(190-c[0])*fog;D[i+1]=c[1]+(220-c[1])*fog;D[i+2]=c[2]+(245-c[2])*fog;D[i+3]=255}}}}
+ {const ZW=SG>0?113:-13,dW=(ZW-cZ)*SG;if(dW>2){const yb=Math.min(CH-1,Math.floor(HZ+cH*FOC/dW)),yt=Math.max(0,Math.ceil(HZ+(cH-10)*FOC/dW)),fog=clamp((dW-30)/150,0,.38);
+  for(let y=yt;y<=yb;y++){const h=cH-(y-HZ)*dW/FOC;for(let sx=0;sx<CW;sx++){const wx=cXw-SG*(sx-CW/2)*dW/FOC;if(Math.abs(wx)>33)continue;const hb=h-bob(wx,h),c=standPix(hb<WB?hb:WB+(hb-WB)*.45,wx*.45,WB,false),i=(y*CW+sx)*4;D[i]=c[0]+(190-c[0])*fog;D[i+1]=c[1]+(220-c[1])*fog;D[i+2]=c[2]+(245-c[2])*fog;D[i+3]=255}}}}
  for(const XW of[-33,33])for(let sx=0;sx<CW;sx++){const den=sx-CW/2+.5,d=SG*(cXw-XW)*FOC/den;if(!(d>1.2&&d<170))continue;
   const yb=Math.min(CH-1,Math.floor(HZ+cH*FOC/d)),yt=Math.max(0,Math.ceil(HZ+(cH-WH)*FOC/d));if(yt>yb)continue;const ZE=SG>0?113:-13;if((cZ+SG*d-ZE)*SG>0)continue;
   const wz=cZ+SG*d,fog=clamp((d-35)/160,0,.4);
-  for(let y=yt;y<=yb;y++){const h=cH-(y-HZ)*d/FOC,c=standPix(h-bob(wz,h),wz,WB,d>38);
+  for(let y=yt;y<=yb;y++){const h=cH-(y-HZ)*d/FOC,hb=h-bob(wz,h),c=d>38?standPix(hb<WB?hb:WB+(hb-WB)*.5,wz*.5,WB,false):standPix(hb,wz,WB,false);
    const i=(y*CW+sx)*4;D[i]=c[0]+(190-c[0])*fog;D[i+1]=c[1]+(220-c[1])*fog;D[i+2]=c[2]+(245-c[2])*fog;D[i+3]=255}}
  wcx.putImageData(wimg,0,0);cx.drawImage(wc,0,0)}
 function txt(t,x,y,c='#fff',sz=8){cx.font=sz+'px '+PF;cx.textAlign='center';cx.textBaseline='middle';cx.fillStyle='#000';cx.fillText(t,x+1,y+1);cx.fillStyle=c;cx.fillText(t,x,y)}
@@ -1198,7 +1198,7 @@ let commL=[],commI=0,commHold=0;
 function commShowLine(now){const L=commL[commI];commT=now;commFull=L[1];commN=0;commW=L[0];const el=$('#comm');el.classList.toggle('s',commW===1);$('#commW').textContent=ANN[commW];$('#commT').textContent='';$('#cav0').className='cav '+(commW===0?'talk':'quiet');$('#cav1').className='cav '+(commW===1?'talk':'quiet')}
 function commUI(V){const el=$('#comm'),now=performance.now()/1000;
  if(V&&V.cm&&V.cm[0]!==commId&&!REP){commId=V.cm[0];const w=V.cm[1];commL=[[w,V.cm[2]]];if(V.cm[3])commL.push([1-w,V.cm[3]]);commI=0;commHold=0;el.hidden=false;el.classList.remove('out');el.style.animation='none';void el.offsetWidth;el.style.animation='';drawAnn('cav0',0,0);drawAnn('cav1',1,0);commShowLine(now+.35)}
- if(el.hidden)return;
+ if(!V||V.ph==='select'&&el.hidden){el.hidden=true;return}if(el.hidden)return;
  if(commN<commFull.length){const want=Math.max(0,Math.min(commFull.length,Math.floor((now-commT)*34)));while(commN<want){commN++;const ch=commFull[commN-1];if(commN%2===0&&ch!==' ')blip(commW)}$('#commT').textContent=commFull.slice(0,commN)+(commN<commFull.length?'_':'');drawAnn('cav'+commW,commW,commN<commFull.length&&Math.floor(now*9)%3!==0);if(commN>=commFull.length)commHold=now}
  else if(commI<commL.length-1){if(now-commHold>1.1){commI++;commShowLine(now)}}
  else if(!el.classList.contains('out')&&now-commHold>2.6){el.classList.add('out');commHold=now}
