@@ -81,7 +81,7 @@ html.lock{overflow:hidden}
   <button class="ai" data-go="controls">CONTROLS</button>
  </nav>
  <p class="tiny">↑ ↓ CHOOSE · ENTER SELECT</p></div>
- <div class="hcoin" id="hCoin"></div><div class="hver">VERSION 12.7-B</div></div>
+ <div class="hcoin" id="hCoin"></div><div class="hver">VERSION 12.7-C</div></div>
 <header class="top"><h1>Fusion <b>Bowl</b></h1><nav><a href="#play">Play</a><a href="#packs">Packs</a><a href="#me">Create Player</a><a href="#locker">Customize</a><a href="#lab">Player Lab</a><a href="#team">My Players</a><a href="#teams">My Teams</a><a href="#book">Collection</a><a href="#controls">Controls</a></nav></header>
 
 <style>
@@ -124,7 +124,9 @@ html.lock{overflow:hidden}
 .online input{width:120px;text-transform:uppercase;letter-spacing:.2em;text-align:center}
 .status{min-height:24px;margin:10px 0 0;color:var(--gold)}
 .hver{position:absolute;right:10px;bottom:8px;font:8px "Press Start 2P",monospace;color:rgba(255,255,255,.6);text-shadow:1px 1px 0 #000;z-index:3}.mver{font:8px "Press Start 2P",monospace;color:var(--mute);margin:10px 0 0}
-.comm{position:absolute;left:12px;bottom:12px;max-width:min(520px,60%);background:rgba(10,10,18,.85);border:3px solid var(--gold);padding:8px 10px;font:10px/1.7 "Press Start 2P",monospace;color:#fff;z-index:4;pointer-events:none;animation:commin .25s ease-out}.comm b{color:var(--gold);font-weight:400;margin-right:8px}.comm.s b{color:#7cd8ff}.comm.s{border-color:#7cd8ff}@keyframes commin{from{transform:translateY(10px);opacity:0}}
+.comm{position:absolute;left:8px;top:clamp(38px,6vw,52px);width:min(430px,58%);display:flex;gap:8px;align-items:flex-start;background:rgba(10,10,18,.92);border:3px solid var(--gold);box-shadow:4px 4px 0 #000;padding:7px 9px;font:10px/1.7 "Press Start 2P",monospace;color:#fff;z-index:4;pointer-events:none;animation:commin .3s cubic-bezier(.2,1.4,.4,1)}.comm div{display:grid;gap:2px}.comm b{color:var(--gold);font-weight:400;font-size:8px}.comm.s b{color:#7cd8ff}.comm.s{border-color:#7cd8ff}@keyframes commin{from{transform:scale(.6) translateX(-30px);opacity:0}}
+.cav{flex:none;width:28px;height:28px;background:#f0c8a0;border:2px solid #000;position:relative;box-shadow:inset 0 9px 0 #4a3020}.cav::before,.cav::after{content:'';position:absolute;top:13px;width:4px;height:4px;background:#000}.cav::before{left:6px}.cav::after{right:6px}.comm.s .cav{background:#c08860;box-shadow:inset 0 7px 0 #1a1a1a}
+.comm i.cav{font-style:normal}
 .replay{position:absolute;inset:0;pointer-events:none;z-index:3}
 .kready{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(460px,86%);background:#16161f;border:4px solid var(--gold);box-shadow:6px 6px 0 #000;padding:16px 18px;text-align:center;z-index:5}.kready h3{font:14px "Press Start 2P",monospace;color:var(--gold);margin:0 0 10px}.kready p{font-size:10px;line-height:1.8;margin:0 0 14px;color:#fff}
 .pick.solo{grid-template-columns:1fr}.pick{position:absolute;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:8px;padding:8px 10px;background:rgba(0,0,0,.86);border-top:3px solid #fff;max-height:46%;overflow:auto}
@@ -146,10 +148,10 @@ html.lock{overflow:hidden}
  <div class="stage" id="stage" tabindex="0" aria-label="8-bit football game">
   <canvas id="view" width="320" height="180"></canvas>
   <div class="bug" id="bug" hidden></div>
-  <div class="tools" id="tools" hidden><button class="btn" id="mute">Sound on</button><button class="btn" id="voiceBtn">Voice on</button><button class="btn" id="fullBtn">Full screen</button><button class="btn" id="forfeit">Forfeit</button><button class="btn" id="quit">Menu</button></div>
+  <div class="tools" id="tools" hidden><button class="btn" id="mute">Sound on</button><button class="btn" id="fullBtn">Full screen</button><button class="btn" id="forfeit">Forfeit</button><button class="btn" id="quit">Menu</button></div>
   <div class="banner" id="banner" hidden><h2 id="bbig"></h2><p id="bsmall"></p></div>
   <div class="hint" id="hint" hidden></div>
-  <div class="comm" id="comm" hidden><b id="commW"></b><span id="commT"></span></div>
+  <div class="comm" id="comm" hidden><i class="cav"></i><div><b id="commW"></b><span id="commT"></span></div></div>
   <div class="tut" id="tut" hidden><div class="tuthd"><b id="tutH">TUTORIAL</b><small id="tutN"></small></div><p id="tutTxt"></p><button class="btn hot" id="tutGo">ENTER ▶</button></div>
   <div class="pick" id="pick" hidden></div>
   <div class="kready" id="patc" hidden><h3>EXTRA POINT</h3><p id="patP">Kick it for 1 easy point, or run one more play from the 2-yard line for 2 points.</p><div class="row" style="justify-content:center;gap:10px"><button class="btn hot" id="patK">Kick for 1</button><button class="btn" id="pat2">Go for 2</button></div></div>
@@ -166,7 +168,7 @@ html.lock{overflow:hidden}
     <div class="mgrp"><h3>On this computer</h3><div class="diffrow"><span>CPU difficulty</span><div class="seg" id="diffSeg"></div></div><div class="modes"><button class="btn hot" id="goCpu">1P vs CPU</button><button class="btn" id="goLocal">2P same keyboard</button><button class="btn" id="goTut">Tutorial</button></div><button class="btn hot" id="poBtn"></button><p class="trophies" id="trophies"></p></div>
     <div class="mgrp"><h3>Online with a friend</h3><p class="mnote">One player hosts and reads out the 4-letter code. The other types it in and joins.</p>
     <details class="hsd"><summary>Host settings: 5 on 5, 4 quarters of 3 min</summary><div class="hostset"><label>Players per side<select id="hsSize"><option value="5">5 on 5</option><option value="7">7 on 7</option></select></label><label>Quarter length<select id="hsQL"><option value="60">1 min</option><option value="120">2 min</option><option value="180" selected>3 min</option><option value="300">5 min</option></select></label><label>Quarters<select id="hsQ"><option value="2">2</option><option value="4" selected>4</option></select></label><label>Pass-rush wall<select id="hsWall"><option value="1">On</option><option value="0">Off</option></select></label></div></details><div class="online"><button class="btn" id="goHost">Host online</button><input id="code" maxlength="4" placeholder="CODE" aria-label="Room code"><button class="btn" id="goJoin">Join</button></div></div>
-    <p class="status" id="status" role="status"></p><p class="mver">Game version 12.7-B</p>
+    <p class="status" id="status" role="status"></p><p class="mver">Game version 12.7-C</p>
    </div>
   </div>
   <div class="ov" id="final" hidden><div class="final"><h2 id="fbig"></h2><p id="fsmall"></p><div id="fpo"></div><div id="fstats"></div><div class="row"><button class="btn hot" id="again">Rematch</button><button class="btn" id="tomenu">Main menu</button></div></div></div>
@@ -1173,12 +1175,13 @@ function patUI(V,H){const el=$('#patc'),show=V&&V.ph==='pat';if(!show){if(!el.hi
  $('#patK').hidden=$('#pat2').hidden=!mine;$('#patK').textContent='Kick for 1 ('+(p2?',':'1')+')';$('#pat2').textContent='Go for 2 ('+(p2?'.':'2')+')';$('#patK').dataset.code=p2?'Comma':'Digit1';$('#pat2').dataset.code=p2?'Period':'Digit2';
  $('#patP').textContent=mine?'Kick it for 1 easy point, or run one more play from the 2-yard line for 2 points.':'The other team is choosing: kick for 1 or go for 2.'}
 for(const id of['#patK','#pat2'])$(id).onclick=e=>{const c=e.currentTarget.dataset.code;document.dispatchEvent(new KeyboardEvent('keydown',{code:c,bubbles:true}));setTimeout(()=>document.dispatchEvent(new KeyboardEvent('keyup',{code:c,bubbles:true})),60)};
-let commId=0,commT=0;
-function commUI(V){const el=$('#comm'),now=performance.now()/1000;if(V&&V.cm&&V.cm[0]!==commId&&!REP){commId=V.cm[0];commT=now;el.classList.toggle('s',V.cm[1]===1);$('#commW').textContent=ANN[V.cm[1]]+':';$('#commT').textContent=V.cm[2];el.hidden=false;el.style.animation='none';void el.offsetWidth;el.style.animation='';speak(V.cm[2],V.cm[1])}
- if(!el.hidden&&(now-commT>4.5||!V||V.ph==='final'))el.hidden=true}
-function speak(t,w){if(muted||LAB.voice===false||!window.speechSynthesis)return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t.replace(/HUSS!/g,'Huss!'));u.rate=1.12;u.pitch=w?1.25:.85;u.volume=.9;speechSynthesis.speak(u)}catch(e){}}
-$('#voiceBtn').onclick=()=>{LAB.voice=LAB.voice===false;saveLab();$('#voiceBtn').textContent=LAB.voice===false?'Voice off':'Voice on';if(LAB.voice===false&&window.speechSynthesis)speechSynthesis.cancel()};
-$('#voiceBtn').textContent=LAB.voice===false?'Voice off':'Voice on';
+let commId=0,commT=0,commFull='',commN=0,commW=0;
+function blip(w){if(muted||!AC)return;try{tone((w?1180:820)+((rnd()*5)|0)*60,.025,'square',.025)}catch(e){}}
+function commUI(V){const el=$('#comm'),now=performance.now()/1000;
+ if(V&&V.cm&&V.cm[0]!==commId&&!REP){commId=V.cm[0];commT=now;commFull=V.cm[2];commN=0;commW=V.cm[1];el.classList.toggle('s',commW===1);$('#commW').textContent=ANN[commW];$('#commT').textContent='';el.hidden=false;el.style.animation='none';void el.offsetWidth;el.style.animation=''}
+ if(!el.hidden&&commN<commFull.length){const want=Math.min(commFull.length,Math.floor((now-commT-.15)*34));while(commN<want){commN++;const ch=commFull[commN-1];if(commN%2===0&&ch!==' ')blip(commW)}$('#commT').textContent=commFull.slice(0,commN)+(commN<commFull.length?'_':'')}
+ if(!el.hidden&&(now-commT>2.2+commFull.length/34+2.5||!V||V.ph==='final'))el.hidden=true}
+function speak(t,w){return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t.replace(/HUSS!/g,'Huss!'));u.rate=1.12;u.pitch=w?1.25:.85;u.volume=.9;speechSynthesis.speak(u)}catch(e){}}
 function drawReplay(now){cx.fillStyle='#000';const bh=Math.round(CH*.09);cx.fillRect(0,0,CW,bh);cx.fillRect(0,CH-bh,CW,bh);const yb=CH-Math.round(bh/2);if(Math.floor(now/400)%2){cx.fillStyle='#f04c4c';cx.fillRect(8,yb-3,6,6)}cx.font='8px '+PF;cx.textBaseline='middle';cx.textAlign='left';cx.fillStyle='#fff';cx.fillText('REPLAY',18,yb+1);cx.textAlign='right';cx.fillStyle='#b8b8c8';cx.fillText('SPACE TO SKIP',CW-6,CH-Math.round(bh/2)+1)}
 function hud(V,H){kreadyUI(V,H);patUI(V,H);commUI(V);const A=TEAMS[V.tm[0]],B=TEAMS[V.tm[1]],l=Math.round(V.los),o=TEAMS[V.tm[V.po]],d=TEAMS[V.tm[1-V.po]];
  const on=l===50?'50':l<50?o.ab+' '+l:d.ab+' '+(100-l),dd=['1ST','2ND','3RD','4TH'][V.dn-1]+'&'+(V.los+V.tg>=99.5?'GOAL':Math.max(1,Math.round(V.tg)));
