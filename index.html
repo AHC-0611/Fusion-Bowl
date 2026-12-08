@@ -81,7 +81,7 @@ html.lock{overflow:hidden}
   <button class="ai" data-go="controls">CONTROLS</button>
  </nav>
  <p class="tiny">↑ ↓ CHOOSE · ENTER SELECT</p></div>
- <div class="hcoin" id="hCoin"></div><div class="hver">VERSION 12.7-K</div></div>
+ <div class="hcoin" id="hCoin"></div><div class="hver">VERSION 12.7-L</div></div>
 <header class="top"><h1>Fusion <b>Bowl</b></h1><nav><a href="#play">Play</a><a href="#packs">Packs</a><a href="#me">Create Player</a><a href="#locker">Customize</a><a href="#lab">Player Lab</a><a href="#team">My Players</a><a href="#teams">My Teams</a><a href="#book">Collection</a><a href="#controls">Controls</a></nav></header>
 
 <style>
@@ -172,7 +172,7 @@ html.lock{overflow:hidden}
     <div class="mgrp"><h3>On this computer</h3><div class="diffrow"><span>CPU difficulty</span><div class="seg" id="diffSeg"></div></div><div class="modes"><button class="btn hot" id="goCpu">1P vs CPU</button><button class="btn" id="goLocal">2P same keyboard</button><button class="btn" id="goTut">Tutorial</button></div><button class="btn hot" id="poBtn"></button><p class="trophies" id="trophies"></p></div>
     <div class="mgrp"><h3>Online with a friend</h3><p class="mnote">One player hosts and reads out the 4-letter code. The other types it in and joins.</p>
     <details class="hsd"><summary>Host settings: 5 on 5, 4 quarters of 3 min</summary><div class="hostset"><label>Players per side<select id="hsSize"><option value="5">5 on 5</option><option value="7">7 on 7</option></select></label><label>Quarter length<select id="hsQL"><option value="60">1 min</option><option value="120">2 min</option><option value="180" selected>3 min</option><option value="300">5 min</option></select></label><label>Quarters<select id="hsQ"><option value="2">2</option><option value="4" selected>4</option></select></label><label>Pass-rush wall<select id="hsWall"><option value="1">On</option><option value="0">Off</option></select></label></div></details><div class="online"><button class="btn" id="goHost">Host online</button><input id="code" maxlength="4" placeholder="CODE" aria-label="Room code"><button class="btn" id="goJoin">Join</button></div></div>
-    <p class="status" id="status" role="status"></p><p class="mver">Game version 12.7-K</p>
+    <p class="status" id="status" role="status"></p><p class="mver">Game version 12.7-L</p>
    </div>
   </div>
   <div class="ov" id="final" hidden><div class="final"><h2 id="fbig"></h2><p id="fsmall"></p><div id="fpo"></div><div id="fstats"></div><div class="row"><button class="btn hot" id="again">Rematch</button><button class="btn" id="tomenu">Main menu</button></div></div></div>
@@ -1582,7 +1582,7 @@ const NAMED={
  3:[{fn:'Average',ln:'Andy',pos:'WR',num:84,sk:1,lk:0,sz:1},{fn:'Mid',ln:'Mike',pos:'LB',num:48,sk:4,lk:1,sz:3},{fn:'Chris',ln:'Delgado',pos:'CB',num:24,sk:2,lk:3,sz:1},{fn:'Nate',ln:'Sullivan',pos:'C',num:62,sk:0,lk:2,sz:4},{fn:'Jordan',ln:'Pryor',pos:'RB',num:32,sk:5,lk:0,sz:2},{fn:'Ricky',ln:'Lambert',pos:'QB',num:14,sk:1,lk:1,sz:2},{fn:'Terrence',ln:'Boyd',pos:'DE',num:95,sk:4,lk:5,sz:3},{fn:'Evan',ln:'McKinnon',pos:'S',num:38,sk:0,lk:3,sz:2}],
  4:[{fn:'Shiny',ln:'Shane',pos:'WR',num:81,sk:0,lk:1,sz:1},{fn:'Oyster',ln:'Oscar',pos:'DE',num:97,sk:4,lk:5,sz:4},{fn:'Malik',ln:'Grant',pos:'S',num:29,sk:4,lk:3,sz:2},{fn:'Derek',ln:'Vance',pos:'QB',num:12,sk:0,lk:0,sz:2},{fn:'Sean',ln:"O'Rourke",pos:'CB',num:23,sk:0,lk:1,sz:1},{fn:'Isaiah',ln:'Booker',pos:'RB',num:22,sk:5,lk:0,sz:2},{fn:'Cody',ln:'Hartman',pos:'RG',num:71,sk:1,lk:2,sz:4},{fn:'Victor',ln:'Alvarez',pos:'LB',num:56,sk:2,lk:4,sz:3}],
  5:[{fn:'Rocket',ln:'Ray',pos:'WR',num:88,sk:3,lk:1,sz:1},{fn:'Brick Wall',ln:'Bo',pos:'RG',num:77,sk:5,lk:5,sz:4},{fn:'Andre',ln:'Sterling',pos:'QB',num:10,sk:4,lk:1,sz:2},{fn:'Dominic',ln:'Reyes',pos:'LB',num:54,sk:2,lk:4,sz:3},{fn:'Trent',ln:'Novak',pos:'DE',num:99,sk:0,lk:5,sz:4},{fn:'Jalen',ln:'Merritt',pos:'CB',num:20,sk:5,lk:3,sz:1},{fn:'Garrett',ln:'Lindgren',pos:'S',num:30,sk:0,lk:3,sz:2},{fn:'Xavier',ln:'Pruitt',pos:'RB',num:28,sk:4,lk:0,sz:2}],
- 6:[{fn:'Uncle',ln:'Epstein',pos:'QB',num:7,sk:1,lk:6,sz:3,w:1,b:5},{fn:'Tom',ln:'Pearl',pos:'LB',num:44,sk:0,lk:0,sz:4,w:2,b:3,sp:3},{fn:'Uncle',ln:'Diddy',pos:'WR',num:1,sk:3,lk:6,sz:3,w:1,b:5},{fn:'Oalgo',ln:'',pos:'RB',num:3,sk:1,lk:6,sz:3,w:3,b:2}]};
+ 6:[{fn:'Uncle',ln:'Epstein',pos:'QB',num:7,sk:1,lk:6,sz:3,w:1,b:5},{fn:'Tom',ln:'Pearl',pos:'LB',num:44,sk:0,lk:0,sz:4,w:2,b:3,sp:3},{fn:'Uncle',ln:'Diddy',pos:'WR',num:1,sk:3,lk:6,sz:3,w:1,b:5},{fn:'Oalgo',ln:'',pos:'RB',num:3,sk:1,lk:6,sz:3,w:3,b:2},{fn:'Kirk',ln:'',pos:'S',num:21,sk:0,lk:6,sz:3,w:2,b:3}]};
 const nmKey=n=>n.fn+' '+n.ln;
 if(!Array.isArray(LAB.seen))LAB.seen=[...new Set(LAB.hy.map(h=>h.nm||(h.kind==='code'?'code:'+h.id:null)).filter(Boolean))];
 const markSeen=k=>{if(k&&!LAB.seen.includes(k))LAB.seen.push(k)};
