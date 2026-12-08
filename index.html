@@ -81,7 +81,7 @@ html.lock{overflow:hidden}
   <button class="ai" data-go="controls">CONTROLS</button>
  </nav>
  <p class="tiny">↑ ↓ CHOOSE · ENTER SELECT</p></div>
- <div class="hcoin" id="hCoin"></div><div class="hver">VERSION 12.7-D</div></div>
+ <div class="hcoin" id="hCoin"></div><div class="hver">VERSION 12.7-F</div></div>
 <header class="top"><h1>Fusion <b>Bowl</b></h1><nav><a href="#play">Play</a><a href="#packs">Packs</a><a href="#me">Create Player</a><a href="#locker">Customize</a><a href="#lab">Player Lab</a><a href="#team">My Players</a><a href="#teams">My Teams</a><a href="#book">Collection</a><a href="#controls">Controls</a></nav></header>
 
 <style>
@@ -124,9 +124,13 @@ html.lock{overflow:hidden}
 .online input{width:120px;text-transform:uppercase;letter-spacing:.2em;text-align:center}
 .status{min-height:24px;margin:10px 0 0;color:var(--gold)}
 .hver{position:absolute;right:10px;bottom:8px;font:8px "Press Start 2P",monospace;color:rgba(255,255,255,.6);text-shadow:1px 1px 0 #000;z-index:3}.mver{font:8px "Press Start 2P",monospace;color:var(--mute);margin:10px 0 0}
-.comm{position:absolute;left:8px;top:clamp(38px,6vw,52px);width:min(430px,58%);display:flex;gap:8px;align-items:flex-start;background:rgba(10,10,18,.92);border:3px solid var(--gold);box-shadow:4px 4px 0 #000;padding:7px 9px;font:10px/1.7 "Press Start 2P",monospace;color:#fff;z-index:4;pointer-events:none;animation:commin .3s cubic-bezier(.2,1.4,.4,1)}.comm div{display:grid;gap:2px}.comm b{color:var(--gold);font-weight:400;font-size:8px}.comm.s b{color:#7cd8ff}.comm.s{border-color:#7cd8ff}@keyframes commin{from{transform:scale(.6) translateX(-30px);opacity:0}}
-.cav{flex:none;width:28px;height:28px;background:#f0c8a0;border:2px solid #000;position:relative;box-shadow:inset 0 9px 0 #4a3020}.cav::before,.cav::after{content:'';position:absolute;top:13px;width:4px;height:4px;background:#000}.cav::before{left:6px}.cav::after{right:6px}.comm.s .cav{background:#c08860;box-shadow:inset 0 7px 0 #1a1a1a}
-.comm i.cav{font-style:normal}
+.comm{position:absolute;right:8px;top:clamp(46px,7vw,60px);display:flex;flex-direction:row-reverse;align-items:center;gap:10px;z-index:4;pointer-events:none;animation:commin .35s cubic-bezier(.2,1.3,.4,1)}@keyframes commin{from{transform:translate(60px,-30px);opacity:0}}.comm.out{animation:commout .3s ease-in forwards}@keyframes commout{to{transform:translate(60px,-30px);opacity:0}}
+.cbox{position:relative;display:flex;align-items:flex-end;gap:2px;padding:6px 8px 0;border:3px solid var(--gold);box-shadow:4px 4px 0 #000;background:linear-gradient(#6fb4e8 0 55%,#3c7a3c 55% 62%,#2a2a3a 62%);overflow:hidden}.comm.s .cbox{border-color:#7cd8ff}
+.cbox::before{content:'';position:absolute;inset:0 0 auto 0;height:3px;background:repeating-linear-gradient(90deg,#fff 0 3px,transparent 3px 7px);opacity:.5}
+.cbox::after{content:'';position:absolute;left:0;right:0;bottom:0;height:12%;background:#5a3a22;border-top:3px solid #3a2414;z-index:2}
+.cbox i{position:absolute;left:4px;top:3px;font:6px "Press Start 2P",monospace;color:#fff;font-style:normal;background:#c82020;padding:2px 3px;z-index:3;animation:live 1s steps(2) infinite}@keyframes live{50%{opacity:.4}}
+.cav{position:relative;z-index:1;width:clamp(52px,6.4vw,78px);height:auto;aspect-ratio:1;image-rendering:pixelated;display:block;transform-origin:bottom center}.cav.talk{animation:talkbob .28s ease-in-out infinite alternate}@keyframes talkbob{from{transform:translateY(0) rotate(-2deg)}to{transform:translateY(-3px) rotate(2deg)}}.cav.quiet{filter:brightness(.75);animation:idle 2.4s ease-in-out infinite}@keyframes idle{50%{transform:translateY(1px)}}
+.cbub{max-width:min(360px,44vw);min-width:min(240px,32vw);background:rgba(10,10,18,.94);border:3px solid var(--gold);box-shadow:4px 4px 0 #000;padding:7px 9px;font:10px/1.7 "Press Start 2P",monospace;color:#fff;display:grid;gap:2px;position:relative}.cbub::before{content:'';position:absolute;right:-12px;top:50%;margin-top:-6px;border:6px solid transparent;border-left-color:var(--gold)}.cbub b{color:var(--gold);font-weight:400;font-size:8px}.comm.s .cbub{border-color:#7cd8ff}.comm.s .cbub::before{border-left-color:#7cd8ff}.comm.s .cbub b{color:#7cd8ff}
 .replay{position:absolute;inset:0;pointer-events:none;z-index:3}
 .kready{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(460px,86%);background:#16161f;border:4px solid var(--gold);box-shadow:6px 6px 0 #000;padding:16px 18px;text-align:center;z-index:5}.kready h3{font:14px "Press Start 2P",monospace;color:var(--gold);margin:0 0 10px}.kready p{font-size:10px;line-height:1.8;margin:0 0 14px;color:#fff}
 .pick.solo{grid-template-columns:1fr}.pick{position:absolute;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:8px;padding:8px 10px;background:rgba(0,0,0,.86);border-top:3px solid #fff;max-height:46%;overflow:auto}
@@ -151,7 +155,7 @@ html.lock{overflow:hidden}
   <div class="tools" id="tools" hidden><button class="btn" id="mute">Sound on</button><button class="btn" id="fullBtn">Full screen</button><button class="btn" id="forfeit">Forfeit</button><button class="btn" id="quit">Menu</button></div>
   <div class="banner" id="banner" hidden><h2 id="bbig"></h2><p id="bsmall"></p></div>
   <div class="hint" id="hint" hidden></div>
-  <div class="comm" id="comm" hidden><i class="cav"></i><div><b id="commW"></b><span id="commT"></span></div></div>
+  <div class="comm" id="comm" hidden><div class="cbox"><i>LIVE</i><canvas id="cav0" class="cav" width="22" height="22"></canvas><canvas id="cav1" class="cav" width="22" height="22"></canvas></div><div class="cbub"><b id="commW"></b><span id="commT"></span></div></div>
   <div class="tut" id="tut" hidden><div class="tuthd"><b id="tutH">TUTORIAL</b><small id="tutN"></small></div><p id="tutTxt"></p><button class="btn hot" id="tutGo">ENTER ▶</button></div>
   <div class="pick" id="pick" hidden></div>
   <div class="kready" id="patc" hidden><h3>EXTRA POINT</h3><p id="patP">Kick it for 1 easy point, or run one more play from the 2-yard line for 2 points.</p><div class="row" style="justify-content:center;gap:10px"><button class="btn hot" id="patK">Kick for 1</button><button class="btn" id="pat2">Go for 2</button></div></div>
@@ -168,7 +172,7 @@ html.lock{overflow:hidden}
     <div class="mgrp"><h3>On this computer</h3><div class="diffrow"><span>CPU difficulty</span><div class="seg" id="diffSeg"></div></div><div class="modes"><button class="btn hot" id="goCpu">1P vs CPU</button><button class="btn" id="goLocal">2P same keyboard</button><button class="btn" id="goTut">Tutorial</button></div><button class="btn hot" id="poBtn"></button><p class="trophies" id="trophies"></p></div>
     <div class="mgrp"><h3>Online with a friend</h3><p class="mnote">One player hosts and reads out the 4-letter code. The other types it in and joins.</p>
     <details class="hsd"><summary>Host settings: 5 on 5, 4 quarters of 3 min</summary><div class="hostset"><label>Players per side<select id="hsSize"><option value="5">5 on 5</option><option value="7">7 on 7</option></select></label><label>Quarter length<select id="hsQL"><option value="60">1 min</option><option value="120">2 min</option><option value="180" selected>3 min</option><option value="300">5 min</option></select></label><label>Quarters<select id="hsQ"><option value="2">2</option><option value="4" selected>4</option></select></label><label>Pass-rush wall<select id="hsWall"><option value="1">On</option><option value="0">Off</option></select></label></div></details><div class="online"><button class="btn" id="goHost">Host online</button><input id="code" maxlength="4" placeholder="CODE" aria-label="Room code"><button class="btn" id="goJoin">Join</button></div></div>
-    <p class="status" id="status" role="status"></p><p class="mver">Game version 12.7-D</p>
+    <p class="status" id="status" role="status"></p><p class="mver">Game version 12.7-F</p>
    </div>
   </div>
   <div class="ov" id="final" hidden><div class="final"><h2 id="fbig"></h2><p id="fsmall"></p><div id="fpo"></div><div id="fstats"></div><div class="row"><button class="btn hot" id="again">Rematch</button><button class="btn" id="tomenu">Main menu</button></div></div></div>
@@ -539,25 +543,28 @@ const DIFN=['Easy','Normal','Hard'],DIFS=[.88,1,1.07],DIFC=[.6,1,1.6],dif=()=>cl
 const maxSpd=e=>(5.6+e.p.s.spd/99*3.6)*(cpuSide(e.team)?DIFS[dif()]:1);
 function nearest(e,off){let b=null;for(const o of M.E){if(o===e||o.off!==off)continue;const d=dist(o,e);if(!b||d<b.d)b={e:o,d}}return b}
 function flash(t){M.fl=t;M.flt=1.4}
-const COM={snap:[[0,'Here we go, {p} takes the snap.'],[1,'Let\'s see what they dial up here.']],
- catch:[[0,'{p} hauls it in!'],[1,'What hands on {p}!'],[0,'Caught by {p}!']],
- inc:[[0,'Incomplete. Nobody home.'],[1,'That one hit the turf.']],
- int:[[0,'PICKED OFF! {p} jumps the route!'],[1,'Oh, the quarterback will want that one back.']],
- sack:[[0,'SACK! {p} gets home!'],[1,'He never had a chance back there.']],
- td:[[0,'TOUCHDOWN, {p}!'],[1,'Are you kidding me? {p} was not getting stopped!'],[0,'{p} takes it to the house!']],
- slam:[[1,'OH! {p} just picked him up and SLAMMED him!'],[0,'That is a grown-man tackle by {p}!']],
- hit:[[0,'BIG HIT by {p}!'],[1,'You felt that one in the upper deck.']],
- juke:[[1,'Ooh, {p} broke his ankles!'],[0,'Nice juke by {p}!']],
- spin:[[0,'HUSS! The spin move from {p}!'],[1,'{p} spins right out of it!']],
- brk:[[0,'He\'s gone! {p} is in the clear!'],[1,'Nobody\'s catching {p} now!']],
- broke:[[1,'{p} shrugs off the tackle!']],
- first:[[0,'Move the chains, first down.'],[1,'That\'s a first down.']],
- fg:[[0,'The kick is GOOD!'],[1,'Right down the middle.']],nofg:[[0,'No good! It\'s wide!'],[1,'Ooh, he pushed that one.']],
- punt:[[0,'Booming punt!'],[1,'That\'ll flip the field.']],ko:[[0,'Here\'s the kickoff!']],tb:[[0,'Touchback, ball at the 25.']],
- two:[[0,'They\'re going for two!'],[1,'Gutsy call, I like it.']],dive:[[1,'{p} goes airborne!']],
- half:[[0,'That\'s halftime, folks.']],final:[[0,'And that\'s the ballgame!'],[1,'What a game!']]};
+const COM={snap:[[0,'{p} under center. Here we go.','Let\'s see what they dial up.']],
+ catch:[[0,'{p} hauls it in!','Soft hands. You love to see it.'],[1,'What hands on {p}!','That ball was glued to him, Sal.'],[0,'Caught by {p}!','Good throw, better catch.']],
+ inc:[[0,'Incomplete. Nobody home.','They\'ll want that one back.'],[1,'That one hit the turf.','Just missed him, Sal.']],
+ int:[[0,'PICKED OFF by {p}!','The quarterback did NOT see him.'],[1,'{p} jumps the route!','That is a gift, Chuck!']],
+ sack:[[0,'SACK! {p} gets home!','He never had a chance back there.'],[1,'{p} is in the backfield!','Somebody block that guy!']],
+ td:[[0,'TOUCHDOWN, {p}!','Are you kidding me? Unstoppable!'],[1,'{p} takes it to the house!','Six points! The crowd is LOSING it!'],[0,'{p} is in the end zone!','Somebody get that man a trophy!']],
+ slam:[[1,'OH! {p} picked him up and SLAMMED him!','That is a grown-man tackle!'],[0,'{p} just body-slammed him!','Is that legal? I love it!']],
+ hit:[[0,'BIG HIT by {p}!','You felt that one in the upper deck.'],[1,'{p} lays the boom!','He\'ll feel that tomorrow.']],
+ juke:[[1,'Ooh, {p} broke his ankles!','Somebody check on that defender.'],[0,'Nice juke by {p}!','Shake and bake, baby!']],
+ spin:[[0,'HUSS! Spin move from {p}!','Smooth as butter, Chuck.'],[1,'{p} spins right out of it!','Did you see that footwork?']],
+ brk:[[0,'He\'s gone! {p} is in the clear!','Nobody\'s catching him now!']],
+ broke:[[1,'{p} shrugs off the tackle!','Like a bowling ball out there.']],
+ first:[[0,'Move the chains, first down.','They keep on rolling.'],[1,'That\'s a first down.','Good drive so far, Chuck.']],
+ fg:[[0,'The kick is GOOD!','Right down the middle.']],nofg:[[0,'No good! It\'s wide!','Ooh, he pushed that one.']],
+ punt:[[0,'Booming punt!','That\'ll flip the field.']],ko:[[0,'Here\'s the kickoff!','Let\'s get it going.']],tb:[[0,'Touchback.','Ball at the 25.']],
+ two:[[0,'They\'re going for two!','Gutsy call. I like it.']],dive:[[1,'{p} goes airborne!','Full extension!']],
+ x:[[0,'Brought down by {p}.','Solid tackle.'],[1,'{p} wraps him up.','Textbook form, Chuck.']],
+ half:[[0,'That\'s halftime, folks.','Grab a hot dog, we\'ll be right back.']],final:[[0,'And that\'s the ballgame!','What a game, Chuck!']]};
+const CPRI={td:10,final:9,int:9,half:8,fg:7,nofg:7,slam:7,sack:7,two:6,brk:6,spin:5,juke:5,broke:5,hit:5,catch:3,first:3,punt:3,x:2,tb:2,inc:2,dive:2,ko:1,snap:0};
 const ANN=['CHUCK','SAL'];
-function say(k,e){if(!M||M.tut!=null||!COM[k])return;const t=performance.now()/1000,hi=['td','int','slam','sack','fg','nofg','final','half','brk'].includes(k);if(M.cmT&&t-M.cmT<1.8&&!hi)return;const L=COM[k],[w,txt]=L[(rnd()*L.length)|0];M.cmT=t;M.cm={id:(M.cm?M.cm.id:0)+1,w,txt:txt.replace('{p}',e&&e.p?pname(e.p):'he')}}
+function say(k,e){if(!M||M.tut!=null||!COM[k])return;const pr=CPRI[k]|0;if(M.cmP&&(CPRI[M.cmP.k]|0)>pr)return;const L=COM[k],[w,a,b]=L[(rnd()*L.length)|0],nm=e&&e.p?pname(e.p):'he';M.cmP={k,w,a:a.replace('{p}',nm),b:b.replace('{p}',nm)}}
+function talkFlush(){const P=M.cmP;M.cmP=null;if(!P)return;M.cmN=(M.cmN|0)+1;const must=['td','final','half'].includes(P.k);if(!must&&M.cmN<3)return;M.cmN=0;M.cm={id:(M.cm?M.cm.id:0)+1,w:P.w,a:P.a,b:P.b}}
 function pop(e,txt,c){if(!M.pops)M.pops=[];M.pops.push({x:e.x,z:e.z,t:0,txt,c:c|0});if(M.pops.length>6)M.pops.shift()}
 function buildEnts(){const o=M.poss,d=1-o,L=M.los;M.E=[];const TL=tutLesson(),TR=TL?TUT_ROLES[TL]:(M.size===7?null:SIZE5);
  OR.forEach((r,i)=>{if(TR&&!TR.o.includes(r))return;const f=FO[r];M.E.push(mk(M.lu[o][i],o,true,r,f[0],clamp(L+f[1],-8,108),o*14+i))});
@@ -686,7 +693,7 @@ function tackleTick(dt){const K=M.tk,c=K.c,d=K.d;K.t+=dt;const p=Math.min(1,K.t/
   if(p>=.86){d.cel=1;d.celT=4}}
  if(K.t>=K.T){M.ph='live';if(K.type==='slam'&&M.tut==null){M.rp=(M.rp|0)+1;M.deadX=Math.max(M.deadX||0,4.4)}endPlay(K.kind,K.z0);const cs=Math.sign(c.rot)||K.sg;c.rot=cs*PI2;c.lift=0;c.down=cs;
   if(K.type==='slam'||K.type==='hit'){d.down=0;d.rot=0;d.lift=0;d.cel=1;d.celT=4}else{d.down=Math.sign(d.rot)||K.sg;d.lift=0}d.armsUp=false;c.wig=0;M.tk=null}}
-function step(dt){if(M.flt>0)M.flt-=dt;if(M.pops){for(const q of M.pops)q.t+=dt;M.pops=M.pops.filter(q=>q.t<1.3)}if(M.shake>0)M.shake-=dt;for(const f of M.fx)f.t+=dt;M.fx=M.fx.filter(f=>f.t<.9);
+function step(dt){if(M.cmP&&(M.ph==='dead'||M.ph==='final'||M.ph==='pat'||M.ph==='select'))talkFlush();if(M.flt>0)M.flt-=dt;if(M.pops){for(const q of M.pops)q.t+=dt;M.pops=M.pops.filter(q=>q.t<1.3)}if(M.shake>0)M.shake-=dt;for(const f of M.fx)f.t+=dt;M.fx=M.fx.filter(f=>f.t<.9);
  if(M.ph==='tackle'){inp(0);inp(1);M.clk-=dt;return tackleTick(dt)}
  if(M.ph==='select')return selectTick();
  if(M.ph==='kick')return kickTick(dt);
@@ -840,13 +847,13 @@ function inp(s){const c=M.ctl[s];
 /* ---------- view state (shared by local, host and guest) ---------- */
 function pack(){const E=M.E,ix=e=>e?E.indexOf(e):-1;
  return {tm:M.tm,sc:M.sc,dn:M.dn,tg:r1(M.tg),los:r1(M.los),clk:Math.max(0,Math.round(M.clk)),q:Math.min(M.q,4),po:M.poss,ph:M.ph,pk:[M.pick[0]!=null,M.pick[1]!=null],
-  bg:M.big,sm:M.small,fl:M.flt>0?M.fl:'',sn:[M.sid,M.sname],e:E.map(e=>[e.li,r1(e.x),r1(e.z),r2(e.face),r1(Math.hypot(e.vx,e.vz)),e.wig?7:e.armsUp?4:e.cel?6:e.spin>0?1:e.stun>0?2:e.thr>0?3:(M.bs==='air'&&M.ball&&M.ball.t>M.ball.T*.45&&Math.hypot(e.x-M.ball.tx,e.z-M.ball.tz)<3.5)?4:0,(e===M.car&&M.bs!=='air')?1:0,r2((r=>Math.atan2(Math.sin(r),Math.cos(r)))(e.rot!=null&&e.rot!==0?e.rot:e.down?(e.down>0?Math.PI/2:-Math.PI/2):0)),r1(e.lift||0),e.celT|0]),fx:M.fx.map(f=>[r1(f.x),r1(f.z),r2(f.t),f.big]),cm:M.cm?[M.cm.id,M.cm.w,M.cm.txt]:null,rp:M.rp|0,wl:M.wall!==0&&M.ph==='live'&&M.bs==='qb'&&M.t<(M.cov==='blitz'?1.7:2.6)?r2(1-M.t/(M.cov==='blitz'?1.7:2.6)):0,pp:(M.pops||[]).map(q=>[r1(q.x),r1(q.z),r2(q.t),q.txt,q.c]),sh:M.shake>0?1:0,
+  bg:M.big,sm:M.small,fl:M.flt>0?M.fl:'',sn:[M.sid,M.sname],e:E.map(e=>[e.li,r1(e.x),r1(e.z),r2(e.face),r1(Math.hypot(e.vx,e.vz)),e.wig?7:e.armsUp?4:e.cel?6:e.spin>0?1:e.stun>0?2:e.thr>0?3:(M.bs==='air'&&M.ball&&M.ball.t>M.ball.T*.45&&Math.hypot(e.x-M.ball.tx,e.z-M.ball.tz)<3.5)?4:0,(e===M.car&&M.bs!=='air')?1:0,r2((r=>Math.atan2(Math.sin(r),Math.cos(r)))(e.rot!=null&&e.rot!==0?e.rot:e.down?(e.down>0?Math.PI/2:-Math.PI/2):0)),r1(e.lift||0),e.celT|0]),fx:M.fx.map(f=>[r1(f.x),r1(f.z),r2(f.t),f.big]),cm:M.cm?[M.cm.id,M.cm.w,M.cm.a,M.cm.b]:null,rp:M.rp|0,wl:M.wall!==0&&M.ph==='live'&&M.bs==='qb'&&M.t<(M.cov==='blitz'?1.7:2.6)?r2(1-M.t/(M.cov==='blitz'?1.7:2.6)):0,pp:(M.pops||[]).map(q=>[r1(q.x),r1(q.z),r2(q.t),q.txt,q.c]),sh:M.shake>0?1:0,
   b:M.bs==='air'?[r1(M.ball.x),r1(M.ball.y),r1(M.ball.z),0]:M.car?[r1(M.car.x),1.2,r1(M.car.z),1,E.indexOf(M.car)]:[0,.2,r1(M.los),0],
   cs:[ix(controlled(0)),ix(controlled(1))],rk:M.ph==='live'&&M.bs==='qb'?THR.map(r=>E.findIndex(e=>e.role===r)):null,L:M.Lp,kk:M.kk?[M.kk.k==='fg'?1:M.kk.k==='ko'?2:M.kk.k==='xp'?3:0,r2(M.kk.t),...M.kk.keys,M.kk.n,M.kk.bad,r2(M.kk.dt),M.kk.ok,M.kk.dist,M.kk.sch,r2(M.kk.drift),M.kk.rd]:null}}
 function cleanV(v){if(!v||typeof v!=='object'||!Array.isArray(v.e)||!Array.isArray(v.L))return null;const n=x=>+x||0;
  return {tm:[clamp(v.tm[0]|0,0,3),clamp(v.tm[1]|0,0,3)],sc:[v.sc[0]|0,v.sc[1]|0],dn:clamp(v.dn|0,1,4),tg:n(v.tg),los:n(v.los),clk:n(v.clk),q:clamp(v.q|0,1,4),po:v.po?1:0,ph:String(v.ph),pk:[!!v.pk[0],!!v.pk[1]],
   bg:String(v.bg||'').slice(0,40),sm:String(v.sm||'').slice(0,90),fl:String(v.fl||'').slice(0,40),sn:Array.isArray(v.sn)?[v.sn[0]|0,String(v.sn[1]).slice(0,10)]:[0,''],
-  e:v.e.slice(0,14).map(a=>[clamp(a[0]|0,0,27),n(a[1]),n(a[2]),n(a[3]),n(a[4]),a[5]|0,a[6]?1:0,clamp(n(a[7]),-3.2,3.2),clamp(n(a[8]),0,4),clamp(a[9]|0,0,5)]),wl:clamp(n(v.wl),0,1),cm:Array.isArray(v.cm)?[v.cm[0]|0,clamp(v.cm[1]|0,0,1),String(v.cm[2]).slice(0,90)]:null,rp:v.rp|0,pp:Array.isArray(v.pp)?v.pp.slice(0,6).map(q=>[n(q[0]),n(q[1]),n(q[2]),String(q[3]).slice(0,16),clamp(q[4]|0,0,4)]):[],fx:Array.isArray(v.fx)?v.fx.slice(0,8).map(f=>[n(f[0]),n(f[1]),n(f[2]),clamp(f[3]|0,0,2)]):[],sh:v.sh?1:0,
+  e:v.e.slice(0,14).map(a=>[clamp(a[0]|0,0,27),n(a[1]),n(a[2]),n(a[3]),n(a[4]),a[5]|0,a[6]?1:0,clamp(n(a[7]),-3.2,3.2),clamp(n(a[8]),0,4),clamp(a[9]|0,0,5)]),wl:clamp(n(v.wl),0,1),cm:Array.isArray(v.cm)?[v.cm[0]|0,clamp(v.cm[1]|0,0,1),String(v.cm[2]).slice(0,90),String(v.cm[3]||'').slice(0,90)]:null,rp:v.rp|0,pp:Array.isArray(v.pp)?v.pp.slice(0,6).map(q=>[n(q[0]),n(q[1]),n(q[2]),String(q[3]).slice(0,16),clamp(q[4]|0,0,4)]):[],fx:Array.isArray(v.fx)?v.fx.slice(0,8).map(f=>[n(f[0]),n(f[1]),n(f[2]),clamp(f[3]|0,0,2)]):[],sh:v.sh?1:0,
   b:(v.b||[0,0,0,0]).map(n),cs:[v.cs[0]|0,v.cs[1]|0],rk:Array.isArray(v.rk)?v.rk.map(x=>x|0):null,kk:Array.isArray(v.kk)&&v.kk.length===13?v.kk.map(n):null,L:v.L.slice(0,28).map(a=>[clamp(a[0]|0,0,5),clamp(a[1]|0,0,5),clamp(n(a[2]),.7,1.5),clamp(n(a[3]),.7,1.5),clamp(n(a[4]),.75,1.3),a[5]?1:0,a[6]|0,clamp(a[7]|0,0,7),clamp(a[8]|0,0,2),clamp(a[9]|0,0,4),a[10]?1:0,clamp(a[11]??2,0,4),clamp(a[12]|0,0,8),clamp(a[13]|0,0,4)])}}
 function humans(){if(NET.role==='guest')return[1];if(NET.role==='host')return[0];return M?[0,1].filter(s=>M.ctl[s]!=='cpu'):[]}
 
@@ -1178,11 +1185,25 @@ function patUI(V,H){const el=$('#patc'),show=V&&V.ph==='pat';if(!show){if(!el.hi
 for(const id of['#patK','#pat2'])$(id).onclick=e=>{const c=e.currentTarget.dataset.code;document.dispatchEvent(new KeyboardEvent('keydown',{code:c,bubbles:true}));setTimeout(()=>document.dispatchEvent(new KeyboardEvent('keyup',{code:c,bubbles:true})),60)};
 let commId=0,commT=0,commFull='',commN=0,commW=0;
 function blip(w){if(muted||!AC)return;try{tone((w?1180:820)+((rnd()*5)|0)*60,.025,'square',.025)}catch(e){}}
+function drawAnn(id,w,open){const c=$('#'+id);if(!c)return;const g=c.getContext('2d');g.clearRect(0,0,22,22);const R=(x,y,ww,hh,col)=>{g.fillStyle=col;g.fillRect(x,y,ww,hh)};
+ const sk=w?'#a8704a':'#f0c8a0',sk2=w?'#8a5634':'#d8a880',hr=w?'#1a1a1a':'#7a4a24',jk=w?'#2a5cc8':'#d8a020',jk2=w?'#1c3e8c':'#a87810';
+ R(2,17,18,5,jk);R(2,17,2,5,jk2);R(18,17,2,5,jk2);R(9,17,4,5,'#f4f4f4');R(10,18,2,4,w?'#c82020':'#202060');R(8,17,1,3,jk2);R(13,17,1,3,jk2);
+ R(9,14,4,3,sk2);R(6,4,10,11,sk);R(6,13,10,2,sk2);
+ if(w){R(6,3,10,3,hr);R(5,4,2,4,hr);R(15,4,2,4,hr)}else{R(6,2,10,3,hr);R(5,3,3,4,hr);R(14,3,3,3,hr);R(8,1,6,2,hr)}
+ R(5,8,1,3,sk2);R(16,8,1,3,sk2);R(4,6,2,1,'#222');R(4,6,1,6,'#222');R(3,9,2,3,'#333');R(16,6,2,1,'#222');R(17,6,1,6,'#222');R(17,9,2,3,'#333');R(5,12,1,1,'#222');R(6,13,3,1,'#333');
+ R(8,8,2,2,'#fff');R(12,8,2,2,'#fff');R(9,8,1,2,'#111');R(13,8,1,2,'#111');R(8,7,2,1,hr);R(12,7,2,1,hr);R(10,10,2,1,sk2);
+ if(open){R(9,12,4,2,'#3a0c0c');R(10,12,2,1,'#fff')}else R(9,12,4,1,'#6a2a20');
+ if(w===0){R(7,11,1,1,'#e89a8a');R(14,11,1,1,'#e89a8a')}}
+let commL=[],commI=0,commHold=0;
+function commShowLine(now){const L=commL[commI];commT=now;commFull=L[1];commN=0;commW=L[0];const el=$('#comm');el.classList.toggle('s',commW===1);$('#commW').textContent=ANN[commW];$('#commT').textContent='';$('#cav0').className='cav '+(commW===0?'talk':'quiet');$('#cav1').className='cav '+(commW===1?'talk':'quiet')}
 function commUI(V){const el=$('#comm'),now=performance.now()/1000;
- if(V&&V.cm&&V.cm[0]!==commId&&!REP){commId=V.cm[0];commT=now;commFull=V.cm[2];commN=0;commW=V.cm[1];el.classList.toggle('s',commW===1);$('#commW').textContent=ANN[commW];$('#commT').textContent='';el.hidden=false;el.style.animation='none';void el.offsetWidth;el.style.animation=''}
- if(!el.hidden&&commN<commFull.length){const want=Math.min(commFull.length,Math.floor((now-commT-.15)*34));while(commN<want){commN++;const ch=commFull[commN-1];if(commN%2===0&&ch!==' ')blip(commW)}$('#commT').textContent=commFull.slice(0,commN)+(commN<commFull.length?'_':'')}
- if(!el.hidden&&(now-commT>2.2+commFull.length/34+2.5||!V||V.ph==='final'))el.hidden=true}
-function speak(t,w){return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t.replace(/HUSS!/g,'Huss!'));u.rate=1.12;u.pitch=w?1.25:.85;u.volume=.9;speechSynthesis.speak(u)}catch(e){}}
+ if(V&&V.cm&&V.cm[0]!==commId&&!REP){commId=V.cm[0];const w=V.cm[1];commL=[[w,V.cm[2]]];if(V.cm[3])commL.push([1-w,V.cm[3]]);commI=0;commHold=0;el.hidden=false;el.classList.remove('out');el.style.animation='none';void el.offsetWidth;el.style.animation='';drawAnn('cav0',0,0);drawAnn('cav1',1,0);commShowLine(now+.35)}
+ if(el.hidden)return;
+ if(commN<commFull.length){const want=Math.max(0,Math.min(commFull.length,Math.floor((now-commT)*34)));while(commN<want){commN++;const ch=commFull[commN-1];if(commN%2===0&&ch!==' ')blip(commW)}$('#commT').textContent=commFull.slice(0,commN)+(commN<commFull.length?'_':'');drawAnn('cav'+commW,commW,commN<commFull.length&&Math.floor(now*9)%3!==0);if(commN>=commFull.length)commHold=now}
+ else if(commI<commL.length-1){if(now-commHold>1.1){commI++;commShowLine(now)}}
+ else if(!el.classList.contains('out')&&now-commHold>2.6){el.classList.add('out');commHold=now}
+ else if(el.classList.contains('out')&&now-commHold>.35)el.hidden=true;
+ if(!V||V.ph==='final'&&!el.hidden&&commI===commL.length-1&&commN>=commFull.length&&now-commHold>2.6)el.hidden=true}
 function drawReplay(now){cx.fillStyle='#000';const bh=Math.round(CH*.09);cx.fillRect(0,0,CW,bh);cx.fillRect(0,CH-bh,CW,bh);const yb=CH-Math.round(bh/2);if(Math.floor(now/400)%2){cx.fillStyle='#f04c4c';cx.fillRect(8,yb-3,6,6)}cx.font='8px '+PF;cx.textBaseline='middle';cx.textAlign='left';cx.fillStyle='#fff';cx.fillText('REPLAY',18,yb+1);cx.textAlign='right';cx.fillStyle='#b8b8c8';cx.fillText('SPACE TO SKIP',CW-6,CH-Math.round(bh/2)+1)}
 function hud(V,H){kreadyUI(V,H);patUI(V,H);commUI(V);const A=TEAMS[V.tm[0]],B=TEAMS[V.tm[1]],l=Math.round(V.los),o=TEAMS[V.tm[V.po]],d=TEAMS[V.tm[1-V.po]];
  const on=l===50?'50':l<50?o.ab+' '+l:d.ab+' '+(100-l),dd=['1ST','2ND','3RD','4TH'][V.dn-1]+'&'+(V.los+V.tg>=99.5?'GOAL':Math.max(1,Math.round(V.tg)));
