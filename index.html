@@ -81,7 +81,7 @@ html.lock{overflow:hidden}
   <button class="ai" data-go="controls">CONTROLS</button>
  </nav>
  <p class="tiny">↑ ↓ CHOOSE · ENTER SELECT</p></div>
- <div class="hcoin" id="hCoin"></div><div class="hver">VERSION 13.3</div></div>
+ <div class="hcoin" id="hCoin"></div><div class="hver">VERSION 13.4</div></div>
 <header class="top"><h1>Fusion <b>Bowl</b></h1><nav><a href="#play">Play</a><a href="#packs">Packs</a><a href="#me">Create Player</a><a href="#locker">Customize</a><a href="#lab">Player Lab</a><a href="#team">My Players</a><a href="#teams">My Teams</a><a href="#book">Collection</a><a href="#controls">Controls</a><a href="#credits" id="credL" class="credl">Credits</a></nav></header>
 
 <style>
@@ -173,7 +173,7 @@ html.lock{overflow:hidden}
     <div class="mgrp"><h3>On this computer</h3><div class="diffrow"><span>CPU difficulty</span><div class="seg" id="diffSeg"></div></div><div class="modes"><button class="btn hot" id="goCpu">1P vs CPU</button><button class="btn" id="goLocal">2P same keyboard</button><button class="btn" id="goTut">Tutorial</button></div><button class="btn hot" id="poBtn"></button><p class="trophies" id="trophies"></p></div>
     <div class="mgrp"><h3>Online with a friend</h3><p class="mnote">One player hosts and reads out the 4-letter code. The other types it in and joins.</p>
     <details class="hsd"><summary>Host settings: 5 on 5, 4 quarters of 3 min</summary><div class="hostset"><label>Players per side<select id="hsSize"><option value="5">5 on 5</option><option value="7">7 on 7</option></select></label><label>Quarter length<select id="hsQL"><option value="60">1 min</option><option value="120">2 min</option><option value="180" selected>3 min</option><option value="300">5 min</option></select></label><label>Quarters<select id="hsQ"><option value="2">2</option><option value="4" selected>4</option></select></label><label>Pass-rush wall<select id="hsWall"><option value="1">On</option><option value="0">Off</option></select></label></div></details><div class="online"><button class="btn" id="goHost">Host online</button><input id="code" maxlength="4" placeholder="CODE" aria-label="Room code"><button class="btn" id="goJoin">Join</button></div></div>
-    <p class="status" id="status" role="status"></p><p class="mver">Game version 13.3</p>
+    <p class="status" id="status" role="status"></p><p class="mver">Game version 13.4</p>
    </div>
   </div>
   <div class="ov" id="final" hidden><div class="final"><h2 id="fbig"></h2><p id="fsmall"></p><div id="fpo"></div><div id="fstats"></div><div class="row"><button class="btn hot" id="again">Rematch</button><button class="btn" id="tomenu">Main menu</button></div></div></div>
@@ -1755,7 +1755,7 @@ const PKEMB={
  silver:pixURL(['......K......','.....KWK.....','....KWSSK....','KKKKKSSSKKKKK','KWWSSSSSSSDDK','.KWSSSSSSSDK.','..KSSSSSSSK..','...KSSSSSDK..','..KSSSKSSSDK.','.KSSK...KSDDK','KSK.......KDK','KK.........KK'],{K:'#141418',S:'#d8d8e4',W:'#ffffff',D:'#8a8a9a'}),
  cos:pixURL(['...KKK..KKK...','..KJJJKKJJJK..','.KJJJJJJJJJJK.','KJJKJJJJJJKJJK','KKKKJJJJJJKKKK','...KJJWWJJK...','...KJJWWJJK...','...KJJJJJJK...','...KJJJJJJK...','...KJJJJJJK...','...KKKKKKKK...'],{K:'#141418',J:'#c86cfc',W:'#ffd23c'}),
  gold:pixURL(['..KKKKKKKKKK..','KKKYWYYYYYYKKK','KYKYWYYYYYYKYK','KYKYWYYYYYYKYK','.KKYYYYYYYYKK.','...KYYYYYYK...','....KYYYYK....','.....KYYK.....','......KK......','.....KYYK.....','....KKKKKK....','....KDDDDK....','...KKKKKKKK...'],{K:'#141418',Y:'#fcd050',W:'#fff8c0',D:'#a8700c'})};
-const ABICON=pixURL(['....KKK.....','...KGGGK....','..KKKKKKK...','..KLLLLLKKK.','.KPPPPPPPK.K','.KPWPPPPPKKK','.KPWPPPPPK..','.KPPPPPPPK..','.KDDDDDDDK..','.KPPPPPPPK..','.KPWPPPPPK..','.KPPPPPPPK..','.KDPPPPPDK..','..KKKKKKK...'],{K:'#141418',G:'#b8b8c4',L:'#d8d8e4',P:'#7c4cd8',W:'#b89cff',D:'#4a2c8c'});
+const ABICON=pixURL(['..........SS..','.........SWWS.','...KKKK..SWS..','..KGLLGK...S..','..KGLLGK......','..KKKKKKK.....','.KPPPPPPPK....','.KPWPPPPPK....','.KPWPPPPPK....','.KPPPPPPPK....','.KPPPPPPPK....','.KPPPPPPPKKKKK','.KPPPPPPPDDDDK','.KPWPPPPPDDDDK','.KPPPPPPPKKKKK','..KDDDDDDK....','...KKKKKK.....'],{K:'#141418',G:'#b8b8c4',L:'#e8e8f0',P:'#7c4cd8',W:'#b89cff',D:'#4a2c8c',S:'#d8d8e4'});
 const PKLAB={free:'DAILY',bronze:'BRONZE',silver:'SILVER',gold:'GOLD',code:'CODE',cos:'STYLE'};
 function pkInner(id){return `<i class="pkfoil"></i><span class="pktop">${PKLAB[id]||''}</span><img class="pkemb" alt="" src="${PKEMB[id]}"><b>FUSION<br>BOWL</b>`}
 function coinPix(gold){const c=document.createElement('canvas');c.width=16;c.height=16;const g=c.getContext('2d'),P=gold?['#5a3c04','#a8700c','#e0a020','#fcd050','#fff8b0']:['#2a2a36','#6a6a78','#9a9aa8','#d0d0da','#ffffff'];
