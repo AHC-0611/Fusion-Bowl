@@ -81,7 +81,7 @@ html.lock{overflow:hidden}
   <button class="ai" data-go="controls">CONTROLS</button>
  </nav>
  <p class="tiny">↑ ↓ CHOOSE · ENTER SELECT</p></div>
- <div class="hcoin" id="hCoin"></div><div class="hver">VERSION 12.7-F</div></div>
+ <div class="hcoin" id="hCoin"></div><div class="hver">VERSION 12.7-G</div></div>
 <header class="top"><h1>Fusion <b>Bowl</b></h1><nav><a href="#play">Play</a><a href="#packs">Packs</a><a href="#me">Create Player</a><a href="#locker">Customize</a><a href="#lab">Player Lab</a><a href="#team">My Players</a><a href="#teams">My Teams</a><a href="#book">Collection</a><a href="#controls">Controls</a></nav></header>
 
 <style>
@@ -125,9 +125,9 @@ html.lock{overflow:hidden}
 .status{min-height:24px;margin:10px 0 0;color:var(--gold)}
 .hver{position:absolute;right:10px;bottom:8px;font:8px "Press Start 2P",monospace;color:rgba(255,255,255,.6);text-shadow:1px 1px 0 #000;z-index:3}.mver{font:8px "Press Start 2P",monospace;color:var(--mute);margin:10px 0 0}
 .comm{position:absolute;right:8px;top:clamp(46px,7vw,60px);display:flex;flex-direction:row-reverse;align-items:center;gap:10px;z-index:4;pointer-events:none;animation:commin .35s cubic-bezier(.2,1.3,.4,1)}@keyframes commin{from{transform:translate(60px,-30px);opacity:0}}.comm.out{animation:commout .3s ease-in forwards}@keyframes commout{to{transform:translate(60px,-30px);opacity:0}}
-.cbox{position:relative;display:flex;align-items:flex-end;gap:2px;padding:6px 8px 0;border:3px solid var(--gold);box-shadow:4px 4px 0 #000;background:linear-gradient(#6fb4e8 0 55%,#3c7a3c 55% 62%,#2a2a3a 62%);overflow:hidden}.comm.s .cbox{border-color:#7cd8ff}
+.cbox{position:relative;display:flex;align-items:flex-end;gap:2px;padding:6px 8px 4px;border:3px solid var(--gold);box-shadow:4px 4px 0 #000;background:linear-gradient(#6fb4e8 0 55%,#3c7a3c 55% 62%,#2a2a3a 62%);overflow:hidden}.comm.s .cbox{border-color:#7cd8ff}
 .cbox::before{content:'';position:absolute;inset:0 0 auto 0;height:3px;background:repeating-linear-gradient(90deg,#fff 0 3px,transparent 3px 7px);opacity:.5}
-.cbox::after{content:'';position:absolute;left:0;right:0;bottom:0;height:12%;background:#5a3a22;border-top:3px solid #3a2414;z-index:2}
+.cbox::after{content:'';position:absolute;left:0;right:0;bottom:0;height:4px;background:#5a3a22;border-top:3px solid #3a2414;z-index:2}
 .cbox i{position:absolute;left:4px;top:3px;font:6px "Press Start 2P",monospace;color:#fff;font-style:normal;background:#c82020;padding:2px 3px;z-index:3;animation:live 1s steps(2) infinite}@keyframes live{50%{opacity:.4}}
 .cav{position:relative;z-index:1;width:clamp(52px,6.4vw,78px);height:auto;aspect-ratio:1;image-rendering:pixelated;display:block;transform-origin:bottom center}.cav.talk{animation:talkbob .28s ease-in-out infinite alternate}@keyframes talkbob{from{transform:translateY(0) rotate(-2deg)}to{transform:translateY(-3px) rotate(2deg)}}.cav.quiet{filter:brightness(.75);animation:idle 2.4s ease-in-out infinite}@keyframes idle{50%{transform:translateY(1px)}}
 .cbub{max-width:min(360px,44vw);min-width:min(240px,32vw);background:rgba(10,10,18,.94);border:3px solid var(--gold);box-shadow:4px 4px 0 #000;padding:7px 9px;font:10px/1.7 "Press Start 2P",monospace;color:#fff;display:grid;gap:2px;position:relative}.cbub::before{content:'';position:absolute;right:-12px;top:50%;margin-top:-6px;border:6px solid transparent;border-left-color:var(--gold)}.cbub b{color:var(--gold);font-weight:400;font-size:8px}.comm.s .cbub{border-color:#7cd8ff}.comm.s .cbub::before{border-left-color:#7cd8ff}.comm.s .cbub b{color:#7cd8ff}
@@ -172,7 +172,7 @@ html.lock{overflow:hidden}
     <div class="mgrp"><h3>On this computer</h3><div class="diffrow"><span>CPU difficulty</span><div class="seg" id="diffSeg"></div></div><div class="modes"><button class="btn hot" id="goCpu">1P vs CPU</button><button class="btn" id="goLocal">2P same keyboard</button><button class="btn" id="goTut">Tutorial</button></div><button class="btn hot" id="poBtn"></button><p class="trophies" id="trophies"></p></div>
     <div class="mgrp"><h3>Online with a friend</h3><p class="mnote">One player hosts and reads out the 4-letter code. The other types it in and joins.</p>
     <details class="hsd"><summary>Host settings: 5 on 5, 4 quarters of 3 min</summary><div class="hostset"><label>Players per side<select id="hsSize"><option value="5">5 on 5</option><option value="7">7 on 7</option></select></label><label>Quarter length<select id="hsQL"><option value="60">1 min</option><option value="120">2 min</option><option value="180" selected>3 min</option><option value="300">5 min</option></select></label><label>Quarters<select id="hsQ"><option value="2">2</option><option value="4" selected>4</option></select></label><label>Pass-rush wall<select id="hsWall"><option value="1">On</option><option value="0">Off</option></select></label></div></details><div class="online"><button class="btn" id="goHost">Host online</button><input id="code" maxlength="4" placeholder="CODE" aria-label="Room code"><button class="btn" id="goJoin">Join</button></div></div>
-    <p class="status" id="status" role="status"></p><p class="mver">Game version 12.7-F</p>
+    <p class="status" id="status" role="status"></p><p class="mver">Game version 12.7-G</p>
    </div>
   </div>
   <div class="ov" id="final" hidden><div class="final"><h2 id="fbig"></h2><p id="fsmall"></p><div id="fpo"></div><div id="fstats"></div><div class="row"><button class="btn hot" id="again">Rematch</button><button class="btn" id="tomenu">Main menu</button></div></div></div>
@@ -999,15 +999,15 @@ function mode7(){const D=img.data,F=fieldD,BW=bg.width,BH=bg.height;
 const wc=document.createElement('canvas');wc.width=CW;wc.height=CH;const wcx=wc.getContext('2d');let wimg=wcx.createImageData(CW,CH);
 const FANP=[[248,248,248],[228,0,79],[60,188,252],[252,188,60],[184,248,24],[248,120,248],[32,32,32],[42,108,240],[228,92,16],[138,60,232],[0,168,156]],FSK=[[252,216,168],[232,176,124],[200,136,80],[160,104,56],[120,72,40]];
 function standPix(h,u,WB,far){let c;if(h<WB){const seg=((Math.floor((u+200)/10)%4)+4)%4;c=h<.25?[20,20,30]:h>WB-.2?[200,200,210]:[[20,50,74],[228,0,79],[42,108,240],[252,188,60]][seg];return c}
- if(far){const fi=Math.floor(u*1.1),fj=Math.floor((h-WB)*1.2),fs=(Math.imul(fi,73856093)^Math.imul(fj,19349663))>>>0,b=FANP[(fs>>>3)%FANP.length];const k=.13,r=((h-WB)*1.2)%1<.2?-10:0;return[118+r+(b[0]-118)*k,120+r+(b[1]-120)*k,134+r+(b[2]-134)*k]}
+ if(far){const fi=Math.floor(u*.9),fj=Math.floor((h-WB)*1.2),fs=(Math.imul(fi,73856093)^Math.imul(fj,19349663))>>>0,b=FANP[(fs>>>3)%FANP.length];const k=.78,r=((h-WB)*1.2)%1<.2?-22:0;return[118+r+(b[0]-118)*k,120+r+(b[1]-120)*k,134+r+(b[2]-134)*k]}
  const ui=Math.floor(u*1.6),fu=u*1.6-ui,hh=(h-WB)*1.6,hi=Math.floor(hh),fh=hh-hi;if(fh<.14&&!far)return[138,138,156];const hs=(Math.imul(ui,73856093)^Math.imul(hi,19349663))>>>0;
  if(hs%100<12||(!far&&(fu<.12||fu>.88)))return[110,110,128];if(fh>.62)return fh>.86?[42,26,16]:FSK[hs%5];return FANP[(hs>>>3)%FANP.length]}
 function bleachers(){const D=wimg.data;D.fill(0);const WH=13,WB=1.6,bf=0,TT=performance.now()/1000,bob=()=>0;
- {const ZW=SG>0?113:-13,dW=(ZW-cZ)*SG;if(dW>2){const yb=Math.min(CH-1,Math.floor(HZ+cH*FOC/dW)),yt=Math.max(0,Math.ceil(HZ+(cH-7)*FOC/dW)),fog=clamp((dW-20)/90,0,.8);
+ {const ZW=SG>0?113:-13,dW=(ZW-cZ)*SG;if(dW>2){const yb=Math.min(CH-1,Math.floor(HZ+cH*FOC/dW)),yt=Math.max(0,Math.ceil(HZ+(cH-7)*FOC/dW)),fog=clamp((dW-30)/150,0,.38);
   for(let y=yt;y<=yb;y++){const h=cH-(y-HZ)*dW/FOC;for(let sx=0;sx<CW;sx++){const wx=cXw-SG*(sx-CW/2)*dW/FOC;if(Math.abs(wx)>33)continue;const c=standPix(h-bob(wx,h),wx,WB,dW>40),i=(y*CW+sx)*4;D[i]=c[0]+(190-c[0])*fog;D[i+1]=c[1]+(220-c[1])*fog;D[i+2]=c[2]+(245-c[2])*fog;D[i+3]=255}}}}
  for(const XW of[-33,33])for(let sx=0;sx<CW;sx++){const den=sx-CW/2+.5,d=SG*(cXw-XW)*FOC/den;if(!(d>1.2&&d<170))continue;
   const yb=Math.min(CH-1,Math.floor(HZ+cH*FOC/d)),yt=Math.max(0,Math.ceil(HZ+(cH-WH)*FOC/d));if(yt>yb)continue;const ZE=SG>0?113:-13;if((cZ+SG*d-ZE)*SG>0)continue;
-  const wz=cZ+SG*d,fog=clamp((d-35)/120,0,.7);
+  const wz=cZ+SG*d,fog=clamp((d-35)/160,0,.4);
   for(let y=yt;y<=yb;y++){const h=cH-(y-HZ)*d/FOC,c=standPix(h-bob(wz,h),wz,WB,d>38);
    const i=(y*CW+sx)*4;D[i]=c[0]+(190-c[0])*fog;D[i+1]=c[1]+(220-c[1])*fog;D[i+2]=c[2]+(245-c[2])*fog;D[i+3]=255}}
  wcx.putImageData(wimg,0,0);cx.drawImage(wc,0,0)}
@@ -1187,7 +1187,7 @@ let commId=0,commT=0,commFull='',commN=0,commW=0;
 function blip(w){if(muted||!AC)return;try{tone((w?1180:820)+((rnd()*5)|0)*60,.025,'square',.025)}catch(e){}}
 function drawAnn(id,w,open){const c=$('#'+id);if(!c)return;const g=c.getContext('2d');g.clearRect(0,0,22,22);const R=(x,y,ww,hh,col)=>{g.fillStyle=col;g.fillRect(x,y,ww,hh)};
  const sk=w?'#a8704a':'#f0c8a0',sk2=w?'#8a5634':'#d8a880',hr=w?'#1a1a1a':'#7a4a24',jk=w?'#2a5cc8':'#d8a020',jk2=w?'#1c3e8c':'#a87810';
- R(2,17,18,5,jk);R(2,17,2,5,jk2);R(18,17,2,5,jk2);R(9,17,4,5,'#f4f4f4');R(10,18,2,4,w?'#c82020':'#202060');R(8,17,1,3,jk2);R(13,17,1,3,jk2);
+ R(3,16,16,6,jk);R(1,17,20,5,jk);R(0,18,22,4,jk);R(0,18,2,4,jk2);R(20,18,2,4,jk2);R(4,16,2,1,jk2);R(16,16,2,1,jk2);R(9,16,4,6,'#f4f4f4');R(10,17,2,5,w?'#c82020':'#202060');R(8,16,1,4,jk2);R(13,16,1,4,jk2);R(7,19,1,3,jk2);R(14,19,1,3,jk2);
  R(9,14,4,3,sk2);R(6,4,10,11,sk);R(6,13,10,2,sk2);
  if(w){R(6,3,10,3,hr);R(5,4,2,4,hr);R(15,4,2,4,hr)}else{R(6,2,10,3,hr);R(5,3,3,4,hr);R(14,3,3,3,hr);R(8,1,6,2,hr)}
  R(5,8,1,3,sk2);R(16,8,1,3,sk2);R(4,6,2,1,'#222');R(4,6,1,6,'#222');R(3,9,2,3,'#333');R(16,6,2,1,'#222');R(17,6,1,6,'#222');R(17,9,2,3,'#333');R(5,12,1,1,'#222');R(6,13,3,1,'#333');
