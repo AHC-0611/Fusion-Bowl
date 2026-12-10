@@ -83,7 +83,7 @@ html.lock{overflow:hidden}
   <button class="ai" data-go="controls">CONTROLS</button>
  </nav>
  <p class="tiny">↑ ↓ CHOOSE · ENTER SELECT</p></div>
- <div class="hcoin" id="hCoin"></div><div class="hver">VERSION 14.4</div></div>
+ <div class="hcoin" id="hCoin"></div><div class="hver">VERSION 14.5</div></div>
 <header class="top"><h1>Fusion <b>Bowl</b></h1><nav><a href="#play">Play</a><a href="#packs">Packs</a><a href="#me">Create Player</a><a href="#locker">Customize</a><a href="#lab">Player Lab</a><a href="#team">My Players</a><a href="#trade" class="trl">Trade</a><a href="#teams">My Teams</a><a href="#book">Collection</a><a href="#controls">Controls</a><a href="#credits" id="credL" class="credl">Credits</a></nav><span class="tcoin" id="tCoin" title="Your coins"></span></header>
 
 <style>
@@ -161,7 +161,7 @@ html.lock{overflow:hidden}
   <div class="comm" id="comm" hidden><div class="cbox"><i>LIVE</i><canvas id="cav0" class="cav" width="22" height="22"></canvas><canvas id="cav1" class="cav" width="22" height="22"></canvas></div><div class="cbub"><b id="commW"></b><span id="commT"></span></div></div>
   <div class="ctlov" id="ctlOv" hidden><div class="ctlin"><button class="ctlx" id="ctlX" aria-label="Close controls">✕</button><h3>CONTROLS</h3><div id="ctlBody"></div><button class="btn hot" id="ctlClose">Back to the game</button></div></div><div class="tut" id="tut" hidden><div class="tuthd"><b id="tutH">TUTORIAL</b><small id="tutN"></small></div><p id="tutTxt"></p><button class="btn hot" id="tutGo">ENTER ▶</button></div>
   <div class="pick" id="pick" hidden></div>
-  <div class="kready" id="patc" hidden><h3>EXTRA POINT</h3><p id="patP">Kick it for 1 easy point, or run one more play from the 2-yard line for 2 points.</p><div class="row" style="justify-content:center;gap:10px"><button class="btn hot" id="patK">Kick for 1</button><button class="btn" id="pat2">Go for 2</button></div></div>
+  <div class="kready" id="patc" hidden><h3>EXTRA POINT</h3><p id="patP">Kick it for 1 easy point, or run one more play from the 10-yard line for 2 points.</p><div class="row" style="justify-content:center;gap:10px"><button class="btn hot" id="patK">Kick for 1</button><button class="btn" id="pat2">Go for 2</button></div></div>
   <div class="kready" id="kready" hidden><h3 id="krH"></h3><p id="krP"></p><button class="btn hot" id="krGo"></button></div>
   <div class="ov" id="routeEd" hidden><div class="red">
    <h3>Draw a play</h3><p class="redtip">Drag from a receiver to draw his route. Players you don't draw for will block.</p>
@@ -175,7 +175,7 @@ html.lock{overflow:hidden}
     <div class="mgrp"><h3>On this computer</h3><div class="diffrow"><span>CPU difficulty</span><div class="seg" id="diffSeg"></div></div><div class="modes"><button class="btn hot" id="goCpu">1P vs CPU</button><button class="btn" id="goLocal">2P same keyboard</button><button class="btn" id="goTut">Tutorial</button></div><button class="btn hot" id="poBtn"></button><p class="trophies" id="trophies"></p></div>
     <div class="mgrp"><h3>Online with a friend</h3><p class="mnote">One player hosts and reads out the 4-letter code. The other types it in and joins.</p>
     <details class="hsd"><summary>Host settings: 5 on 5, 4 quarters of 3 min</summary><div class="hostset"><label>Players per side<select id="hsSize"><option value="5">5 on 5</option><option value="7">7 on 7</option></select></label><label>Quarter length<select id="hsQL"><option value="60">1 min</option><option value="120">2 min</option><option value="180" selected>3 min</option><option value="300">5 min</option></select></label><select id="hsQ" hidden><option value="4" selected>4</option></select><label>Pass-rush wall<select id="hsWall"><option value="1">On</option><option value="0">Off</option></select></label></div></details><div class="online"><button class="btn" id="goHost">Host online</button><input id="code" maxlength="4" placeholder="CODE" aria-label="Room code"><button class="btn" id="goJoin">Join</button></div></div>
-    <p class="status" id="status" role="status"></p><p class="mver">Game version 14.4</p>
+    <p class="status" id="status" role="status"></p><p class="mver">Game version 14.5</p>
    </div>
   </div>
   <div class="ov" id="final" hidden><div class="final"><h2 id="fbig"></h2><p id="fsmall"></p><div id="fpo"></div><div id="fstats"></div><div class="row"><button class="btn hot" id="again">Rematch</button><button class="btn" id="tomenu">Main menu</button></div></div></div>
@@ -760,7 +760,7 @@ function step(dt){if(M&&(M.ph==='pre'||M.ph==='live')&&M.tut==null){for(const s 
  if(M.ph==='pre'){M.t+=dt;const I=inp(M.poss),ID=inp(1-M.poss);if(M.ctl[1-M.poss]!=='cpu'){if(ID.act)swapDef(1-M.poss,0);else if(ID.sp)swapDef(1-M.poss,1)}const oc=M.ctl[M.poss];if((oc==='cpu'&&M.t>1.2)||(oc!=='cpu'&&(I.act||M.t>9)))snap();return}
  if(M.ph==='dead'){const I0=inp(0),I1=inp(1);M.t+=dt;if(M.deadX&&M.t>1&&(I0.act||I1.act))M.deadX=0;if(M.t>2.4+(M.deadX||0)){M.deadX=0;afterPlay()}return}
  if(M.ph==='pat'){const o=M.poss,I=inp(o);inp(1-o);M.t+=dt;let ch=-1;if(M.ctl[o]==='cpu'){if(M.t>1.2)ch=rnd()<.85?0:1}else if(I.th===0||I.th===1)ch=I.th;
-  if(ch===0){M.los=85;special('xp')}else if(ch===1){M.pat2=o;M.los=98;M.dn=1;M.tg=2;flash('GOING FOR 2!');say('two');startSelect()}return}
+  if(ch===0){M.los=85;special('xp')}else if(ch===1){M.pat2=o;M.los=90;M.dn=1;M.tg=10;flash('GOING FOR 2!');say('two');startSelect()}return}
  if(M.ph==='live')live(dt);else{inp(0);inp(1)}}
 function defStart(s){const ds=M.E.filter(e=>!e.off);if(!ds.length)return null;return ds.map(e=>({e,sc:Math.abs(e.x)+(e.role.startsWith('LB')?0:8)-ovr(e.p,POS[e.li%14]||e.role)/25})).sort((a,b)=>a.sc-b.sc)[0].e}
 function swapDef(s,next){const b=bpos(),ds=M.E.filter(d=>!d.off).sort((a,c)=>Math.hypot(a.x-b.x,a.z-b.z)-Math.hypot(c.x-b.x,c.z-b.z));if(!ds.length)return;
@@ -1364,7 +1364,7 @@ function kreadyUI(V,H){const el=$('#kready'),show=V&&V.ph==='kick'&&V.kk&&!V.kk[
 $('#krGo').onclick=()=>{const c=$('#krGo').dataset.code||'Space';document.dispatchEvent(new KeyboardEvent('keydown',{code:c,key:c===' '?' ':c,bubbles:true}));setTimeout(()=>document.dispatchEvent(new KeyboardEvent('keyup',{code:c,bubbles:true})),60)};
 function patUI(V,H){const el=$('#patc'),show=V&&V.ph==='pat';if(!show){if(!el.hidden)el.hidden=true;return}const mine=H.includes(V.po),p2=!NET.role&&M&&M.ctl[V.po]==='p2',key=mine+'|'+p2;if(!el.hidden&&el.dataset.k===key)return;el.dataset.k=key;el.hidden=false;
  $('#patK').hidden=$('#pat2').hidden=!mine;$('#patK').textContent='Kick for 1 ('+(p2?',':'1')+')';$('#pat2').textContent='Go for 2 ('+(p2?'.':'2')+')';$('#patK').dataset.code=p2?'Comma':'Digit1';$('#pat2').dataset.code=p2?'Period':'Digit2';
- $('#patP').textContent=mine?'Kick it for 1 easy point, or run one more play from the 2-yard line for 2 points.':'The other team is choosing: kick for 1 or go for 2.'}
+ $('#patP').textContent=mine?'Kick it for 1 easy point, or run one more play from the 10-yard line for 2 points.':'The other team is choosing: kick for 1 or go for 2.'}
 for(const id of['#patK','#pat2'])$(id).onclick=e=>{const c=e.currentTarget.dataset.code;document.dispatchEvent(new KeyboardEvent('keydown',{code:c,bubbles:true}));setTimeout(()=>document.dispatchEvent(new KeyboardEvent('keyup',{code:c,bubbles:true})),60)};
 let commId=0,commT=0,commFull='',commN=0,commW=0;
 function blip(w){if(muted||!AC)return;try{tone((w?1180:820)+((rnd()*5)|0)*60,.025,'square',.025)}catch(e){}}
