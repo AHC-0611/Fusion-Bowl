@@ -83,7 +83,7 @@ html.lock{overflow:hidden}
   <button class="ai" data-go="controls">CONTROLS</button>
  </nav>
  <p class="tiny">↑ ↓ CHOOSE · ENTER SELECT</p></div>
- <div class="hcoin" id="hCoin"></div><div class="hver">VERSION 14.2</div></div>
+ <div class="hcoin" id="hCoin"></div><div class="hver">VERSION 14.3</div></div>
 <header class="top"><h1>Fusion <b>Bowl</b></h1><nav><a href="#play">Play</a><a href="#packs">Packs</a><a href="#me">Create Player</a><a href="#locker">Customize</a><a href="#lab">Player Lab</a><a href="#team">My Players</a><a href="#trade" class="trl">Trade</a><a href="#teams">My Teams</a><a href="#book">Collection</a><a href="#controls">Controls</a><a href="#credits" id="credL" class="credl">Credits</a></nav><span class="tcoin" id="tCoin" title="Your coins"></span></header>
 
 <style>
@@ -175,7 +175,7 @@ html.lock{overflow:hidden}
     <div class="mgrp"><h3>On this computer</h3><div class="diffrow"><span>CPU difficulty</span><div class="seg" id="diffSeg"></div></div><div class="modes"><button class="btn hot" id="goCpu">1P vs CPU</button><button class="btn" id="goLocal">2P same keyboard</button><button class="btn" id="goTut">Tutorial</button></div><button class="btn hot" id="poBtn"></button><p class="trophies" id="trophies"></p></div>
     <div class="mgrp"><h3>Online with a friend</h3><p class="mnote">One player hosts and reads out the 4-letter code. The other types it in and joins.</p>
     <details class="hsd"><summary>Host settings: 5 on 5, 4 quarters of 3 min</summary><div class="hostset"><label>Players per side<select id="hsSize"><option value="5">5 on 5</option><option value="7">7 on 7</option></select></label><label>Quarter length<select id="hsQL"><option value="60">1 min</option><option value="120">2 min</option><option value="180" selected>3 min</option><option value="300">5 min</option></select></label><select id="hsQ" hidden><option value="4" selected>4</option></select><label>Pass-rush wall<select id="hsWall"><option value="1">On</option><option value="0">Off</option></select></label></div></details><div class="online"><button class="btn" id="goHost">Host online</button><input id="code" maxlength="4" placeholder="CODE" aria-label="Room code"><button class="btn" id="goJoin">Join</button></div></div>
-    <p class="status" id="status" role="status"></p><p class="mver">Game version 14.2</p>
+    <p class="status" id="status" role="status"></p><p class="mver">Game version 14.3</p>
    </div>
   </div>
   <div class="ov" id="final" hidden><div class="final"><h2 id="fbig"></h2><p id="fsmall"></p><div id="fpo"></div><div id="fstats"></div><div class="row"><button class="btn hot" id="again">Rematch</button><button class="btn" id="tomenu">Main menu</button></div></div></div>
@@ -1288,22 +1288,27 @@ function drawRusher(g,V,K,now,front){const[w,n,bad,done]=V.kb,dt=1-V.po,L=V.L&&V
  rsg.clearRect(0,0,34,46);drawPV(rsg,17,44,{sh:L[0],sa:L[1],b:L[2],ab:L[3],h:L[4],hy:L[5],lk:L[7],sl:L[8],cl:L[9],num:L[6],pose:done?'up':'',nosh:true},V.tm[dt],done?0:1+Math.floor(now*12)%4,'side',-1,0);
  g.save();g.translate(x,y);if(done&&e>0)g.rotate(-.5*Math.min(1,e/.3));g.drawImage(RSC,-17*sc,-44*sc,34*sc,46*sc);g.restore();
  if(!done&&n>0){g.fillStyle='rgba(255,255,255,.6)';for(let i=0;i<3;i++)g.fillRect(x+30+i*12,y-64+i*18,18,3)}}
+const KSC=document.createElement('canvas');KSC.width=34;KSC.height=46;const ksg=KSC.getContext('2d',{willReadFrequently:true});
 function kickScene(g,V,K,now){const tm=V.tm[V.po],c1=kcol(TEAMS[tm]);g.drawImage(kickBG(tm),0,0);
- const e=K.dt>=0?K.t-K.dt:-1,q=K.n/3,GY=172,sc=2.7,BLK=V.kb&&V.kb[3];
- const kx=Math.round(e<0?92:e<.3?92+36*(e/.3):128),hipX=kx+4,hipY=GY-15*sc;
- let a;if(e<0)a=0;else if(e<.3){const f=e/.3;a=f<.6?-.9*(f/.6):-.9+1.4*((f-.6)/.4)}else{const f=Math.min(1,(e-.3)/.3);a=.5+(K.fg?.9:1.3)*f*(2-f)}
- const LG=15*sc,fx=hipX+LG*Math.sin(a),fy=hipY+LG*Math.cos(a),cX=kx+4+LG*Math.sin(.5)+6,cY=GY-10;
+ const e=K.dt>=0?K.t-K.dt:-1,q=K.n/3,GY=172,sc=2.7,BLK=V.kb&&V.kb[3],swing=e>=.16;
+ const kx=Math.round(e<0?92:e<.3?92+36*(e/.3):128);
+ const L=V.L&&V.L[USED5[0]+(V.po?14:0)]||[0,0,1,1,1,0,10,0,0,0,0,2,0,0],run=e>=0&&!swing;
+ ksg.clearRect(0,0,34,46);drawPV(ksg,17,44,{sh:L[0],sa:L[1],b:L[2],ab:L[3],h:L[4],hy:L[5],lk:L[7],sl:L[8],cl:L[9],num:L[6],pose:'',ball:!K.tee&&e<0,nosh:true,sp:L[13]},tm,run?1+Math.floor(e*24)%4:0,'side',1,0);
+ /* find the planted leg in the sprite: the bottom rows, about a quarter of the body */
+ const D=ksg.getImageData(0,0,34,46).data,op=(x,y)=>D[(y*34+x)*4+3]>10;let yb=45;while(yb>0&&![...Array(34).keys()].some(x=>op(x,yb)))yb--;let y0=0;while(y0<yb&&![...Array(34).keys()].some(x=>op(x,y0)))y0++;const yt=yb-Math.round((yb-y0+1)*.3)+1;
+ let lx0=34,lx1=0;for(let y=yt;y<=yb;y++)for(let x=0;x<34;x++)if(op(x,y)){lx0=Math.min(lx0,x);lx1=Math.max(lx1,x)}
+ const legH=yb-yt+1,pvX=yt<=yb-3?(()=>{let a=0,n=0;for(let x=0;x<34;x++)if(op(x,yt)){a+=x;n++}return n?a/n:17})():17,hipX=kx+(pvX+.5-17)*sc,hipY=GY+(yt-44)*sc,LG=legH*sc;
+ let a;if(!swing)a=0;else if(e<.3){const f=(e-.16)/.14;a=f<.4?-.9*(f/.4):-.9+1.4*((f-.4)/.6)}else{const f=Math.min(1,(e-.3)/.3);a=.5+(K.fg?.9:1.3)*f*(2-f)}
+ const cX=hipX+LG*Math.sin(.5)+4,cY=GY-6;
  let bx=cX,by=cY,br=0;
- if(!K.tee){if(e<0)by=hipY-4+Math.round(Math.sin(now*2));else if(e<.3)by=hipY-4+(cY-hipY+4)*(e/.3)**2;bx=e<0?kx+30:e<.3?kx+30+(cX-kx-30)*(e/.3):cX}
+ if(!K.tee){const hy=GY-26*sc;if(e<0)by=hy+Math.round(Math.sin(now*2));else if(e<.3)by=hy+(cY-hy)*(e/.3)**2;bx=e<0?kx+8*sc:e<.3?kx+8*sc+(cX-kx-8*sc)*(e/.3):cX}
  if(e>=.3){const p=e-.3,sp=.5+q;if(BLK){bx+=p*60;by-=p*200-p*p*420;br=p*18}else if(K.fg){bx+=p*420*sp;by-=p*260*sp;br=p*(14+q*12)}else{bx+=p*260*sp;by-=p*400*sp;br=p*(6+q*4)}}
  if(K.tee){const tx=Math.round(cX),ty=GY;g.fillStyle='#000';g.fillRect(tx-5,ty-6,10,4);g.fillRect(tx-3,ty-3,6,4);g.fillStyle='#e8601c';g.fillRect(tx-4,ty-5,8,2);g.fillRect(tx-2,ty-3,4,3)}
  g.fillStyle='rgba(0,0,0,.28)';g.fillRect(kx-30,GY-1,60,4);if(by>GY-30){g.fillStyle='rgba(0,0,0,.25)';g.fillRect(Math.round(bx-9),GY-1,18,3)}
  if(V.kb&&!K.ko)drawRusher(g,V,K,now,0);
- const L=V.L&&V.L[USED5[0]+(V.po?14:0)]||[0,0,1,1,1,0,10,0,0,0,0,2,0,0],run=e>=0&&e<.3;
- rsg.clearRect(0,0,34,46);drawPV(rsg,17,44,{sh:L[0],sa:L[1],b:L[2],ab:L[3],h:L[4],hy:L[5],lk:L[7],sl:L[8],cl:L[9],num:L[6],pose:!K.tee&&e<.25?'':'',ball:!K.tee&&e<0,nosh:true,sp:L[13]},tm,run?1+Math.floor(e*20)%4:0,'side',1,0);
- g.save();g.translate(kx,GY);if(e>=.3)g.rotate(-.12*Math.min(1,(e-.3)/.2));g.drawImage(RSC,-17*sc,-44*sc,34*sc,46*sc);g.restore();
- if(e>=0){pixLine(g,hipX,hipY,fx,fy,4*sc+2,'#141418');pixLine(g,hipX,hipY,hipX+(fx-hipX)*.55,hipY+(fy-hipY)*.55,4*sc,'#f6f6fa');pixLine(g,hipX+(fx-hipX)*.55,hipY+(fy-hipY)*.55,fx,fy,3*sc,c1);
-  g.save();g.translate(Math.round(fx),Math.round(fy));g.rotate(a*.6);g.fillStyle='#141418';g.fillRect(-6,-5,20,10);g.fillStyle='#f6f6fa';g.fillRect(-5,-4,18,6);g.fillStyle=c1;g.fillRect(-1,-4,8,2);g.fillStyle='#2a2a30';g.fillRect(-5,2,18,2);g.restore()}
+ const lean=e>=.3?-.12*Math.min(1,(e-.3)/.2):0;
+ g.save();g.translate(kx,GY);g.rotate(lean);g.drawImage(KSC,-17*sc,-44*sc,34*sc,46*sc);g.restore();
+ if(swing){const w=lx1-lx0+1;g.save();g.translate(Math.round(hipX),Math.round(hipY));g.rotate(-a);g.drawImage(KSC,lx0,yt,w,legH,Math.round((lx0-pvX-.5)*sc),0,Math.round(w*sc),Math.round(legH*sc));g.restore()}
  if(e>=.26&&e<.5){const k=1-(e-.26)/.24,X=cX,Y=cY;for(let i=0;i<8;i++){const an=i/8*Math.PI*2,r=8+18*(1-k);pixLine(g,X+Math.cos(an)*5,Y+Math.sin(an)*5,X+Math.cos(an)*r,Y+Math.sin(an)*r,2,i%2?'#fcfc7c':'#fff')}
   txt(['BONK','THUD!','THWACK!','BOOM!!'][K.n],cX+20,cY-50,['#c8c8d8','#fc9c3c','#fcfc7c','#5cfc5c'][K.n],16)}
  if(e>=.3){g.fillStyle='rgba(255,255,255,.7)';for(let i=0;i<5;i++){const y=by-8+i*4,l=16+((i*37)%24);g.fillRect(Math.round(bx-l-10),Math.round(y),l,1)}}
