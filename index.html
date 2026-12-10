@@ -83,7 +83,7 @@ html.lock{overflow:hidden}
   <button class="ai" data-go="controls">CONTROLS</button>
  </nav>
  <p class="tiny">↑ ↓ CHOOSE · ENTER SELECT</p></div>
- <div class="hcoin" id="hCoin"></div><div class="hver">VERSION 14.5</div></div>
+ <div class="hcoin" id="hCoin"></div><div class="hver">VERSION 14.6</div></div>
 <header class="top"><h1>Fusion <b>Bowl</b></h1><nav><a href="#play">Play</a><a href="#packs">Packs</a><a href="#me">Create Player</a><a href="#locker">Customize</a><a href="#lab">Player Lab</a><a href="#team">My Players</a><a href="#trade" class="trl">Trade</a><a href="#teams">My Teams</a><a href="#book">Collection</a><a href="#controls">Controls</a><a href="#credits" id="credL" class="credl">Credits</a></nav><span class="tcoin" id="tCoin" title="Your coins"></span></header>
 
 <style>
@@ -175,7 +175,7 @@ html.lock{overflow:hidden}
     <div class="mgrp"><h3>On this computer</h3><div class="diffrow"><span>CPU difficulty</span><div class="seg" id="diffSeg"></div></div><div class="modes"><button class="btn hot" id="goCpu">1P vs CPU</button><button class="btn" id="goLocal">2P same keyboard</button><button class="btn" id="goTut">Tutorial</button></div><button class="btn hot" id="poBtn"></button><p class="trophies" id="trophies"></p></div>
     <div class="mgrp"><h3>Online with a friend</h3><p class="mnote">One player hosts and reads out the 4-letter code. The other types it in and joins.</p>
     <details class="hsd"><summary>Host settings: 5 on 5, 4 quarters of 3 min</summary><div class="hostset"><label>Players per side<select id="hsSize"><option value="5">5 on 5</option><option value="7">7 on 7</option></select></label><label>Quarter length<select id="hsQL"><option value="60">1 min</option><option value="120">2 min</option><option value="180" selected>3 min</option><option value="300">5 min</option></select></label><select id="hsQ" hidden><option value="4" selected>4</option></select><label>Pass-rush wall<select id="hsWall"><option value="1">On</option><option value="0">Off</option></select></label></div></details><div class="online"><button class="btn" id="goHost">Host online</button><input id="code" maxlength="4" placeholder="CODE" aria-label="Room code"><button class="btn" id="goJoin">Join</button></div></div>
-    <p class="status" id="status" role="status"></p><p class="mver">Game version 14.5</p>
+    <p class="status" id="status" role="status"></p><p class="mver">Game version 14.6</p>
    </div>
   </div>
   <div class="ov" id="final" hidden><div class="final"><h2 id="fbig"></h2><p id="fsmall"></p><div id="fpo"></div><div id="fstats"></div><div class="row"><button class="btn hot" id="again">Rematch</button><button class="btn" id="tomenu">Main menu</button></div></div></div>
@@ -628,7 +628,8 @@ const KK_IN=.6,KK_WIN=2.2,KK_BOOT=.6,KK_FLY=2.3;
 function special(k){M.ph='kick';M.ret=0;if(k==='ko')say('ko');M.t=0;M.E=[];M.car=null;M.ball=null;M.bs='';
  const c=M.ctl[M.poss],keys=[0,0,0].map(()=>(rnd()*4)|0);for(let i=1;i<3;i++)if(keys[i]===keys[i-1])keys[i]=(keys[i]+1+((rnd()*3)|0))%4;
  M.kk={k,t:0,rd:0,wt:0,keys,n:0,bad:0,dt:-1,ok:0,dist:0,drift:0,sch:c==='p2'?1:c==='cpu'?2:0,cpuN:c==='cpu'?(r=>r<.45?3:r<.8?2:r<.95?1:0)(rnd()):-1,cpuT:0};
- const dc=M.ctl[1-M.poss];if((k==='punt'||k==='fg')&&dc!=='cpu'&&M.tut==null){const L='RTYUIOPGHJKLZXCVBNM';let w='';while(w.length<10){const ch=L[(rnd()*L.length)|0];if(ch!==w.at(-1))w+=ch}M.kk.blk={w,n:0,bad:0,done:0,rs:''}}}
+ const dc=M.ctl[1-M.poss];if((k==='punt'||k==='fg')&&dc!=='cpu'&&M.tut==null){const L='RTYUIOPGHJKLZXCVBNM';let w='';while(w.length<BLKN){const ch=L[(rnd()*L.length)|0];if(ch!==w.at(-1))w+=ch}M.kk.blk={w,n:0,bad:0,done:0,rs:''}}}
+const BLKN=7;
 function kickResolve(){const K=M.kk,L=M.los,n=K.n;if(K.blk&&K.blk.done){K.ok=0;K.dist=3;K.drift=(rnd()-.5)*4;K.blocked=1;return}
  if(K.k==='ko'){K.dist=[38,46,53,60][n]+((rnd()*6)|0);K.ok=1;K.drift=(rnd()-.5)*.8}
  else if(K.k==='xp'){K.dist=20;K.ok=rnd()<[.2,.7,.93,.995][n]?1:0;K.drift=K.ok?(rnd()-.5)*1.1:(rnd()<.5?-1:1)*(1.4+rnd())}
@@ -638,7 +639,7 @@ function kickResolve(){const K=M.kk,L=M.los,n=K.n;if(K.blk&&K.blk.done){K.ok=0;K
 function blockTick(K){const B=K.blk;if(!B||B.done||B.bad)return;const dc=M.ctl[1-M.poss];let typed=[];
  if(dc==='remote'&&NET.rin){const r=String(NET.rin.kb||'');if(r.length>B.rs.length){typed=r.slice(B.rs.length).split('');B.rs=r}}
  else for(const k of [...HIT]){if(/^Key[A-Z]$/.test(k)){typed.push(k[3]);HIT.delete(k)}}
- for(const ch of typed){if(B.done||B.bad)break;if(ch===B.w[B.n]){B.n++;sfx('ok');if(B.n>=10){B.done=1;sfx('slam');flash('BLOCKED!')}}else if('WASD'.includes(ch)){}else{B.bad=1;sfx('bad')}}}
+ for(const ch of typed){if(B.done||B.bad)break;if(ch===B.w[B.n]){B.n++;sfx('ok');if(B.n>=BLKN){B.done=1;sfx('slam');flash('BLOCKED!')}}else if('WASD'.includes(ch)){}else{B.bad=1;sfx('bad')}}}
 function kickTick(dt){const K=M.kk,s=M.poss;if(K.blk)blockTick(K);const I=inp(s);inp(1-s);if(!K.rd){K.wt+=dt;if((K.sch===2&&K.wt>1.2)||(K.sch!==2&&K.wt>.3&&I.act)){K.rd=1;K.t=0;sfx('ok')}return}K.t+=dt;
  if(K.dt<0){if(K.t<KK_IN)return;
   if(K.sch===2){K.cpuT+=dt;if(K.blk&&!K.blk.done&&!K.blk.bad&&K.t<KK_IN+3.8){}else if(K.cpuT>.38){K.cpuT=0;if(K.n<K.cpuN){K.n++;sfx('ok')}else{if(K.n<3){K.bad=1;sfx('bad')}K.dt=K.t}}}
@@ -942,7 +943,7 @@ function cleanV(v){if(!v||typeof v!=='object'||!Array.isArray(v.e)||!Array.isArr
  return {tm:[clamp(v.tm[0]|0,0,3),clamp(v.tm[1]|0,0,3)],sc:[v.sc[0]|0,v.sc[1]|0],dn:clamp(v.dn|0,1,4),tg:n(v.tg),los:n(v.los),clk:n(v.clk),q:clamp(v.q|0,1,4),po:v.po?1:0,ph:String(v.ph),pk:[!!v.pk[0],!!v.pk[1]],
   bg:String(v.bg||'').slice(0,40),sm:String(v.sm||'').slice(0,90),fl:String(v.fl||'').slice(0,40),sn:Array.isArray(v.sn)?[v.sn[0]|0,String(v.sn[1]).slice(0,10)]:[0,''],
   e:v.e.slice(0,14).map(a=>[clamp(a[0]|0,0,27),n(a[1]),n(a[2]),n(a[3]),n(a[4]),a[5]|0,a[6]?1:0,clamp(n(a[7]),-3.2,3.2),clamp(n(a[8]),0,40),clamp(a[9]|0,0,9)]),wl:clamp(n(v.wl),0,1),cm:Array.isArray(v.cm)?[v.cm[0]|0,clamp(v.cm[1]|0,0,1),String(v.cm[2]).slice(0,90),String(v.cm[3]||'').slice(0,90)]:null,rp:v.rp|0,pp:Array.isArray(v.pp)?v.pp.slice(0,6).map(q=>[n(q[0]),n(q[1]),n(q[2]),String(q[3]).slice(0,16),clamp(q[4]|0,0,4)]):[],fx:Array.isArray(v.fx)?v.fx.slice(0,10).map(f=>[n(f[0]),n(f[1]),n(f[2]),clamp(f[3]|0,0,3)]):[],sh:v.sh?1:0,
-  b:(v.b||[0,0,0,0]).map(n),cs:[v.cs[0]|0,v.cs[1]|0],cd:Array.isArray(v.cd)?v.cd.slice(0,3).map(x=>clamp(+x||0,0,9)):null,sk:Array.isArray(v.sk)?[v.sk[0]?1:0,+v.sk[1]||0]:null,ab:Array.isArray(v.ab)?[v.ab[0]|0,v.ab[1]|0]:[0,0],abk:Array.isArray(v.abk)?[clamp(v.abk[0]|0,0,4),clamp(v.abk[1]|0,0,4)]:[0,0],abt:Array.isArray(v.abt)?[+v.abt[0]||0,+v.abt[1]||0]:[0,0],cg:Array.isArray(v.cg)?[clamp(+v.cg[0]||0,0,1),clamp(v.cg[1]|0,0,2),clamp(+v.cg[2]||.76,0,1),clamp(+v.cg[3]||.85,0,1)]:null,fm:Array.isArray(v.fm)?[clamp(+v.fm[0]||0,0,1),v.fm[1]|0,v.fm[2]|0]:null,rk:Array.isArray(v.rk)?v.rk.map(x=>x|0):null,kk:Array.isArray(v.kk)&&v.kk.length===13?v.kk.map(n):null,kb:Array.isArray(v.kb)?[String(v.kb[0]).replace(/[^A-Z]/g,'').slice(0,10),clamp(v.kb[1]|0,0,10),v.kb[2]?1:0,v.kb[3]?1:0,+v.kb[4]||0]:null,L:v.L.slice(0,28).map(a=>[clamp(a[0]|0,0,5),clamp(a[1]|0,0,5),clamp(n(a[2]),.7,1.8),clamp(n(a[3]),.7,1.8),clamp(n(a[4]),.75,1.3),a[5]?1:0,a[6]|0,clamp(a[7]|0,0,12),clamp(a[8]|0,0,2),clamp(a[9]|0,0,4),a[10]?1:0,clamp(a[11]??2,0,4),clamp(a[12]|0,0,9),clamp(a[13]|0,0,7),clamp(+a[14]||1,.2,2)])}}
+  b:(v.b||[0,0,0,0]).map(n),cs:[v.cs[0]|0,v.cs[1]|0],cd:Array.isArray(v.cd)?v.cd.slice(0,3).map(x=>clamp(+x||0,0,9)):null,sk:Array.isArray(v.sk)?[v.sk[0]?1:0,+v.sk[1]||0]:null,ab:Array.isArray(v.ab)?[v.ab[0]|0,v.ab[1]|0]:[0,0],abk:Array.isArray(v.abk)?[clamp(v.abk[0]|0,0,4),clamp(v.abk[1]|0,0,4)]:[0,0],abt:Array.isArray(v.abt)?[+v.abt[0]||0,+v.abt[1]||0]:[0,0],cg:Array.isArray(v.cg)?[clamp(+v.cg[0]||0,0,1),clamp(v.cg[1]|0,0,2),clamp(+v.cg[2]||.76,0,1),clamp(+v.cg[3]||.85,0,1)]:null,fm:Array.isArray(v.fm)?[clamp(+v.fm[0]||0,0,1),v.fm[1]|0,v.fm[2]|0]:null,rk:Array.isArray(v.rk)?v.rk.map(x=>x|0):null,kk:Array.isArray(v.kk)&&v.kk.length===13?v.kk.map(n):null,kb:Array.isArray(v.kb)?[String(v.kb[0]).replace(/[^A-Z]/g,'').slice(0,BLKN),clamp(v.kb[1]|0,0,BLKN),v.kb[2]?1:0,v.kb[3]?1:0,+v.kb[4]||0]:null,L:v.L.slice(0,28).map(a=>[clamp(a[0]|0,0,5),clamp(a[1]|0,0,5),clamp(n(a[2]),.7,1.8),clamp(n(a[3]),.7,1.8),clamp(n(a[4]),.75,1.3),a[5]?1:0,a[6]|0,clamp(a[7]|0,0,12),clamp(a[8]|0,0,2),clamp(a[9]|0,0,4),a[10]?1:0,clamp(a[11]??2,0,4),clamp(a[12]|0,0,9),clamp(a[13]|0,0,7),clamp(+a[14]||1,.2,2)])}}
 function humans(){if(NET.role==='guest')return[1];if(NET.role==='host')return[0];return M?[0,1].filter(s=>M.ctl[s]!=='cpu'):[]}
 
 /* ---------- 8-bit sound ---------- */
@@ -1283,7 +1284,7 @@ function pxBall(g,x,y,rx,ry,rot,sk){rx=Math.max(3,Math.round(rx));ry=Math.max(2,
  g.restore()}
 function kburst(g,now){g.fillStyle='#fc9c3c';g.fillRect(0,0,CW,CH);g.fillStyle='#fcd83c';const X=CW/2,Y=CH/2;for(let i=0;i<16;i++){const a0=i/16*Math.PI*2+now*.8,a1=a0+Math.PI/16;g.beginPath();g.moveTo(X,Y);g.lineTo(X+Math.cos(a0)*400,Y+Math.sin(a0)*400);g.lineTo(X+Math.cos(a1)*400,Y+Math.sin(a1)*400);g.closePath();g.fill()}}
 const RSC=document.createElement('canvas');RSC.width=34;RSC.height=46;const rsg=RSC.getContext('2d');
-function drawRusher(g,V,K,now,front){const[w,n,bad,done]=V.kb,dt=1-V.po,L=V.L&&V.L[USED5[5]+(dt?14:0)]||[0,0,1,1,1,0,0,0,0,0,0,2,0,0],f=done?1:n/10,e=K.dt>=0?K.t-K.dt:-1;
+function drawRusher(g,V,K,now,front){const[w,n,bad,done]=V.kb,dt=1-V.po,L=V.L&&V.L[USED5[5]+(dt?14:0)]||[0,0,1,1,1,0,0,0,0,0,0,2,0,0],f=done?1:n/BLKN,e=K.dt>=0?K.t-K.dt:-1;
  const x=Math.round(320-f*110-(done&&e>0?Math.min(1,e/.25)*25:0)),y=Math.round(172-(done&&e>0?Math.sin(Math.min(1,e/.5)*Math.PI)*34:0)),sc=2.7;
  rsg.clearRect(0,0,34,46);drawPV(rsg,17,44,{sh:L[0],sa:L[1],b:L[2],ab:L[3],h:L[4],hy:L[5],lk:L[7],sl:L[8],cl:L[9],num:L[6],pose:done?'up':'',nosh:true},V.tm[dt],done?0:1+Math.floor(now*12)%4,'side',-1,0);
  g.save();g.translate(x,y);if(done&&e>0)g.rotate(-.5*Math.min(1,e/.3));g.drawImage(RSC,-17*sc,-44*sc,34*sc,46*sc);g.restore();
@@ -1342,9 +1343,9 @@ function flightScene(g,V,K,p,now){p=clamp(p,0,1);const lerp=(a,b,t)=>a+(b-a)*t,f
    if(K.ok)for(let i=0;i<50;i++){g.fillStyle=['#fcd83c','#f04c4c','#3cbcfc','#5cfc5c','#fff'][i%5];g.fillRect((i*53+Math.round(now*30*(i%3+1)))%CW,(i*29+Math.round((p-.75)*500))%CH,2,2)}}
   else if(K.n===3)txt('BOOMING PUNT!',CW/2,44,'#fcfc7c',8)}
  txt(['WHIFFED','WEAK','GOOD','PERFECT'][K.n]+' KICK',CW/2,CH-10,['#f04c4c','#fc9c3c','#fcfc7c','#5cfc5c'][K.n],8)}
-function drawBlock(V,now){const[w,n,bad,done,t]=V.kb;const bw=Math.min(22,Math.floor((CW-40)/10)-3),gap=3,W=10*bw+9*gap,x0=Math.round(CW/2-W/2),y0=Math.round(CH*.2);cx.fillStyle='rgba(0,0,0,.82)';cx.fillRect(x0-8,y0-20,W+16,bw+32);
+function drawBlock(V,now){const[w,n,bad,done,t]=V.kb;const bw=Math.min(22,Math.floor((CW-40)/BLKN)-3),gap=3,W=BLKN*bw+(BLKN-1)*gap,x0=Math.round(CW/2-W/2),y0=Math.round(CH*.2);cx.fillStyle='rgba(0,0,0,.82)';cx.fillRect(x0-8,y0-20,W+16,bw+32);
  txt(done?'BLOCKED!':bad?'MISSED THE BLOCK':'BLOCK IT! TYPE:',CW/2,y0-8,done?'#5cfc5c':bad?'#f04c4c':(Math.floor(now*6)%2?'#ffd23c':'#fff'),8);
- for(let i=0;i<10;i++){const x=x0+i*(bw+gap),st=i<n?1:(bad&&i===n?2:0);cx.fillStyle=st===1?'#3cdc3c':st===2?'#e83c3c':'#fff';cx.fillRect(x,y0,bw,bw);cx.fillStyle='#000';cx.fillRect(x+2,y0+2,bw-4,bw-4);txt(w[i],x+bw/2,y0+bw/2+4,st===1?'#5cfc5c':st===2?'#f04c4c':'#fff',bw>=18?10:8)}}
+ for(let i=0;i<BLKN;i++){const x=x0+i*(bw+gap),st=i<n?1:(bad&&i===n?2:0);cx.fillStyle=st===1?'#3cdc3c':st===2?'#e83c3c':'#fff';cx.fillRect(x,y0,bw,bw);cx.fillStyle='#000';cx.fillRect(x+2,y0+2,bw-4,bw-4);txt(w[i],x+bw/2,y0+bw/2+4,st===1?'#5cfc5c':st===2?'#f04c4c':'#fff',bw>=18?10:8)}}
 function drawKick(V,now){const k=V.kk,K={fg:k[0]===1||k[0]===3?1:0,tee:k[0]>=1,ko:k[0]===2,t:k[1],keys:[k[2],k[3],k[4]],n:clamp(k[5]|0,0,3),bad:k[6],dt:k[7],ok:k[8],dist:k[9],sch:k[10],drift:k[11],rd:k[12]},e=K.dt>=0?K.t-K.dt:-1;
  cx.imageSmoothingEnabled=false;
  if(!K.rd){kickScene(kcx,V,{...K,t:9,n:0},now);blitK();cx.fillStyle='rgba(0,0,0,.45)';cx.fillRect(0,0,CW,CH);return}
