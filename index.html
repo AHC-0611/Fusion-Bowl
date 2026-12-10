@@ -83,7 +83,7 @@ html.lock{overflow:hidden}
   <button class="ai" data-go="controls">CONTROLS</button>
  </nav>
  <p class="tiny">↑ ↓ CHOOSE · ENTER SELECT</p></div>
- <div class="hcoin" id="hCoin"></div><div class="hver">VERSION 14.1</div></div>
+ <div class="hcoin" id="hCoin"></div><div class="hver">VERSION 14.2</div></div>
 <header class="top"><h1>Fusion <b>Bowl</b></h1><nav><a href="#play">Play</a><a href="#packs">Packs</a><a href="#me">Create Player</a><a href="#locker">Customize</a><a href="#lab">Player Lab</a><a href="#team">My Players</a><a href="#trade" class="trl">Trade</a><a href="#teams">My Teams</a><a href="#book">Collection</a><a href="#controls">Controls</a><a href="#credits" id="credL" class="credl">Credits</a></nav><span class="tcoin" id="tCoin" title="Your coins"></span></header>
 
 <style>
@@ -175,7 +175,7 @@ html.lock{overflow:hidden}
     <div class="mgrp"><h3>On this computer</h3><div class="diffrow"><span>CPU difficulty</span><div class="seg" id="diffSeg"></div></div><div class="modes"><button class="btn hot" id="goCpu">1P vs CPU</button><button class="btn" id="goLocal">2P same keyboard</button><button class="btn" id="goTut">Tutorial</button></div><button class="btn hot" id="poBtn"></button><p class="trophies" id="trophies"></p></div>
     <div class="mgrp"><h3>Online with a friend</h3><p class="mnote">One player hosts and reads out the 4-letter code. The other types it in and joins.</p>
     <details class="hsd"><summary>Host settings: 5 on 5, 4 quarters of 3 min</summary><div class="hostset"><label>Players per side<select id="hsSize"><option value="5">5 on 5</option><option value="7">7 on 7</option></select></label><label>Quarter length<select id="hsQL"><option value="60">1 min</option><option value="120">2 min</option><option value="180" selected>3 min</option><option value="300">5 min</option></select></label><select id="hsQ" hidden><option value="4" selected>4</option></select><label>Pass-rush wall<select id="hsWall"><option value="1">On</option><option value="0">Off</option></select></label></div></details><div class="online"><button class="btn" id="goHost">Host online</button><input id="code" maxlength="4" placeholder="CODE" aria-label="Room code"><button class="btn" id="goJoin">Join</button></div></div>
-    <p class="status" id="status" role="status"></p><p class="mver">Game version 14.1</p>
+    <p class="status" id="status" role="status"></p><p class="mver">Game version 14.2</p>
    </div>
   </div>
   <div class="ov" id="final" hidden><div class="final"><h2 id="fbig"></h2><p id="fsmall"></p><div id="fpo"></div><div id="fstats"></div><div class="row"><button class="btn hot" id="again">Rematch</button><button class="btn" id="tomenu">Main menu</button></div></div></div>
@@ -1284,31 +1284,30 @@ function pxBall(g,x,y,rx,ry,rot,sk){rx=Math.max(3,Math.round(rx));ry=Math.max(2,
 function kburst(g,now){g.fillStyle='#fc9c3c';g.fillRect(0,0,CW,CH);g.fillStyle='#fcd83c';const X=CW/2,Y=CH/2;for(let i=0;i<16;i++){const a0=i/16*Math.PI*2+now*.8,a1=a0+Math.PI/16;g.beginPath();g.moveTo(X,Y);g.lineTo(X+Math.cos(a0)*400,Y+Math.sin(a0)*400);g.lineTo(X+Math.cos(a1)*400,Y+Math.sin(a1)*400);g.closePath();g.fill()}}
 const RSC=document.createElement('canvas');RSC.width=34;RSC.height=46;const rsg=RSC.getContext('2d');
 function drawRusher(g,V,K,now,front){const[w,n,bad,done]=V.kb,dt=1-V.po,L=V.L&&V.L[USED5[5]+(dt?14:0)]||[0,0,1,1,1,0,0,0,0,0,0,2,0,0],f=done?1:n/10,e=K.dt>=0?K.t-K.dt:-1;
- const x=Math.round(330-f*95-(done&&e>0?Math.min(1,e/.25)*25:0)),y=Math.round(176-(done&&e>0?Math.sin(Math.min(1,e/.5)*Math.PI)*40:0)),sc=3.4;
+ const x=Math.round(320-f*110-(done&&e>0?Math.min(1,e/.25)*25:0)),y=Math.round(172-(done&&e>0?Math.sin(Math.min(1,e/.5)*Math.PI)*34:0)),sc=2.7;
  rsg.clearRect(0,0,34,46);drawPV(rsg,17,44,{sh:L[0],sa:L[1],b:L[2],ab:L[3],h:L[4],hy:L[5],lk:L[7],sl:L[8],cl:L[9],num:L[6],pose:done?'up':'',nosh:true},V.tm[dt],done?0:1+Math.floor(now*12)%4,'side',-1,0);
  g.save();g.translate(x,y);if(done&&e>0)g.rotate(-.5*Math.min(1,e/.3));g.drawImage(RSC,-17*sc,-44*sc,34*sc,46*sc);g.restore();
- if(!done&&n>0){g.fillStyle='rgba(255,255,255,.6)';for(let i=0;i<3;i++)g.fillRect(x+40+i*14,y-80+i*22,22,4)}}
-function kickScene(g,V,K,now){const tm=V.tm[V.po],c1=kcol(TEAMS[tm]);g.drawImage(kickBG(tm),0,0);if(V.kb&&!K.ko)drawRusher(g,V,K,now,0);g.save();
- const e=K.dt>=0?K.t-K.dt:-1,q=K.n/3,ez=x=>x*x;
- let a;if(e<0)a=-.34-.03*K.n+Math.sin(now*3)*.02;else if(e<.3)a=-.46+.58*ez(e/.3);else{const f=Math.min(1,(e-.3)/.3);a=.12+(K.fg?.5:.85)*f*(2-f)}
- const HX=82,HY=-67,LG=170,ax=HX+LG*Math.sin(a),ay=HY+LG*Math.cos(a);
- let bx=214,by=130,br=0;
- if(!K.tee){if(e<0)by=86+Math.round(Math.sin(now*2));else if(e<.3)by=86+44*ez(e/.3)}
- const BLK=V.kb&&V.kb[3];if(e>=.3){const p=e-.3,sp=.5+q;if(BLK){bx+=p*120;by-=p*260-p*p*500;br=p*18}else if(K.fg){bx+=p*520*sp;by-=p*300*sp}else{bx+=p*330*sp;by-=p*460*sp}br=BLK?br:p*(K.fg?14+q*12:6+q*4)}
- if(!K.tee&&e>=0&&e<.3)br=-.35+e*1.2;
- if(K.tee){g.fillStyle='#000';g.fillRect(205,145,18,5);g.fillRect(209,149,10,14);g.fillStyle='#e8601c';g.fillRect(206,146,16,3);g.fillRect(210,149,8,13);g.fillStyle='#b84010';g.fillRect(210,158,8,4)}
- if(by>100){g.fillStyle='rgba(0,0,0,.28)';g.fillRect(Math.round(bx-17),164,34,3)}
- g.fillStyle='rgba(0,0,0,.28)';g.fillRect(Math.round(ax-20),166,72,3);
- if(!K.tee){const op=e<0?0:Math.min(1,e/.15),hy=e<0?by:86+Math.round(op*-6),hxl=bx-24-Math.round(op*18),hxr=bx+24+Math.round(op*18);for(const[hx,sg2]of[[hxl,-1],[hxr,1]]){pixLine(g,hx+sg2*30,-10,hx,hy,16,'#141418');pixLine(g,hx+sg2*30,-10,hx,hy,12,c1);pixLine(g,hx+sg2*16,hy-24,hx,hy,10,'#e8b090');g.fillStyle='#141418';g.fillRect(hx-8,hy-7,16,15);g.fillStyle='#f6f6fa';g.fillRect(hx-7,hy-6,14,13);g.fillStyle='#c4c4d2';g.fillRect(hx-7,hy+4,14,3)}}
- const mx=HX+(ax-HX)*.5,my=HY+(ay-HY)*.5;
- pixLine(g,HX,HY,mx,my,54,'#141418');pixLine(g,HX,HY,mx,my,50,'#ececf2');pixLine(g,HX+11,HY,mx+11,my,6,c1);pixLine(g,HX-14,HY,mx-14,my,4,'#c8c8d4');
- pixLine(g,mx,my,ax,ay,46,'#141418');pixLine(g,mx,my,ax,ay,42,c1);pixLine(g,mx+12,my,ax+12,ay,4,'rgba(255,255,255,.25)');
- const sx=(t,w)=>pixLine(g,mx+(ax-mx)*t,my+(ay-my)*t,mx+(ax-mx)*(t+.05),my+(ay-my)*(t+.05),w,'#f6f6fa');sx(.55,42);sx(.72,42);
- g.save();g.translate(Math.round(ax),Math.round(ay));g.rotate(a*.45);g.drawImage(shoeCan(tm),-36,-5,144,63);g.restore();
- if(e>=.26&&e<.5){const k=1-(e-.26)/.24,X=196,Y=138;g.fillStyle='#fff';for(let i=0;i<8;i++){const an=i/8*Math.PI*2,r=10+22*(1-k);pixLine(g,X+Math.cos(an)*6,Y+Math.sin(an)*6,X+Math.cos(an)*r,Y+Math.sin(an)*r,2,i%2?'#fcfc7c':'#fff')}
-  txt(['BONK','THUD!','THWACK!','BOOM!!'][K.n],226,104,['#c8c8d8','#fc9c3c','#fcfc7c','#5cfc5c'][K.n],16)}
- if(e>=.3){g.fillStyle='rgba(255,255,255,.7)';for(let i=0;i<6;i++){const y=by-12+i*5,l=30+((i*37)%40);g.fillRect(Math.round(bx-l-14),Math.round(y),l,1)}}
- pxBall(g,bx,by,21,13,-.35+br);g.restore()}
+ if(!done&&n>0){g.fillStyle='rgba(255,255,255,.6)';for(let i=0;i<3;i++)g.fillRect(x+30+i*12,y-64+i*18,18,3)}}
+function kickScene(g,V,K,now){const tm=V.tm[V.po],c1=kcol(TEAMS[tm]);g.drawImage(kickBG(tm),0,0);
+ const e=K.dt>=0?K.t-K.dt:-1,q=K.n/3,GY=172,sc=2.7,BLK=V.kb&&V.kb[3];
+ const kx=Math.round(e<0?92:e<.3?92+36*(e/.3):128),hipX=kx+4,hipY=GY-15*sc;
+ let a;if(e<0)a=0;else if(e<.3){const f=e/.3;a=f<.6?-.9*(f/.6):-.9+1.4*((f-.6)/.4)}else{const f=Math.min(1,(e-.3)/.3);a=.5+(K.fg?.9:1.3)*f*(2-f)}
+ const LG=15*sc,fx=hipX+LG*Math.sin(a),fy=hipY+LG*Math.cos(a),cX=kx+4+LG*Math.sin(.5)+6,cY=GY-10;
+ let bx=cX,by=cY,br=0;
+ if(!K.tee){if(e<0)by=hipY-4+Math.round(Math.sin(now*2));else if(e<.3)by=hipY-4+(cY-hipY+4)*(e/.3)**2;bx=e<0?kx+30:e<.3?kx+30+(cX-kx-30)*(e/.3):cX}
+ if(e>=.3){const p=e-.3,sp=.5+q;if(BLK){bx+=p*60;by-=p*200-p*p*420;br=p*18}else if(K.fg){bx+=p*420*sp;by-=p*260*sp;br=p*(14+q*12)}else{bx+=p*260*sp;by-=p*400*sp;br=p*(6+q*4)}}
+ if(K.tee){const tx=Math.round(cX),ty=GY;g.fillStyle='#000';g.fillRect(tx-5,ty-6,10,4);g.fillRect(tx-3,ty-3,6,4);g.fillStyle='#e8601c';g.fillRect(tx-4,ty-5,8,2);g.fillRect(tx-2,ty-3,4,3)}
+ g.fillStyle='rgba(0,0,0,.28)';g.fillRect(kx-30,GY-1,60,4);if(by>GY-30){g.fillStyle='rgba(0,0,0,.25)';g.fillRect(Math.round(bx-9),GY-1,18,3)}
+ if(V.kb&&!K.ko)drawRusher(g,V,K,now,0);
+ const L=V.L&&V.L[USED5[0]+(V.po?14:0)]||[0,0,1,1,1,0,10,0,0,0,0,2,0,0],run=e>=0&&e<.3;
+ rsg.clearRect(0,0,34,46);drawPV(rsg,17,44,{sh:L[0],sa:L[1],b:L[2],ab:L[3],h:L[4],hy:L[5],lk:L[7],sl:L[8],cl:L[9],num:L[6],pose:!K.tee&&e<.25?'':'',ball:!K.tee&&e<0,nosh:true,sp:L[13]},tm,run?1+Math.floor(e*20)%4:0,'side',1,0);
+ g.save();g.translate(kx,GY);if(e>=.3)g.rotate(-.12*Math.min(1,(e-.3)/.2));g.drawImage(RSC,-17*sc,-44*sc,34*sc,46*sc);g.restore();
+ if(e>=0){pixLine(g,hipX,hipY,fx,fy,4*sc+2,'#141418');pixLine(g,hipX,hipY,hipX+(fx-hipX)*.55,hipY+(fy-hipY)*.55,4*sc,'#f6f6fa');pixLine(g,hipX+(fx-hipX)*.55,hipY+(fy-hipY)*.55,fx,fy,3*sc,c1);
+  g.save();g.translate(Math.round(fx),Math.round(fy));g.rotate(a*.6);g.fillStyle='#141418';g.fillRect(-6,-5,20,10);g.fillStyle='#f6f6fa';g.fillRect(-5,-4,18,6);g.fillStyle=c1;g.fillRect(-1,-4,8,2);g.fillStyle='#2a2a30';g.fillRect(-5,2,18,2);g.restore()}
+ if(e>=.26&&e<.5){const k=1-(e-.26)/.24,X=cX,Y=cY;for(let i=0;i<8;i++){const an=i/8*Math.PI*2,r=8+18*(1-k);pixLine(g,X+Math.cos(an)*5,Y+Math.sin(an)*5,X+Math.cos(an)*r,Y+Math.sin(an)*r,2,i%2?'#fcfc7c':'#fff')}
+  txt(['BONK','THUD!','THWACK!','BOOM!!'][K.n],cX+20,cY-50,['#c8c8d8','#fc9c3c','#fcfc7c','#5cfc5c'][K.n],16)}
+ if(e>=.3){g.fillStyle='rgba(255,255,255,.7)';for(let i=0;i<5;i++){const y=by-8+i*4,l=16+((i*37)%24);g.fillRect(Math.round(bx-l-10),Math.round(y),l,1)}}
+ pxBall(g,bx,by,10,6,-.35+br)}
 function keycap(x,y,k,sch,st,now){const face=['#e8e8f0','#fcfc7c','#5cd85c','#f04c4c','#7a7a8a'][st],side=['#9a9aa8','#c8a830','#2a8a2a','#a02020','#4a4a5a'][st],X=Math.round(x-16),Y=Math.round(y-14)+(st===2?2:0);
  cx.fillStyle='#000';cx.fillRect(X-2,Y-2,36,34);cx.fillStyle=side;cx.fillRect(X,Y,32,30);cx.fillStyle=face;cx.fillRect(X+2,Y+1,28,23);cx.fillStyle='rgba(255,255,255,.6)';cx.fillRect(X+3,Y+2,26,2);
  if(st===1&&Math.floor(now*6)%2){cx.fillStyle='#fff';cx.fillRect(X-5,Y-5,42,2);cx.fillRect(X-5,Y+33,42,2);cx.fillRect(X-5,Y-5,2,40);cx.fillRect(X+35,Y-5,2,40)}
