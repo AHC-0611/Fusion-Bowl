@@ -83,7 +83,7 @@ html.lock{overflow:hidden}
   <button class="ai" data-go="controls">CONTROLS</button>
  </nav>
  <p class="tiny">↑ ↓ CHOOSE · ENTER SELECT</p></div>
- <div class="hcoin" id="hCoin"></div><div class="hver">VERSION 15.5</div></div>
+ <div class="hcoin" id="hCoin"></div><div class="hver">VERSION 15.6</div></div>
 <header class="top"><h1>Fusion <b>Bowl</b></h1><nav><a href="#play">Play</a><a href="#packs">Packs</a><a href="#me">Create Player</a><a href="#locker">Customize</a><a href="#lab">Player Lab</a><a href="#team">My Players</a><a href="#trade" class="trl">Trade</a><a href="#teams">My Teams</a><a href="#book">Vault</a><a href="#controls">Controls</a><a href="#credits" id="credL" class="credl">Credits</a></nav><span class="tcoin" id="tCoin" title="Your coins"></span></header>
 
 <style>
@@ -176,7 +176,7 @@ html.lock{overflow:hidden}
     <div class="mgrp"><h3>On this computer</h3><div class="diffrow"><span>CPU difficulty</span><div class="seg" id="diffSeg"></div></div><div class="modes"><button class="btn hot" id="goCpu">1P vs CPU</button><button class="btn" id="goLocal">2P same keyboard</button><button class="btn" id="goTut">Tutorial</button></div><button class="btn hot" id="poBtn"></button><p class="trophies" id="trophies"></p></div>
     <div class="mgrp"><h3>Online with a friend</h3><p class="mnote">One player hosts and reads out the 4-letter code. The other types it in and joins.</p>
     <details class="hsd"><summary>Host settings: 5 on 5, 4 quarters of 3 min</summary><div class="hostset"><label>Players per side<select id="hsSize"><option value="5">5 on 5</option><option value="7">7 on 7</option></select></label><label>Quarter length<select id="hsQL"><option value="60">1 min</option><option value="120">2 min</option><option value="180" selected>3 min</option><option value="300">5 min</option></select></label><select id="hsQ" hidden><option value="4" selected>4</option></select><label>Pass-rush wall<select id="hsWall"><option value="1">On</option><option value="0">Off</option></select></label></div></details><div class="online"><button class="btn" id="goHost">Host online</button><input id="code" maxlength="4" placeholder="CODE" aria-label="Room code"><button class="btn" id="goJoin">Join</button></div></div>
-    <p class="status" id="status" role="status"></p><p class="mver">Game version 15.5</p>
+    <p class="status" id="status" role="status"></p><p class="mver">Game version 15.6</p>
    </div>
   </div>
   <div class="ov" id="final" hidden><div class="final"><h2 id="fbig"></h2><p id="fsmall"></p><div id="fpo"></div><div id="fstats"></div><div class="row"><button class="btn hot" id="again">Rematch</button><button class="btn" id="tomenu">Main menu</button></div></div></div>
@@ -1146,7 +1146,14 @@ function drawPV(g,X,Y,v,ti,fr,view,dir,st){if(v.hs&&v.hs!==1&&!v._in){hsg.clearR
   if(cage){R(dir>0?5:-6,yH+4,1,4,G);R(dir>0?fx:fx-1,yH+7,5,1,G)}}}
 function stars(R,yH){R(-5,yH-3,1,1,'#fcbc3c');R(0,yH-5,1,1,'#fff');R(5,yH-3,1,1,'#fcbc3c')}
 function drawP(g,X,Y,v,ti,fr,dir,st){drawPV(g,X,Y,v,ti,fr,'side',dir,st)}
-const SC=document.createElement('canvas');SC.width=34;SC.height=46;const scx=SC.getContext('2d');
+const SC=document.createElement('canvas');SC.width=34;SC.height=46;const scx=SC.getContext('2d',{willReadFrequently:true});
+/* Sprite polish: dark outline, light from the top-left, soft shade toward the feet */
+let SPFX=true;const spfxBuf=new Uint8ClampedArray(34*46*4);
+function spriteFX(g){const im=g.getImageData(0,0,34,46),d=im.data,s0=spfxBuf;s0.set(d);const W=34,H=46,sol=(x,y)=>x>=0&&y>=0&&x<W&&y<H&&s0[(y*W+x)*4+3]>200;
+ let top=H,bot=0;for(let y=0;y<H;y++)for(let x=0;x<W;x++)if(s0[(y*W+x)*4+3]>200){if(y<top)top=y;if(y>bot)bot=y}if(top>=bot)return;const hh=bot-top+1;
+ for(let y=0;y<H;y++)for(let x=0;x<W;x++){const i=(y*W+x)*4;if(s0[i+3]>200){let f=1;if(!sol(x-1,y)||!sol(x,y-1))f+=.16;if(!sol(x+1,y))f-=.16;if(!sol(x,y+1)&&y<bot-1)f-=.08;f-=((y-top)/hh)*.12;if(f!==1){d[i]=Math.min(255,s0[i]*f);d[i+1]=Math.min(255,s0[i+1]*f);d[i+2]=Math.min(255,s0[i+2]*f)}}
+  else if(sol(x-1,y)||sol(x+1,y)||sol(x,y-1)||sol(x,y+1)){const a=s0[i+3];d[i]=Math.round(14*(1-a/255)+s0[i]*a/255*.4);d[i+1]=Math.round(14*(1-a/255)+s0[i+1]*a/255*.4);d[i+2]=Math.round(22*(1-a/255)+s0[i+2]*a/255*.4);d[i+3]=Math.max(a,200)}}
+ g.putImageData(im,0,0)}
 let fieldD=null;const HZ=56,FOC=150;let img=cx.createImageData(CW,CH);
 const mkc=(w,h)=>{const c=document.createElement('canvas');c.width=w;c.height=h;return c};
 const crowdF=[mkc(640,26),mkc(640,26)];
@@ -1170,12 +1177,13 @@ function skyDecor(g,W,hz,t,pan,crowd){const sx=Math.round(W*.8-pan*.2);g.fillSty
  birds(g,W,performance.now()/1000,4)}
 let cZ=20,cXw=0,cH=6,SG=1;
 const proj=(x,z)=>{const d=(z-cZ)*SG;if(d<.8)return null;return {sx:CW/2+(cXw-x)*SG*FOC/d,sy:HZ+cH*FOC/d,k:FOC/d,d}};
-function mode7(){const D=img.data,F=fieldD,BW=bg.width,BH=bg.height;
+function mode7(){const D=img.data,F=fieldD,BW=bg.width,BH=bg.height,T7=performance.now()/1000;
  for(let y=0;y<HZ;y++){const[r,g,b]=skyRow(y,HZ);for(let x=0;x<CW;x++){const i=(y*CW+x)*4;D[i]=r;D[i+1]=g;D[i+2]=b;D[i+3]=255}}
  for(let y=HZ;y<CH;y++){const d=cH*FOC/(y-HZ+.5),wz=cZ+SG*d,fog=clamp((d-25)/75,0,.85),ty=BGX+(wz+10)*PX;
   for(let x=0;x<CW;x++){const wx=cXw-SG*(x-CW/2)*d/FOC,i=(y*CW+x)*4;let r=24,g=60,b=40;
    if(wx>-29.5&&wx<29.5&&wz>-13&&wz<113){const tx=Math.floor(ty),txy=Math.floor(BGY+(wx+26.67)*PX);
     if(txy>=BGY-3&&txy<BGY+FH+3&&tx>=0&&tx<BW){const j=(txy*BW+tx)*4;r=F[j];g=F[j+1];b=F[j+2]}else{r=30;g=110;b=50}}
+   {const ad=wx<0?-wx:wx;let L=1+.075*Math.sin(wx*.07+wz*.025+T7*.22)*Math.sin(wz*.045-T7*.15);if(ad>20.5)L-=Math.min(.3,(ad-20.5)*.06);if(wx>12)L-=Math.min(.06,(wx-12)*.008);r*=L*1.03;g*=L;b*=L*.97}
    D[i]=r+(190-r)*fog;D[i+1]=g+(220-g)*fog;D[i+2]=b+(245-b)*fog;D[i+3]=255}}
  cx.putImageData(img,0,0)}
 const wc=document.createElement('canvas');wc.width=CW;wc.height=CH;const wcx=wc.getContext('2d');let wimg=wcx.createImageData(CW,CH);
@@ -1290,7 +1298,8 @@ const ZORP={fn:'Zorp',ln:'',pos:'WR',num:51,sk:0,lk:0,sz:2,sp:10,b:5};
 const QREW=[{c:150,t:'+150 COINS'},{c:150,t:'+150 COINS'},{c:150,t:'+150 COINS'},{c:150,t:'+150 COINS'},{k:'trl',i:9,c:200,t:'FIREWORKS BALL TRAIL'},{k:'ball',i:12,c:1000,t:'BLIMP BALL FOOTBALL'},{k:'trl',i:10,c:2500,t:'METEOR BALL TRAIL'},{pl:ZORP,c:5000,t:'ZORP THE ALIEN · FUSION LEGEND'},{k:'ball',i:13,c:10000,t:'JUPITER FOOTBALL'},{c:150,t:'+150 COINS'},{k:'trl',i:11,c:2000,t:'DRAGON FIRE BALL TRAIL'},{k:'ball',i:14,c:7500,t:'TITAN FOOTBALL'}];
 function grantQS(k){LAB.qsRew=LAB.qsRew||[];if(LAB.qsRew.includes(k))return false;LAB.qsRew.push(k);const R2=QREW[k];LAB.coins+=R2.c|0;if(R2.k&&!LAB.cos[R2.k].includes(R2.i))LAB.cos[R2.k].push(R2.i);if(R2.pl&&!LAB.hy.some(h=>h.nm===nmKey(R2.pl)))LAB.hy.push(xmPlayer(R2.pl,6));saveLab();try{renderPacks();buildParts();buildSign();updateLab()}catch(e){}return true}
 let QSL=null;const QOFF=document.createElement('canvas');QOFF.width=320;QOFF.height=180;const qoff=QOFF.getContext('2d');
-const COINQ=[],COINT_=[{v:null},{v:null}];
+const COINQ=[],COINT_=[{v:null},{v:null}],DUST=[];let VIG=null,VIGW=0;
+function vignette(){if(!VIG||VIGW!==CW){VIGW=CW;VIG=document.createElement('canvas');VIG.width=CW;VIG.height=CH;const g=VIG.getContext('2d'),gr=g.createRadialGradient(CW/2,CH*.55,CH*.35,CW/2,CH*.55,Math.max(CW,CH)*.78);gr.addColorStop(0,'rgba(0,0,0,0)');gr.addColorStop(1,'rgba(0,0,0,.32)');g.fillStyle=gr;g.fillRect(0,0,CW,CH);const tg=g.createLinearGradient(0,0,0,CH*.4);tg.addColorStop(0,'rgba(255,240,200,.10)');tg.addColorStop(1,'rgba(255,240,200,0)');g.fillStyle=tg;g.fillRect(0,0,CW,CH*.4)}cx.drawImage(VIG,0,0)}
 function render(V,dt){const now=performance.now()/1000;
  if(!V){SG=1;cZ=34;cXw=0;cH=7;if(fieldD)mode7();skyDecor(cx,CW,HZ,0,0,true);bleachers();return}
  const fk=V.po+'|'+V.tm.join()+'|'+(document.fonts?document.fonts.status:'');if(fk!==fieldKey||!fieldD){fieldKey=fk;drawField(TEAMS[V.tm[V.po]],TEAMS[V.tm[1-V.po]]);fieldD=bgx.getImageData(0,0,bg.width,bg.height).data}
@@ -1314,8 +1323,8 @@ function render(V,dt){const now=performance.now()/1000;
   for(let i=0;i<N;i++){const an=i*2.399,rr=gr*Math.sqrt((i+.5)/N),px=gx+Math.cos(an)*rr,pz=gz+Math.sin(an)*rr,P=proj(px,pz);if(!P)continue;const col=mud||i%3?'110,68,36':'244,240,232';
    if(gt<0){const f=clamp((gt+.9-(i%6)*.06)/.6,0,1);if(f<=0)continue;if(f<1){const sy=P.sy-(1-f)*CH*.9,z=Math.max(2,Math.round(P.k*.35));cx.fillStyle=`rgb(${col})`;cx.fillRect(Math.round(P.sx-z/2+(1-f)*(i%2?20:-20)),Math.round(sy-z/2),z,z);continue}}
    const w=Math.max(2,Math.round(P.k*(mud?.9:.75))),h=Math.max(1,Math.round(w*.4));cx.fillStyle=`rgba(${col},${.85*fade})`;cx.fillRect(Math.round(P.sx-w/2),Math.round(P.sy-h/2),w,h);cx.fillRect(Math.round(P.sx-w/4),Math.round(P.sy-h),Math.round(w/2),h*2)}}
- const gl=NET.role==='guest',list=[];
- for(const en of V.e){const[li,x,z,f,sp,st,hb,rot,lift,ct]=en;let A=ANI[li];if(!A||!gl)A=ANI[li]={x,z,ph:A?A.ph:0};else{A.x+=(x-A.x)*.45;A.z+=(z-A.z)*.45}A.ph+=sp*dt*2.4;const P=proj(A.x,A.z);if(P)list.push({li,P,f,sp,st,A,hb,rot:rot||0,lift:lift||0,ct:ct||0})}
+ const gl=NET.role==='guest',list=[];for(let i=DUST.length-1;i>=0;i--){const d2=DUST[i];d2.t+=dt;if(d2.t>.55){DUST.splice(i,1);continue}const P=proj(d2.x,d2.z);if(!P)continue;const r=Math.max(1,P.k*(.18+d2.t*.5)),al=.42*(1-d2.t/.55);cx.fillStyle=`rgba(214,200,160,${al.toFixed(2)})`;cx.fillRect(Math.round(P.sx-r),Math.round(P.sy-r*.6-d2.t*P.k*.4),Math.round(r*2),Math.max(1,Math.round(r*1.1)))}
+ for(const en of V.e){const[li,x,z,f,sp,st,hb,rot,lift,ct]=en;let A=ANI[li];if(!A||!gl)A=ANI[li]={x,z,ph:A?A.ph:0};else{A.x+=(x-A.x)*.45;A.z+=(z-A.z)*.45}A.ph+=sp*dt*2.4;if(V.ph==='live'&&(sp>6.2||st===8)&&Math.random()<dt*(st===8?20:5)&&DUST.length<60)DUST.push({x:A.x+(Math.random()-.5)*.6,z:A.z-.3,t:0});const P=proj(A.x,A.z);if(P)list.push({li,P,f,sp,st,A,hb,rot:rot||0,lift:lift||0,ct:ct||0})}
  if(V.ph!=='final'&&V.ph!=='select'||V.ph==='select')for(const[k,rx,rz,rf]of[[0,-18.5,V.los+9,Math.PI/2],[1,18.5,V.los+9,-Math.PI/2],[2,-7,V.los+15,Math.PI]]){const P=proj(rx,rz);if(P)list.push({li:100+k,ref:1,P,f:rf,sp:0,st:0,A:{x:rx,z:rz,ph:0},hb:0,rot:0,lift:0,ct:0})}
  list.sort((a,b)=>b.P.d-a.P.d);let cdxS=0;
  for(const p of list){const a=p.ref?[2,2,1,1,1,0,0,0,0,0,0,2,0,4]:V.L[p.li]||[0,0,1,1,1,0,0],s=Math.min(5,p.P.k*2/34)*SIZES[a[11]??2].k;if(s<.25)continue;
@@ -1332,6 +1341,7 @@ function render(V,dt){const now=performance.now()/1000;
   else if(cel===7){cdx=Math.round(Math.sin(now*16+p.li)*3*s);pose=Math.floor(now*8)%2?'up':'';fr=1+Math.floor(now*12)%4}
   const spun=Math.abs(rs)>.05||LF>.05;
   scx.clearRect(0,0,34,46);drawPV(scx,17,44,{sh:a[0],sa:a[1],b:a[2],ab:a[3],h:a[4],hy:a[5],lk:a[7],sl:a[8],cl:a[9],num:a[6],pose,ball:!!p.hb,nosh:spun,sp:a[13]},V.tm[p.li<14?0:1],fr,spun?'side':view,spun?(rs>=0?1:-1):dir,p.st===2?2:p.st===1?1:0);
+  if(SPFX&&s>=.55)spriteFX(scx);
   const hsc=a[14]||1,sw=(hsc>1?1+(hsc-1)*.2:hsc)*spq,sh2=hsc,W2=Math.max(1,Math.round(34*s*sw)),H2=Math.max(1,Math.round(46*s*sh2));
   if(spun){const ls=Math.abs(Math.sin(rs));if(true){cx.fillStyle='rgba(0,0,0,.3)';cx.fillRect(Math.round(p.P.sx-8*s),Math.round(p.P.sy-s),Math.round(16*s),Math.max(1,Math.round(2*s)))}cx.save();const piv=cel===2?22*s:0;cx.translate(Math.round(p.P.sx-(cel===2?0:Math.sin(rs)*15*s)),Math.round(p.P.sy-LF*p.P.k-(cel===2?piv:ls*7*s)));cx.rotate(rs);cx.drawImage(SC,Math.round(-17*s*sw),Math.round(-44*s*sh2+piv),W2,H2);cx.restore()}
   else if(p.st===8||p.st===9){const ph=now*18+p.li,RAM=p.st===9&&view!=='side',lean=p.st===8?Math.sin(ph)*.3:RAM?0:(dir>0?1:-1)*.42,cr=p.st===9?(RAM?.8:.86):1,rw=RAM?1.12:1,jx=p.st===8?Math.round(Math.sin(ph)*4*s):0,px=Math.round(p.P.sx)+cdx+jx,py=Math.round(p.P.sy)+cdy;
@@ -1352,6 +1362,7 @@ function render(V,dt){const now=performance.now()/1000;
  cv.style.transform=V.sh?`translate(${(Math.random()*8-4)|0}px,${(Math.random()*8-4)|0}px)`:'';
  if(V.b[3]===1&&V.e[V.b[4]]&&V.ph!=='final'&&!smH){const cli=V.e[V.b[4]][0],p=list.find(q=>q.li===cli);if(p){const k=p.P.k,bob=Math.round(Math.sin(now*6)*1.5),hx=Math.round(p.P.sx),hy=Math.round(p.P.sy-(2.7+p.lift)*k)-8+bob,rx=clamp(Math.round(k*.55),6,10),ry=Math.max(4,Math.round(rx*.6));
    pxBall(cx,hx,hy-ry-4,rx,ry,0);const aw=Math.max(3,Math.round(rx*.6));cx.fillStyle='#000';for(let i=0;i<=aw+1;i++)cx.fillRect(hx-(aw+1-i),hy-2+i,(aw+1-i)*2+1,1);cx.fillStyle='#fff';for(let i=0;i<aw;i++)cx.fillRect(hx-(aw-1-i),hy-1+i,(aw-1-i)*2+1,1)}}
+ vignette();
  {const H_c=humans(),me=H_c.length===1?H_c[0]:(NET.role==='guest'?1:V.po),ec=(V.ec||[0,0]);for(const s2 of (H_c.length>1?[0,1]:[me])){const v2=ec[s2]|0,L2=COINT_[s2];if(L2.v==null||v2<L2.v)L2.v=v2;if(v2>L2.v){COINQ.push({n:v2-L2.v,l:(V.el||['',''])[s2],t:now});L2.v=v2}}
   for(let i=COINQ.length-1;i>=0;i--){const q=COINQ[i],a=now-q.t,LF=q.long?3.2:2.2;if(a<0)continue;if(a>LF){COINQ.splice(i,1);continue}const y=(TC?Math.round(CH*.13)+16:Math.round(CH*.66))-(COINQ.length-1-i)*34-Math.min(4,a*6);cx.globalAlpha=a>LF-.5?(LF-a)*2:1;{const ty2=Math.round(y),bt=q.b||'+'+q.n+' COINS',tw=(cx.font='16px '+PF,Math.max(cx.measureText(bt).width,(cx.font='8px '+PF,cx.measureText(q.l).width)))+14;cx.fillStyle=q.b?'rgba(40,10,60,.85)':'rgba(0,0,0,.72)';cx.fillRect(Math.round(CW/2-tw/2),ty2-11,tw,32);if(q.b){cx.fillStyle='#ff4cf0';cx.fillRect(Math.round(CW/2-tw/2),ty2-11,tw,1);cx.fillRect(Math.round(CW/2-tw/2),ty2+20,tw,1)}txt(bt,CW/2,ty2,q.b?'#ff4cf0':'#ffd23c',16);txt(q.l,CW/2,ty2+14,'#fff',8)};cx.globalAlpha=1}}
  if(TC){const t=TC[1],bh=Math.round(CH*.13*Math.min(1,t*3)),T=TEAMS[V.tm[TC[3]]],c1=hex(T.c1),c2=hex(T.c2);
