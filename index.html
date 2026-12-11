@@ -27,7 +27,7 @@ html{-webkit-tap-highlight-color:transparent}body{-webkit-user-select:none;user-
 
 <style>
 .tmus{font:9px "Press Start 2P",monospace;color:#fff;background:#000;border:3px solid #fff;padding:8px 10px;box-shadow:4px 4px 0 #000;cursor:pointer;margin-left:auto;margin-right:8px;white-space:nowrap}.tmus:focus-visible{outline:3px solid var(--gold)}
-.tcoin{font:11px "Press Start 2P",monospace;color:#fcbc3c;background:#000;border:3px solid #fcbc3c;padding:8px 10px;box-shadow:4px 4px 0 #000;white-space:nowrap}.tcoin::before{content:'';display:inline-block;width:10px;height:10px;border-radius:50%;background:#fcd050;border:2px solid #a8700c;margin-right:8px;vertical-align:-2px}.top nav a.trl{color:#5cfc5c}
+.tcoin{font:11px "Press Start 2P",monospace;color:#fcbc3c;background:#000;border:3px solid #fcbc3c;padding:8px 10px;box-shadow:4px 4px 0 #000;white-space:nowrap}.tcoin::before{content:'';display:inline-block;width:10px;height:10px;border-radius:50%;background:#fcd050;border:2px solid #a8700c;margin-right:8px;vertical-align:-2px}
 .top{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center;justify-content:space-between;padding:18px max(4vw,14px) 14px;max-width:calc(1240px + 8vw);margin:0 auto}
 .top h1{font-size:clamp(20px,3.4vw,34px);color:#fff;text-shadow:3px 3px 0 var(--acc)}.top h1 b{color:var(--gold);font-weight:400}
 .top nav{display:flex;gap:4px;flex-wrap:wrap}.top nav a{color:var(--mute);text-decoration:none;padding:12px 10px;font:10px "Press Start 2P",monospace}.top nav a:hover,.top nav a.cur{color:var(--gold)}.top nav a.cur{text-decoration:underline;text-underline-offset:6px}.page[hidden]{display:none}.page{min-height:60vh}
@@ -84,7 +84,7 @@ html.lock{overflow:hidden}
   <button class="ai" data-go="controls">CONTROLS</button>
  </nav>
  <p class="tiny">↑ ↓ CHOOSE · ENTER SELECT</p></div>
- <div class="hcoin" id="hCoin"></div><div class="hver">VERSION 15.14</div></div>
+ <div class="hcoin" id="hCoin"></div><div class="hver">VERSION 15.15</div></div>
 <header class="top"><h1>Fusion <b>Bowl</b></h1><nav><a href="#play">Play</a><a href="#packs">Packs</a><a href="#me">Create Player</a><a href="#locker">Customize</a><a href="#lab">Player Lab</a><a href="#team">My Players</a><a href="#trade" class="trl">Trade</a><a href="#teams">My Teams</a><a href="#book">Vault</a><a href="#controls">Controls</a><a href="#credits" id="credL" class="credl">Credits</a></nav><button class="tmus musbtn" id="musH" title="Turn the music on or off">Music on</button><span class="tcoin" id="tCoin" title="Your coins"></span></header>
 
 <style>
@@ -135,6 +135,8 @@ html.lock{overflow:hidden}
 .cav{position:relative;z-index:1;width:clamp(52px,6.4vw,78px);height:auto;aspect-ratio:1;image-rendering:pixelated;display:block;transform-origin:bottom center}.cav.talk{animation:talkbob .28s ease-in-out infinite alternate}@keyframes talkbob{from{transform:translateY(0) rotate(-2deg)}to{transform:translateY(-3px) rotate(2deg)}}.cav.quiet{filter:brightness(.75);animation:idle 2.4s ease-in-out infinite}@keyframes idle{50%{transform:translateY(1px)}}
 .cbub{max-width:min(360px,44vw);min-width:min(240px,32vw);background:rgba(10,10,18,.94);border:3px solid var(--gold);box-shadow:4px 4px 0 #000;padding:7px 9px;font:10px/1.7 "Press Start 2P",monospace;color:#fff;display:grid;gap:2px;position:relative}.cbub::before{content:'';position:absolute;right:-12px;top:50%;margin-top:-6px;border:6px solid transparent;border-left-color:var(--gold)}.cbub b{color:var(--gold);font-weight:400;font-size:8px}.comm.s .cbub{border-color:#7cd8ff}.comm.s .cbub::before{border-left-color:#7cd8ff}.comm.s .cbub b{color:#7cd8ff}
 .replay{position:absolute;inset:0;pointer-events:none;z-index:3}
+.wsign{font:clamp(26px,5.5vw,54px)/1.1 "Press Start 2P",monospace;padding:18px 22px;margin:0 auto 16px;width:max-content;max-width:100%;background:#000;border:6px solid currentColor;box-shadow:0 0 0 4px #000,8px 8px 0 4px #000;text-shadow:4px 4px 0 #000;animation:wsPop .5s steps(5) both,wsBlink .5s steps(1) .5s infinite}.wsign.win{color:#ffd23c}.wsign.lose{color:#f04c4c;animation:wsPop .5s steps(5) both}.wsign.tie{color:#c8c8d8;animation:wsPop .5s steps(5) both}
+@keyframes wsPop{0%{transform:scale(2.4);opacity:0}60%{transform:scale(.9);opacity:1}100%{transform:scale(1)}}@keyframes wsBlink{50%{color:#fff}}@media (prefers-reduced-motion:reduce){.wsign{animation:none!important}}
 .kready{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(460px,86%);background:#16161f;border:4px solid var(--gold);box-shadow:6px 6px 0 #000;padding:16px 18px;text-align:center;z-index:5}.kready h3{font:14px "Press Start 2P",monospace;color:var(--gold);margin:0 0 10px}.kready p{font-size:10px;line-height:1.8;margin:0 0 14px;color:#fff}
 .pick.solo{grid-template-columns:1fr}.pick{position:absolute;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:8px;padding:8px 10px;background:rgba(0,0,0,.86);border-top:3px solid #fff;max-height:46%;overflow:auto}
 .col h3{font-size:10px;display:flex;justify-content:space-between;gap:8px;margin-bottom:6px}.col h3 small{color:var(--mute);font-size:9px}
@@ -177,10 +179,10 @@ html.lock{overflow:hidden}
     <div class="mgrp"><h3>On this computer</h3><div class="diffrow"><span>CPU difficulty</span><div class="seg" id="diffSeg"></div></div><div class="modes"><button class="btn hot" id="goCpu">1P vs CPU</button><button class="btn" id="goLocal">2P same keyboard</button><button class="btn" id="goTut">Tutorial</button></div><button class="btn hot" id="poBtn"></button><p class="trophies" id="trophies"></p></div>
     <div class="mgrp"><h3>Online with a friend</h3><p class="mnote">One player hosts and reads out the 4-letter code. The other types it in and joins.</p>
     <details class="hsd"><summary>Host settings: 5 on 5, 4 quarters of 3 min</summary><div class="hostset"><label>Players per side<select id="hsSize"><option value="5">5 on 5</option><option value="7">7 on 7</option></select></label><label>Quarter length<select id="hsQL"><option value="60">1 min</option><option value="120">2 min</option><option value="180" selected>3 min</option><option value="300">5 min</option></select></label><select id="hsQ" hidden><option value="4" selected>4</option></select><label>Pass-rush wall<select id="hsWall"><option value="1">On</option><option value="0">Off</option></select></label></div></details><div class="online"><button class="btn" id="goHost">Host online</button><input id="code" maxlength="4" placeholder="CODE" aria-label="Room code"><button class="btn" id="goJoin">Join</button></div></div>
-    <p class="status" id="status" role="status"></p><p class="mver">Game version 15.14</p>
+    <p class="status" id="status" role="status"></p><p class="mver">Game version 15.15</p>
    </div>
   </div>
-  <div class="ov" id="final" hidden><div class="final"><h2 id="fbig"></h2><p id="fsmall"></p><div id="fpo"></div><div id="fstats"></div><div class="row"><button class="btn hot" id="again">Rematch</button><button class="btn" id="tomenu">Main menu</button></div></div></div>
+  <div class="ov" id="final" hidden><div class="final"><div class="wsign" id="wsign" hidden></div><h2 id="fbig"></h2><p id="fsmall"></p><div id="fpo"></div><div id="fstats"></div><div class="row"><button class="btn hot" id="again">Rematch</button><button class="btn" id="tomenu">Main menu</button></div></div></div>
  </div>
 </section>
 
@@ -690,9 +692,9 @@ function statPlay(k,z){if(M.tut!=null)return;const c=M.car,L=M.los,tk=M.tk;
  if(k==='int'&&z&&z.p)SS(z).int++}
 function mvpScore(x){return x.td*20+x.pass*.4+x.rush+x.rec+x.ret*.3+x.tkl*6+x.sk*14+x.int*24}
 let finKey='';
-function finExtras(V){if(!M||NET.role==='guest'){$('#fstats').innerHTML='';$('#fpo').innerHTML='';return}const key=M.sc.join()+'|'+(M.poRes||'')+'|'+LASTC;if(finKey===key)return;finKey=key;
+function finExtras(V){if(!M||NET.role==='guest'){$('#fstats').innerHTML='';$('#fpo').innerHTML='';return}const key=M.sc.join()+'|'+(M.poRes||'')+'|'+LASTC+'|'+(LAB.po?LAB.po.r:'-')+'|'+(M.gid||(M.gid=Math.random()));if(finKey===key)return;finKey=key;
  const pr=M.poRes;$('#fpo').innerHTML=pr==='champ'?`<div class="champ"><img alt="" src="${PKEMB.gold}"><b>PLAYOFF CHAMPIONS!</b><span>All ${PO_N} games won · Trophy · +3,000 coins</span></div>`:pr==='next'&&LAB.po?`<div class="champ"><b>${PO_RN[LAB.po.r-1]} WON! (${LAB.po.r} of ${PO_N})</b><span>${PO_N-LAB.po.r} more win${PO_N-LAB.po.r>1?'s':''} for the trophy. Next: ${PO_RN[LAB.po.r]} vs ${esc(TEAMS[LAB.po.opp[LAB.po.r]].name)}</span></div>`:pr==='out'?`<div class="champ out"><b>ELIMINATED</b><span>Start the playoffs again from the Play tab.</span></div>`:'';
- if(M.po)$('#again').textContent=pr==='next'?'Play the Final':'Back to menu';else $('#again').textContent='Rematch';
+ if(M.po)$('#again').textContent=pr==='next'&&LAB.po?'Play '+PO_RN[LAB.po.r].toLowerCase().replace(/\b\w/g,c=>c.toUpperCase()):'Back to menu';else $('#again').textContent='Rematch';
  const st=Object.values(M.stt||{}),tot=t=>st.filter(x=>x.t===t).reduce((a,x)=>({pass:a.pass+x.pass,rush:a.rush+x.rush,td:a.td+x.td,tkl:a.tkl+x.tkl,sk:a.sk+x.sk,int:a.int+x.int}),{pass:0,rush:0,td:0,tkl:0,sk:0,int:0}),A=tot(0),B=tot(1);
  const win=M.sc[0]===M.sc[1]?null:M.sc[0]>M.sc[1]?0:1,pool=st.filter(x=>win==null||x.t===win),mvp=pool.sort((a,b)=>mvpScore(b)-mvpScore(a))[0];
  const line=x=>[x.pass?x.pass+' pass yds':'',x.rush?x.rush+' rush yds':'',x.rec?x.rec+' rec yds':'',x.ret?x.ret+' return yds':'',x.td?x.td+' TD':'',x.tkl?x.tkl+' tackles':'',x.sk?x.sk+' sacks':'',x.int?x.int+' INT':''].filter(Boolean).join(' · ')||'Played hard';
@@ -850,8 +852,8 @@ const INSTR=[pixCan(['.........KK','........KWK','.......KNK.','......KNK..','..
  pixCan(['..........KKK','KKKKKKKKKKYYK','KYYYYYYYYYYYK','KKKKYKYKYKYYK','...KYKYKYKKKK','...KKKKKKK...'],{K:'#141418',Y:'#ffd23c'}),
  pixCan(['KKKKKKKKKKKKKKKKKK','KWWSSSSSSSSSSSSSSK','KSSSSKSSKSSKSSKSSK','KSSSSSSSSSSSSSSSSK','KKKKKKKKKKKKKKKKKK'],{K:'#141418',S:'#c8ccd8',W:'#ffffff'})];
 function cineTick(dt){const C=M.cine,e=C.e;C.t+=dt;for(const o of M.E){o.vx=0;o.vz=0}const ez=x=>x<.5?2*x*x:1-(-2*x+2)**2/2;
- if(C.k==='leap'){const f=clamp((C.t-.6)/1.5,0,1),g=ez(f);e.z=C.z0+(103-C.z0)*g;e.x=C.x0*(1-g);e.lift=f>0&&f<1?Math.sin(f*Math.PI)*2.6:0;e.face=0;
-  if(C.t<.6&&rnd()<.5)M.fx.push({x:e.x+(rnd()-.5)*2,z:e.z,t:.2,big:2});if(f>0&&f<1&&rnd()<.4)M.fx.push({x:e.x,z:e.z-1,t:.4,big:2});
+ if(C.k==='leap'){const f=clamp((C.t-.6)/1.5,0,1),g=ez(f);e.z=C.z0+(103-C.z0)*g;e.x=C.x0*(1-g);e.lift=f>0&&f<1?Math.sin(f*Math.PI)*3.2:0;e.face=0;
+  if(C.t<.6&&rnd()<.5)M.fx.push({x:e.x+(rnd()-.5)*2,z:e.z,t:.2,big:2});
   if(f>=1&&!C.land){C.land=1;e.lift=0;M.shake=.6;sfx('slam');M.fx.push({x:e.x,z:e.z,t:0,big:3});M.fx.push({x:e.x,z:e.z,t:0,big:1})}
   if(C.t>=C.T){M.cine=null;e.lift=0;e.z=Math.max(e.z,101);return endPlay('td')}return}
  const c=C.c,f=clamp(C.t/1.1,0,1),g=ez(f);
@@ -1363,10 +1365,10 @@ function render(V,dt){const now=performance.now()/1000;
  if(V.sn[0]!==lastSnd){lastSnd=V.sn[0];play(V.sn[1])}
  if(V.cr&&V.cr[0]!==lastCr){const f=lastCr<0;lastCr=V.cr[0];if(!f)crowd(V.cr[1])}
  if(V.ph==='kick'&&V.kk){drawKick(V,now);if((V.kk[0]===2||V.kk[0]===3)&&humans().includes(1-V.po)&&!humans().includes(V.po)&&V.kk[12]){cx.font='8px '+PF;const m=V.kk[0]===2?'KICKOFFS CAN\'T BE BLOCKED':'EXTRA POINTS CAN\'T BE BLOCKED',w=cx.measureText(m).width+12;cx.fillStyle='rgba(0,0,0,.65)';cx.fillRect(Math.round(CW/2-w/2),CH-22,w,12);txt(m,CW/2,CH-15,'#fff',8)}if(V.kb&&humans().includes(1-V.po)&&!(V.kk[7]>=0&&V.kk[1]-V.kk[7]>=KK_BOOT))drawBlock(V,now);hud(V,humans());return}
- const vs=viewSide(V),sg=vs===V.po?1:-1,TC=V.tc&&V.e[V.tc[0]]&&!REP?V.tc:null;if(TC){const e=V.e[TC[0]],csg=-sg;if(SG!==csg){SG=csg;cZ=e[2]-csg*9;cXw=e[1];cH=3.2}}else if(sg!==SG){SG=sg;cZ=V.los-sg*14}
+ const vs=viewSide(V),sg=vs===V.po?1:-1,TC=V.tc&&V.e[V.tc[0]]&&!REP?V.tc:null,LP=V.cn&&V.cn[0]===1&&V.e[V.cs[0]]?V.e[V.cs[0]]:null;if(LP&&!TC){if(SG!==-1){SG=-1;cZ=Math.min(113,LP[2]+12);cXw=LP[1];cH=1.7}}else if(TC){const e=V.e[TC[0]],csg=-sg;if(SG!==csg){SG=csg;cZ=e[2]-csg*9;cXw=e[1];cH=3.2}}else if(sg!==SG){SG=sg;cZ=V.los-sg*14}
  const live=(V.ph==='live'||V.ph==='dead'||V.ph==='tackle')&&V.e.length,b=V.b;
  const me=V.cs[vs],foc=(V.ph==='live'||V.ph==='pre')&&me>=0&&V.e[me]?V.e[me]:null,fx=foc?foc[1]:live?b[0]:0,fz=foc?foc[2]:live?b[2]:V.los,tz=fz-sg*(live||foc?13:15),tx=foc?clamp(fx*.8,-17,17):clamp(fx*.4,-10,10),th=live?5.6:6.5,k=1-Math.exp(-dt*4.5);
- if(TC){const e=V.e[TC[0]],t=TC[1],tzc=e[2]-SG*(6.5-Math.min(2.2,t*.7)),txc=e[1]+Math.sin(t*.8)*2.4,kc=1-Math.exp(-dt*3.5);cZ+=(tzc-cZ)*kc;cXw+=(txc-cXw)*kc;cH+=(2.3-cH)*kc}else{cZ+=(tz-cZ)*k;cXw+=(tx-cXw)*k;cH+=(th-cH)*k}
+ if(LP&&!TC){const kc=1-Math.exp(-dt*4);cZ+=(Math.min(113,LP[2]+12+LP[8]*6)-cZ)*kc;cXw+=(LP[1]*.85-cXw)*kc;cH+=(1.5+LP[8]*.8-cH)*kc}else if(TC){const e=V.e[TC[0]],t=TC[1],tzc=e[2]-SG*(6.5-Math.min(2.2,t*.7)),txc=e[1]+Math.sin(t*.8)*2.4,kc=1-Math.exp(-dt*3.5);cZ+=(tzc-cZ)*kc;cXw+=(txc-cXw)*kc;cH+=(2.3-cH)*kc}else{cZ+=(tz-cZ)*k;cXw+=(tx-cXw)*k;cH+=(th-cH)*k}
  mode7();skyDecor(cx,CW,HZ,0,SG<0?240:0,true);bleachers();
  if(V.wl>0){const z=V.los+.7;for(let x=-26;x<26;x+=1.6){const a=proj(x,z),b2=proj(x+1.4,z);if(!a||!b2)continue;const h=Math.max(2,Math.round(1.3*a.k*Math.min(1,V.wl*2.5)));cx.fillStyle=`rgba(255,255,255,${(.18+.25*V.wl).toFixed(2)})`;cx.fillRect(Math.round(Math.min(a.sx,b2.sx)),Math.round(a.sy-h),Math.max(1,Math.round(Math.abs(b2.sx-a.sx))),h);cx.fillStyle='rgba(255,255,255,.8)';cx.fillRect(Math.round(Math.min(a.sx,b2.sx)),Math.round(a.sy-h),Math.max(1,Math.round(Math.abs(b2.sx-a.sx))),1)}}
  if(V.ph!=='final'){zline(V.los,'#3c7cfc');if(V.los+V.tg<100)zline(V.los+V.tg,'#fcfc3c')}
@@ -1388,8 +1390,8 @@ function render(V,dt){const now=performance.now()/1000;
  for(const p of list){const a=p.ref?[2,2,1,1,1,0,0,0,0,0,0,2,0,4]:V.L[p.li]||[0,0,1,1,1,0,0],s=Math.min(5,p.P.k*2/34)*SIZES[a[11]??2].k;if(s<.25)continue;
   const fw=Math.cos(p.f)*SG,sd=Math.sin(p.f);let view=Math.abs(sd)>.75?'side':fw>0?'back':'front',dir=-SG*Math.sign(sd||1);
   let spq=1;if(p.st===1){const an=now*19+p.li,c=((Math.floor(an/(Math.PI/4))%8)+8)%8;view=['front','side','side','back','back','side','side','front'][c];dir=[1,1,1,1,-1,-1,-1,1][c];spq=Math.max(.3,Math.abs(Math.cos(an)));p.swirl=an}else p.swirl=null;
-  let pose=p.st===3?'throw':(p.st===4||p.st===6)?'up':p.st===7?(Math.floor(now*9)%2?'up':''):'',down=Math.abs(p.rot)>.05||p.lift>.05,mv=V.ph==='live'||V.ph==='tackle',fr=p.st===7?1+Math.floor(now*16+p.li)%4:down||p.st===6?0:mv&&p.sp>.6?1+(Math.floor(p.A.ph)%4):0;
-  const cel=p.st===6&&!down?(p.ct||5):0;let rs=down?p.rot*-sg:0,LF=down?p.lift:0,cdx=Math.round(cdxS*s),cdy=0;cdxS=0;
+  const isLP=LP&&p.li===LP[0];let pose=isLP&&p.lift>.2?'up':p.st===3?'throw':(p.st===4||p.st===6)?'up':p.st===7?(Math.floor(now*9)%2?'up':''):'',down=!isLP&&(Math.abs(p.rot)>.05||p.lift>.05),mv=V.ph==='live'||V.ph==='tackle',fr=p.st===7?1+Math.floor(now*16+p.li)%4:down||p.st===6?0:mv&&p.sp>.6?1+(Math.floor(p.A.ph)%4):0;
+  const cel=p.st===6&&!down?(p.ct||5):0;let rs=down?p.rot*-sg:0,LF=down?p.lift:0,cdx=Math.round(cdxS*s),cdy=isLP?-Math.round(p.lift*p.P.k):0;cdxS=0;if(isLP){view='front';dir=1;cx.fillStyle='rgba(0,0,0,.3)';cx.fillRect(Math.round(p.P.sx-9*s),Math.round(p.P.sy-s),Math.round(18*s),Math.max(1,Math.round(2*s)))}
   if(cel===1){pose=Math.floor(now*4+p.li)%2?'up':'';fr=1+Math.floor(now*8)%4;cdx=Math.round(Math.sin(now*6+p.li)*2*s)}
   else if(cel===2){const ph=(now*1.1+p.li*.3)%1.6;if(ph<1){rs=ph*Math.PI*2;LF=Math.sin(ph*Math.PI)*1.3}pose=ph<1?'':'up'}
   else if(cel===3){pose=(now%1.4)<.35?'throw':'up'}
@@ -1398,7 +1400,7 @@ function render(V,dt){const now=performance.now()/1000;
   else if(cel===6){const an=now*14+p.li,c=((Math.floor(an/(Math.PI/4))%8)+8)%8;view=['front','side','side','back','back','side','side','front'][c];dir=[1,1,1,1,-1,-1,-1,1][c];spq=Math.max(.3,Math.abs(Math.cos(an)));pose='up'}
   else if(cel===7){cdx=Math.round(Math.sin(now*16+p.li)*3*s);pose=Math.floor(now*8)%2?'up':'';fr=1+Math.floor(now*12)%4}
   const spun=Math.abs(rs)>.05||LF>.05;
-  scx.clearRect(0,0,34,46);const tkB=!!p.hb&&(V.ph==='tackle'||V.ph==='dead')&&(Math.abs(p.rot)>.3||p.lift>.05||V.ph==='dead'),celB=!!p.hb&&(p.st===6||p.st===7||p.st===4||tkB);drawPV(scx,17,44,{sh:a[0],sa:a[1],b:a[2],ab:a[3],h:a[4],hy:a[5],lk:a[7],sl:a[8],cl:a[9],num:a[6],pose,ball:!!p.hb&&!celB,nosh:spun,sp:a[13]},V.tm[p.li<14?0:1],fr,spun?'side':view,spun?(rs>=0?1:-1):dir,p.st===2?2:p.st===1?1:0);
+  scx.clearRect(0,0,34,46);const tkB=!!p.hb&&(V.ph==='tackle'||V.ph==='dead')&&(Math.abs(p.rot)>.3||p.lift>.05||V.ph==='dead'),celB=!!p.hb&&(p.st===6||p.st===7||p.st===4||tkB);drawPV(scx,17,44,{sh:a[0],sa:a[1],b:a[2],ab:a[3],h:a[4],hy:a[5],lk:a[7],sl:a[8],cl:a[9],num:a[6],pose,ball:!!p.hb&&!celB,nosh:spun||isLP,sp:a[13]},V.tm[p.li<14?0:1],fr,spun?'side':view,spun?(rs>=0?1:-1):dir,p.st===2?2:p.st===1?1:0);
   const hsc=a[14]||1,sw=(hsc>1?1+(hsc-1)*.2:hsc)*spq,sh2=hsc,W2=Math.max(1,Math.round(34*s*sw)),H2=Math.max(1,Math.round(46*s*sh2));
   if(celB){const bnc=tkB&&V.ph==='tackle'?Math.abs(Math.sin(now*9))*4*s:0,gx=Math.round(p.P.sx+(p.li%2?11:-11)*s*(tkB?1.3:1)),gy=Math.round(p.P.sy-1.5*s-bnc);cx.fillStyle='rgba(0,0,0,.28)';cx.fillRect(gx-Math.round(4*s),gy+Math.round(1.2*s),Math.round(8*s),Math.max(1,Math.round(1.2*s)));pxBall(cx,gx,gy,Math.max(2,4*s),Math.max(1.5,2.4*s),.15)}
   if(spun){const ls=Math.abs(Math.sin(rs));if(true){cx.fillStyle='rgba(0,0,0,.3)';cx.fillRect(Math.round(p.P.sx-8*s),Math.round(p.P.sy-s),Math.round(16*s),Math.max(1,Math.round(2*s)))}cx.save();const piv=cel===2?22*s:0;cx.translate(Math.round(p.P.sx-(cel===2?0:Math.sin(rs)*15*s)),Math.round(p.P.sy-LF*p.P.k-(cel===2?piv:ls*7*s)));cx.rotate(rs);cx.drawImage(SC,Math.round(-17*s*sw),Math.round(-44*s*sh2+piv),W2,H2);cx.restore()}
@@ -1670,7 +1672,7 @@ function hud(V,H){kreadyUI(V,H);patUI(V,H);commUI(V);const A=TEAMS[V.tm[0]],B=TE
  const he=$('#hint');he.hidden=!hint;he.textContent=hint;
  const ts=!NET.role?tutStep():null,tt=!!ts&&V.ph!=='final';$('#tut').hidden=!tt;if(tt){const key=M.tut+'';if($('#tut').dataset.k!==key){$('#tut').dataset.k=key;$('#tutH').textContent=ts.h;$('#tutTxt').textContent=ts.i||ts.txt;$('#tutGo').hidden=!ts.i;$('#tutN').textContent=(M.tut+1)+' / '+TUTS.length;$('#tut').classList.toggle('info',!!ts.i)}}
  drawPick(V,H);
- const fin=V.ph==='final';$('#final').hidden=!fin;if(fin&&!NET.role&&M&&M.forf){$('#fbig').textContent='FORFEIT';$('#fsmall').textContent='You gave up this game, so no coins this time.';$('#again').hidden=false}else if(fin){$('#fbig').textContent=V.sc[0]===V.sc[1]?'TIE GAME':TEAMS[V.tm[V.sc[0]>V.sc[1]?0:1]].name.toUpperCase()+' WIN!';$('#fsmall').textContent=`Final: ${A.name} ${V.sc[0]}, ${B.name} ${V.sc[1]}`+(LASTC?` · +${LASTC} coins`:'');$('#again').hidden=NET.role==='guest';finExtras(V)}}
+ const fin=V.ph==='final';$('#final').hidden=!fin;if(fin&&!NET.role&&M&&M.forf){$('#wsign').hidden=true;$('#fbig').textContent='FORFEIT';$('#fsmall').textContent='You gave up this game, so no coins this time.';$('#again').hidden=false}else if(fin){{const me=NET.role==='guest'?1:H.length===1?H[0]:-1,ws=$('#wsign'),tie=V.sc[0]===V.sc[1],w=V.sc[0]>V.sc[1]?0:1;let t2,c2;if(tie){t2='TIE GAME';c2='tie'}else if(me<0){t2=(w===0?'P1':'P2')+' WINS!';c2='win'}else if(me===w){t2='YOU WIN!';c2='win'}else{t2='YOU LOSE';c2='lose'}if(ws.textContent!==t2){ws.textContent=t2;ws.className='wsign '+c2}ws.hidden=false}$('#fbig').textContent=V.sc[0]===V.sc[1]?'TIE GAME':TEAMS[V.tm[V.sc[0]>V.sc[1]?0:1]].name.toUpperCase()+' WIN!';$('#fsmall').textContent=`Final: ${A.name} ${V.sc[0]}, ${B.name} ${V.sc[1]}`+(LASTC?` · +${LASTC} coins`:'');$('#again').hidden=NET.role==='guest';finExtras(V)}}
 function drawPick(V,H){const el=$('#pick');if(V.ph!=='select'||(QSL&&performance.now()/1000-QSL.start<QD[QSL.k])){if(!el.hidden){el.hidden=true;pickKey=''}return}
  const cur=NET.role==='guest'?[0,NET.cur]:M.cur;const key=[V.pk,cur,V.po,V.dn,V.los,H].join('|');if(key===pickKey)return;pickKey=key;el.hidden=false;
  const showS=[0,1].filter(s=>NET.role||M.ctl[s]!=='cpu');el.classList.toggle('solo',showS.length===1);
