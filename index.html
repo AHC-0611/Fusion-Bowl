@@ -84,7 +84,7 @@ html.lock{overflow:hidden}
   <button class="ai" data-go="controls">CONTROLS</button>
  </nav>
  <p class="tiny">↑ ↓ CHOOSE · ENTER SELECT</p></div>
- <div class="hcoin" id="hCoin"></div><div class="hver">VERSION 15.16</div></div>
+ <div class="hcoin" id="hCoin"></div><div class="hver">VERSION 15.17</div></div>
 <header class="top"><h1>Fusion <b>Bowl</b></h1><nav><a href="#play">Play</a><a href="#packs">Packs</a><a href="#me">Create Player</a><a href="#locker">Customize</a><a href="#lab">Player Lab</a><a href="#team">My Players</a><a href="#trade" class="trl">Trade</a><a href="#teams">My Teams</a><a href="#book">Vault</a><a href="#controls">Controls</a><a href="#credits" id="credL" class="credl">Credits</a></nav><button class="tmus musbtn" id="musH" title="Turn the music on or off">Music on</button><span class="tcoin" id="tCoin" title="Your coins"></span></header>
 
 <style>
@@ -179,7 +179,7 @@ html.lock{overflow:hidden}
     <div class="mgrp"><h3>On this computer</h3><div class="diffrow"><span>CPU difficulty</span><div class="seg" id="diffSeg"></div></div><div class="diffrow"><span>Quarter length</span><div class="seg" id="qlSeg"></div></div><div class="modes"><button class="btn hot" id="goCpu">1P vs CPU</button><button class="btn" id="goLocal">2P same keyboard</button><button class="btn" id="goTut">Tutorial</button></div><button class="btn hot" id="poBtn"></button><p class="trophies" id="trophies"></p></div>
     <div class="mgrp"><h3>Online with a friend</h3><p class="mnote">One player hosts and reads out the 4-letter code. The other types it in and joins.</p>
     <details class="hsd"><summary>Host settings: 5 on 5, 4 quarters of 3 min</summary><div class="hostset"><label>Players per side<select id="hsSize"><option value="5">5 on 5</option><option value="7">7 on 7</option></select></label><label>Quarter length<select id="hsQL"><option value="60">1 min</option><option value="120">2 min</option><option value="180" selected>3 min</option><option value="300">5 min</option></select></label><select id="hsQ" hidden><option value="4" selected>4</option></select><label>Pass-rush wall<select id="hsWall"><option value="1">On</option><option value="0">Off</option></select></label></div></details><div class="online"><button class="btn" id="goHost">Host online</button><input id="code" maxlength="4" placeholder="CODE" aria-label="Room code"><button class="btn" id="goJoin">Join</button></div></div>
-    <p class="status" id="status" role="status"></p><p class="mver">Game version 15.16</p>
+    <p class="status" id="status" role="status"></p><p class="mver">Game version 15.17</p>
    </div>
   </div>
   <div class="ov" id="final" hidden><div class="final"><div class="wsign" id="wsign" hidden></div><h2 id="fbig"></h2><p id="fsmall"></p><div id="fpo"></div><div id="fstats"></div><div class="row"><button class="btn hot" id="again">Rematch</button><button class="btn" id="tomenu">Main menu</button></div></div></div>
@@ -1404,7 +1404,7 @@ function render(V,dt){const now=performance.now()/1000;
   const spun=Math.abs(rs)>.05||LF>.05;
   scx.clearRect(0,0,34,46);const tkB=!!p.hb&&(V.ph==='tackle'||V.ph==='dead')&&(Math.abs(p.rot)>.3||p.lift>.05||V.ph==='dead'),celB=!!p.hb&&(p.st===6||p.st===7||p.st===4||tkB);drawPV(scx,17,44,{sh:a[0],sa:a[1],b:a[2],ab:a[3],h:a[4],hy:a[5],lk:a[7],sl:a[8],cl:a[9],num:a[6],pose,ball:!!p.hb&&!celB,nosh:spun||isLP,sp:a[13]},V.tm[p.li<14?0:1],fr,spun?'side':view,spun?(rs>=0?1:-1):dir,p.st===2?2:p.st===1?1:0);
   const hsc=a[14]||1,sw=(hsc>1?1+(hsc-1)*.2:hsc)*spq,sh2=hsc,W2=Math.max(1,Math.round(34*s*sw)),H2=Math.max(1,Math.round(46*s*sh2));
-  if(celB){const bnc=tkB&&V.ph==='tackle'?Math.abs(Math.sin(now*9))*4*s:0,gx=Math.round(p.P.sx+(p.li%2?11:-11)*s*(tkB?1.3:1)),gy=Math.round(p.P.sy-1.5*s-bnc);cx.fillStyle='rgba(0,0,0,.28)';cx.fillRect(gx-Math.round(4*s),gy+Math.round(1.2*s),Math.round(8*s),Math.max(1,Math.round(1.2*s)));pxBall(cx,gx,gy,Math.max(2,4*s),Math.max(1.5,2.4*s),.15)}
+  if(celB&&cel!==3){const bnc=tkB&&V.ph==='tackle'?Math.abs(Math.sin(now*9))*4*s:0,gx=Math.round(p.P.sx+(p.li%2?11:-11)*s*(tkB?1.3:1)),gy=Math.round(p.P.sy-1.5*s-bnc);cx.fillStyle='rgba(0,0,0,.28)';cx.fillRect(gx-Math.round(4*s),gy+Math.round(1.2*s),Math.round(8*s),Math.max(1,Math.round(1.2*s)));pxBall(cx,gx,gy,Math.max(2,4*s),Math.max(1.5,2.4*s),.15)}
   if(spun){const ls=Math.abs(Math.sin(rs));if(true){cx.fillStyle='rgba(0,0,0,.3)';cx.fillRect(Math.round(p.P.sx-8*s),Math.round(p.P.sy-s),Math.round(16*s),Math.max(1,Math.round(2*s)))}cx.save();const piv=cel===2?22*s:0;cx.translate(Math.round(p.P.sx-(cel===2?0:Math.sin(rs)*15*s)),Math.round(p.P.sy-LF*p.P.k-(cel===2?piv:ls*7*s)));cx.rotate(rs);cx.drawImage(SC,Math.round(-17*s*sw),Math.round(-44*s*sh2+piv),W2,H2);cx.restore()}
   else if(p.st===8||p.st===9){const ph=now*18+p.li,RAM=p.st===9&&view!=='side',lean=p.st===8?Math.sin(ph)*.3:RAM?0:(dir>0?1:-1)*.42,cr=p.st===9?(RAM?.8:.86):1,rw=RAM?1.12:1,jx=p.st===8?Math.round(Math.sin(ph)*4*s):0,px=Math.round(p.P.sx)+cdx+jx,py=Math.round(p.P.sy)+cdy;
    if(p.st===8){cx.globalAlpha=.3;cx.drawImage(SC,px-jx*3-Math.round(17*s*sw),py-Math.round(44*s*sh2),W2,H2);cx.globalAlpha=.15;cx.drawImage(SC,px-jx*5-Math.round(17*s*sw),py-Math.round(44*s*sh2),W2,H2);cx.globalAlpha=1}
