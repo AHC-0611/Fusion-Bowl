@@ -84,7 +84,7 @@ html.lock{overflow:hidden}
   <button class="ai" data-go="controls">CONTROLS</button>
  </nav>
  <p class="tiny">↑ ↓ CHOOSE · ENTER SELECT</p></div>
- <div class="hcoin" id="hCoin"></div><div class="hver">VERSION 15.17</div></div>
+ <div class="hcoin" id="hCoin"></div><div class="hver">VERSION 15.18</div></div>
 <header class="top"><h1>Fusion <b>Bowl</b></h1><nav><a href="#play">Play</a><a href="#packs">Packs</a><a href="#me">Create Player</a><a href="#locker">Customize</a><a href="#lab">Player Lab</a><a href="#team">My Players</a><a href="#trade" class="trl">Trade</a><a href="#teams">My Teams</a><a href="#book">Vault</a><a href="#controls">Controls</a><a href="#credits" id="credL" class="credl">Credits</a></nav><button class="tmus musbtn" id="musH" title="Turn the music on or off">Music on</button><span class="tcoin" id="tCoin" title="Your coins"></span></header>
 
 <style>
@@ -179,7 +179,7 @@ html.lock{overflow:hidden}
     <div class="mgrp"><h3>On this computer</h3><div class="diffrow"><span>CPU difficulty</span><div class="seg" id="diffSeg"></div></div><div class="diffrow"><span>Quarter length</span><div class="seg" id="qlSeg"></div></div><div class="modes"><button class="btn hot" id="goCpu">1P vs CPU</button><button class="btn" id="goLocal">2P same keyboard</button><button class="btn" id="goTut">Tutorial</button></div><button class="btn hot" id="poBtn"></button><p class="trophies" id="trophies"></p></div>
     <div class="mgrp"><h3>Online with a friend</h3><p class="mnote">One player hosts and reads out the 4-letter code. The other types it in and joins.</p>
     <details class="hsd"><summary>Host settings: 5 on 5, 4 quarters of 3 min</summary><div class="hostset"><label>Players per side<select id="hsSize"><option value="5">5 on 5</option><option value="7">7 on 7</option></select></label><label>Quarter length<select id="hsQL"><option value="60">1 min</option><option value="120">2 min</option><option value="180" selected>3 min</option><option value="300">5 min</option></select></label><select id="hsQ" hidden><option value="4" selected>4</option></select><label>Pass-rush wall<select id="hsWall"><option value="1">On</option><option value="0">Off</option></select></label></div></details><div class="online"><button class="btn" id="goHost">Host online</button><input id="code" maxlength="4" placeholder="CODE" aria-label="Room code"><button class="btn" id="goJoin">Join</button></div></div>
-    <p class="status" id="status" role="status"></p><p class="mver">Game version 15.17</p>
+    <p class="status" id="status" role="status"></p><p class="mver">Game version 15.18</p>
    </div>
   </div>
   <div class="ov" id="final" hidden><div class="final"><div class="wsign" id="wsign" hidden></div><h2 id="fbig"></h2><p id="fsmall"></p><div id="fpo"></div><div id="fstats"></div><div class="row"><button class="btn hot" id="again">Rematch</button><button class="btn" id="tomenu">Main menu</button></div></div></div>
@@ -2143,6 +2143,7 @@ const TIERS=[null,{n:'Straight Gooper',c:'#8ad04a'},{n:'Sloppy',c:'#b08a5a'},{n:
 const TOPPACK=6,GOD=7;
 if(!LAB.tv){for(const h of LAB.hy)if(h.tr)h.tr=h.kind==='code'?7:[0,3,4,5,6][h.tr]||h.tr;LAB.tv=2;saveLab()}
 for(const h of LAB.hy)if(h.id==='code-ryan-tesar'){h.tr=8;h.num=58}
+if(!LAB.ovrv){setTimeout(()=>{try{for(const h of LAB.hy)if(h.kind==='pull'&&h.tr>=1&&h.tr<=6&&!h.ult){const s2=tierStats(h.pos,h.tr,0),st=h.star|0;for(const k of ST)s2[k]=clamp(s2[k]+st*3,1,99);h.s=s2}LAB.ovrv=1;saveLab();try{buildParts();buildSign();updateLab();renderPacks()}catch(e){}}catch(e){}},0)}
 const PACKS=[{id:'free',n:'Daily Free Pack',cost:0,cnt:1,odds:[0,60,27,10,2.5,0.49,0.01],daily:1},{id:'bronze',n:'Bronze Pack',cost:150,cnt:1,odds:[0,45,32,16,5.5,1.47,0.03]},{id:'silver',n:'Silver Pack',cost:250,cnt:1,odds:[0,32,33,24,9,1.97,0.03]},{id:'gold',n:'Gold Pack',cost:400,cnt:1,odds:[0,20,32,30,14,3.95,0.05]}];
 /* Coin toss upgrades: chance of HEADS (pack goes up one rarity) at each rarity */
 const FLIP={1:.5,2:.4,3:.28,4:.13,5:.012};
@@ -2161,7 +2162,11 @@ const nmKey=n=>n.fn+' '+n.ln;
 if(!Array.isArray(LAB.seen))LAB.seen=[...new Set(LAB.hy.map(h=>h.nm||(h.kind==='code'?'code:'+h.id:null)).filter(Boolean))];
 const markSeen=k=>{if(k&&!LAB.seen.includes(k))LAB.seen.push(k)};
 function pickNamed(tr){const L=NAMED[tr],tot=L.reduce((a,n)=>a+(n.w||1),0);let x=rnd()*tot;for(const n of L){x-=n.w||1;if(x<0)return n}return L[0]}
-function makePull(tr){const n=pickNamed(tr),pos=n.pos,P=PROF[pk(pos)],boost=[0,-16,-10,-3,3,8,13,18][tr]+(n.b||0),s={};for(const k of ST)s[k]=clamp(Math.round(P[k]+boost+rnd()*4-2),30,99);
+/* Overall ranges by rarity: Straight Gooper/Sloppy start near 1, Fusion Legends reach 99 */
+const OVB=[null,[1,12],[8,30],[30,50],[50,68],[68,84],[85,99],[94,99],[96,99]];
+function tierStats(pos,tr,bb){const P=PROF[pk(pos)],w=W[pk(pos)],B=OVB[clamp(tr|0,1,8)],tgt=clamp(Math.round(B[0]+rnd()*(B[1]-B[0])+(bb||0)*.4),B[0],B[1]);let base=0;for(const k in w)base+=P[k]*w[k];const sc=tgt/base,s={};for(const k of ST)s[k]=clamp(Math.round(P[k]*sc+rnd()*4-2),1,99);
+ for(let i=0;i<30;i++){let o=0;for(const k in w)o+=s[k]*w[k];const d=tgt-o;if(Math.abs(d)<.5)break;for(const k in w)s[k]=clamp(Math.round(s[k]+d),1,99)}return s}
+function makePull(tr){const n=pickNamed(tr),pos=n.pos,P=PROF[pk(pos)],s=tierStats(pos,tr,n.b);
  markSeen(nmKey(n));return {id:'pk-'+Date.now().toString(36)+((rnd()*1e6)|0),fn:n.fn,ln:n.ln,nm:nmKey(n),pos,num:n.num,team:0,s,kind:'pull',tr,from:null,v:{sh:n.sk,sa:n.sk,b:r2(P.b),ab:r2(P.b*.95),h:r2(P.h),hy:0,lk:n.lk,sl:tr>=5?2:tr%3,cl:tr>=6?2:tr%5,sz:n.sz,sp:n.sp|0,...(n.hs?{hs:n.hs}:{})}}}
 const CODES={mrperticone:()=>({id:'code-ryan-tesar',fn:'Ryan',ln:'Tesar',pos:'QB',num:58,team:0,kind:'code',tr:8,from:null,s:{spd:96,agi:95,str:92,thr:99,acc:99,cat:94,tkl:82,awr:99},v:{sh:1,sa:1,b:1.08,ab:1.12,h:1.06,hy:0,lk:6,sl:2,cl:2,sz:3,sp:2}}),
  ken9640:()=>({id:'code-the-kennedy',fn:'The',ln:'Kennedy',pos:'DE',num:99,team:0,kind:'code',tr:8,from:null,s:{spd:93,agi:88,str:99,thr:60,acc:60,cat:88,tkl:99,awr:96},v:{sh:5,sa:5,b:1.45,ab:1.32,h:1.18,hy:0,lk:6,sl:2,cl:2,sz:4,sp:1}}),
@@ -2232,7 +2237,7 @@ function coinPix(gold){const c=document.createElement('canvas');c.width=16;c.hei
 const COINH=coinPix(1),COINT=coinPix(0);
 /* ---------- Christmas Pack: every item has the same chance ---------- */
 const XMCOST=2500,XMDUP=500,XMAS=[{pl:{fn:'Santa',ln:'Claus',pos:'DE',num:25,sk:0,lk:13,sz:4,sp:8,b:6},tr:6},{pl:{fn:'Jingles',ln:'the Elf',pos:'WR',num:12,sk:0,lk:14,sz:0,sp:9,hs:.62,b:4},tr:5},{k:'uni',i:14},{k:'ball',i:11},{k:'trl',i:8}];
-function xmPlayer(n,tr){const p=makePull(Math.min(tr,6)),P=PROF[pk(n.pos)],bo=[0,-16,-10,-3,3,8,13,18][tr]+(n.b||0),st={};for(const k of ST)st[k]=clamp(Math.round(P[k]+bo+rnd()*4-2),30,99);
+function xmPlayer(n,tr){const p=makePull(Math.min(tr,6)),st=tierStats(n.pos,tr,n.b);
  markSeen(nmKey(n));return {...p,tr,s:st,fn:n.fn,ln:n.ln,nm:nmKey(n),pos:n.pos,num:n.num,v:{...p.v,sh:n.sk,sa:n.sk,lk:n.lk,sz:n.sz,sp:n.sp|0,...(n.hs?{hs:n.hs}:{})}}}
 const xmName=q=>q.pl?nmKey(q.pl):cosName(q.k,q.i);
 function openXmas(){unlock();if(LAB.coins<XMCOST){$('#codeMsg').textContent='Not enough coins for the Christmas Pack (2,500).';play('bad');return}LAB.coins-=XMCOST;const q=XMAS[(rnd()*XMAS.length)|0];
