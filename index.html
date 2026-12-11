@@ -84,7 +84,7 @@ html.lock{overflow:hidden}
   <button class="ai" data-go="controls">CONTROLS</button>
  </nav>
  <p class="tiny">↑ ↓ CHOOSE · ENTER SELECT</p></div>
- <div class="hcoin" id="hCoin"></div><div class="hver">VERSION 15.15</div></div>
+ <div class="hcoin" id="hCoin"></div><div class="hver">VERSION 15.16</div></div>
 <header class="top"><h1>Fusion <b>Bowl</b></h1><nav><a href="#play">Play</a><a href="#packs">Packs</a><a href="#me">Create Player</a><a href="#locker">Customize</a><a href="#lab">Player Lab</a><a href="#team">My Players</a><a href="#trade" class="trl">Trade</a><a href="#teams">My Teams</a><a href="#book">Vault</a><a href="#controls">Controls</a><a href="#credits" id="credL" class="credl">Credits</a></nav><button class="tmus musbtn" id="musH" title="Turn the music on or off">Music on</button><span class="tcoin" id="tCoin" title="Your coins"></span></header>
 
 <style>
@@ -176,10 +176,10 @@ html.lock{overflow:hidden}
    <div class="menu">
     <h2>Kickoff</h2>
     <div class="teams"><label>Your team<select id="selA"></select></label><span>VS</span><label>Opponent<select id="selB"></select></label></div>
-    <div class="mgrp"><h3>On this computer</h3><div class="diffrow"><span>CPU difficulty</span><div class="seg" id="diffSeg"></div></div><div class="modes"><button class="btn hot" id="goCpu">1P vs CPU</button><button class="btn" id="goLocal">2P same keyboard</button><button class="btn" id="goTut">Tutorial</button></div><button class="btn hot" id="poBtn"></button><p class="trophies" id="trophies"></p></div>
+    <div class="mgrp"><h3>On this computer</h3><div class="diffrow"><span>CPU difficulty</span><div class="seg" id="diffSeg"></div></div><div class="diffrow"><span>Quarter length</span><div class="seg" id="qlSeg"></div></div><div class="modes"><button class="btn hot" id="goCpu">1P vs CPU</button><button class="btn" id="goLocal">2P same keyboard</button><button class="btn" id="goTut">Tutorial</button></div><button class="btn hot" id="poBtn"></button><p class="trophies" id="trophies"></p></div>
     <div class="mgrp"><h3>Online with a friend</h3><p class="mnote">One player hosts and reads out the 4-letter code. The other types it in and joins.</p>
     <details class="hsd"><summary>Host settings: 5 on 5, 4 quarters of 3 min</summary><div class="hostset"><label>Players per side<select id="hsSize"><option value="5">5 on 5</option><option value="7">7 on 7</option></select></label><label>Quarter length<select id="hsQL"><option value="60">1 min</option><option value="120">2 min</option><option value="180" selected>3 min</option><option value="300">5 min</option></select></label><select id="hsQ" hidden><option value="4" selected>4</option></select><label>Pass-rush wall<select id="hsWall"><option value="1">On</option><option value="0">Off</option></select></label></div></details><div class="online"><button class="btn" id="goHost">Host online</button><input id="code" maxlength="4" placeholder="CODE" aria-label="Room code"><button class="btn" id="goJoin">Join</button></div></div>
-    <p class="status" id="status" role="status"></p><p class="mver">Game version 15.15</p>
+    <p class="status" id="status" role="status"></p><p class="mver">Game version 15.16</p>
    </div>
   </div>
   <div class="ov" id="final" hidden><div class="final"><div class="wsign" id="wsign" hidden></div><h2 id="fbig"></h2><p id="fsmall"></p><div id="fpo"></div><div id="fstats"></div><div class="row"><button class="btn hot" id="again">Rematch</button><button class="btn" id="tomenu">Main menu</button></div></div></div>
@@ -586,7 +586,7 @@ function tut(){}
 const NET={role:null,r:null,V:null,rin:null,last:{a:0,t:0,p:0,v:0},peer:null,cur:0,inS:{x:0,z:0,s:0,a:0,t:0,ti:-1,p:0,pi:-1,v:0},sendT:0,myTm:0};
 function newMatch(tA,tB,ctl,luB,luA){
  const lu=[luA||lineup(tA),luB||lineup(tB)];
- M={ab:[2,2],abK:[0,0].map((_,s)=>ctl[s]==='cpu'?1:ctl[s]==='remote'?clamp(NET.gab|0,0,ABS.length-1):clamp(LAB.abil|0,0,ABS.length-1)),abT:[0,0],smk:null,tm:[tA,tB],ctl,lu,Lp:[...lu[0],...lu[1]].map(p=>[p.v.sh,p.v.sa,p.v.b,p.v.ab,p.v.h,p.v.hy?1:0,p.num,p.v.lk|0,p.v.sl|0,p.v.cl|0,p.me?1:0,p.v.sz??2,p.tr|0,p.v.sp|0,p.v.hs||1]),fx:[],shake:0,tk:null,sc:[0,0],poss:0,dn:1,tg:10,los:25,clk:MCFG.ql||(ctl.includes('cpu')?45:QL),qlen:MCFG.ql||(ctl.includes('cpu')?45:QL),size:MCFG.size||5,qm:MCFG.qm||0,wall:MCFG.wall??1,q:1,ph:'select',pick:[null,null],cur:[0,0],E:[],car:null,bs:'',ball:null,t:0,big:'',small:'',fl:'',flt:0,sel:[null,null],sid:0,sname:'',solo:ctl.filter(c=>c==='p1'||c==='p2').length<2};
+ M={ab:[2,2],abK:[0,0].map((_,s)=>ctl[s]==='cpu'?1:ctl[s]==='remote'?clamp(NET.gab|0,0,ABS.length-1):clamp(LAB.abil|0,0,ABS.length-1)),abT:[0,0],smk:null,tm:[tA,tB],ctl,lu,Lp:[...lu[0],...lu[1]].map(p=>[p.v.sh,p.v.sa,p.v.b,p.v.ab,p.v.h,p.v.hy?1:0,p.num,p.v.lk|0,p.v.sl|0,p.v.cl|0,p.me?1:0,p.v.sz??2,p.tr|0,p.v.sp|0,p.v.hs||1]),fx:[],shake:0,tk:null,sc:[0,0],poss:0,dn:1,tg:10,los:25,clk:MCFG.ql||LAB.qlen||120,qlen:MCFG.ql||LAB.qlen||120,size:MCFG.size||5,qm:MCFG.qm||0,wall:MCFG.wall??1,q:1,ph:'select',pick:[null,null],cur:[0,0],E:[],car:null,bs:'',ball:null,t:0,big:'',small:'',fl:'',flt:0,sel:[null,null],sid:0,sname:'',solo:ctl.filter(c=>c==='p1'||c==='p2').length<2};
  startSelect();
 }
 const sfx=n=>{M.sid++;M.sname=n};
@@ -1091,7 +1091,7 @@ const cv=$('#view'),cx=cv.getContext('2d');cx.imageSmoothingEnabled=false;
 const bg=document.createElement('canvas');bg.width=BGX*2+120*PX;bg.height=BGY*2+FH;const bgx=bg.getContext('2d');
 const SX=z=>BGX+(z+10)*PX,SY=x=>BGY+(x+26.67)*PX;
 const PF='"Press Start 2P", monospace';
-let camX=CW/2,camY=bg.height/2,fieldKey='',lastSnd=0,lastCr=-1;
+let camX=CW/2,camY=bg.height/2,fieldKey='',lastSnd=0,lastCr=-1,CAMFLIP=0;
 function bigNum(g,n,cx,cy,flip){const d=String(n).split(''),k=2,draw=(ch,ox)=>{const m=DIG[+ch];for(let i=0;i<15;i++)if(m[i]==='1'){let px=i%3,py=Math.floor(i/3);if(flip){px=2-px;py=4-py}g.fillRect(ox+px*k,cy-5+py*k,k,k)}};
  if(d.length===1)draw(d[0],cx-3);else{const L=flip?d[1]:d[0],Rr=flip?d[0]:d[1];draw(L,cx-9);draw(Rr,cx+3)}}
 function drawField(oT,dT){const g=bgx,r=mul(7),BW=bg.width,BH=bg.height,team=[hex(oT.c1),hex(dT.c1)];
@@ -1365,9 +1365,11 @@ function render(V,dt){const now=performance.now()/1000;
  if(V.sn[0]!==lastSnd){lastSnd=V.sn[0];play(V.sn[1])}
  if(V.cr&&V.cr[0]!==lastCr){const f=lastCr<0;lastCr=V.cr[0];if(!f)crowd(V.cr[1])}
  if(V.ph==='kick'&&V.kk){drawKick(V,now);if((V.kk[0]===2||V.kk[0]===3)&&humans().includes(1-V.po)&&!humans().includes(V.po)&&V.kk[12]){cx.font='8px '+PF;const m=V.kk[0]===2?'KICKOFFS CAN\'T BE BLOCKED':'EXTRA POINTS CAN\'T BE BLOCKED',w=cx.measureText(m).width+12;cx.fillStyle='rgba(0,0,0,.65)';cx.fillRect(Math.round(CW/2-w/2),CH-22,w,12);txt(m,CW/2,CH-15,'#fff',8)}if(V.kb&&humans().includes(1-V.po)&&!(V.kk[7]>=0&&V.kk[1]-V.kk[7]>=KK_BOOT))drawBlock(V,now);hud(V,humans());return}
- const vs=viewSide(V),sg=vs===V.po?1:-1,TC=V.tc&&V.e[V.tc[0]]&&!REP?V.tc:null,LP=V.cn&&V.cn[0]===1&&V.e[V.cs[0]]?V.e[V.cs[0]]:null;if(LP&&!TC){if(SG!==-1){SG=-1;cZ=Math.min(113,LP[2]+12);cXw=LP[1];cH=1.7}}else if(TC){const e=V.e[TC[0]],csg=-sg;if(SG!==csg){SG=csg;cZ=e[2]-csg*9;cXw=e[1];cH=3.2}}else if(sg!==SG){SG=sg;cZ=V.los-sg*14}
+ if(V.ph!=='live'&&V.ph!=='tackle'&&V.ph!=='dead')CAMFLIP=0;else if(V.ph==='live'&&V.b&&V.b[3]===0&&viewSide(V)!==V.po)CAMFLIP=1;
+ const vs=viewSide(V),sg=CAMFLIP?1:(vs===V.po?1:-1),TC=V.tc&&V.e[V.tc[0]]&&!REP?V.tc:null,LP=V.cn&&V.cn[0]===1&&V.e[V.cs[0]]?V.e[V.cs[0]]:null;if(LP&&!TC){if(SG!==-1){SG=-1;cZ=Math.min(113,LP[2]+12);cXw=LP[1];cH=1.7}}else if(TC){const e=V.e[TC[0]],csg=-sg;if(SG!==csg){SG=csg;cZ=e[2]-csg*9;cXw=e[1];cH=3.2}}else if(sg!==SG){SG=sg;cZ=V.los-sg*14}
  const live=(V.ph==='live'||V.ph==='dead'||V.ph==='tackle')&&V.e.length,b=V.b;
- const me=V.cs[vs],foc=(V.ph==='live'||V.ph==='pre')&&me>=0&&V.e[me]?V.e[me]:null,fx=foc?foc[1]:live?b[0]:0,fz=foc?foc[2]:live?b[2]:V.los,tz=fz-sg*(live||foc?13:15),tx=foc?clamp(fx*.8,-17,17):clamp(fx*.4,-10,10),th=live?5.6:6.5,k=1-Math.exp(-dt*4.5);
+ const me=V.cs[vs],foc=V.ph==='pre'&&me>=0&&V.e[me]?V.e[me]:null,fx=foc?foc[1]:live?b[0]:0,fz=foc?foc[2]:live?b[2]:V.los,tz=fz-sg*(live||foc?13:15),tx=foc||live?clamp(fx*.8,-17,17):clamp(fx*.4,-10,10),th=live?5.6:6.5,k=1-Math.exp(-dt*4.5);
+ if(!isFinite(cZ)||!isFinite(cXw)||!isFinite(cH)){cZ=V.los-SG*14;cXw=0;cH=6}
  if(LP&&!TC){const kc=1-Math.exp(-dt*4);cZ+=(Math.min(113,LP[2]+12+LP[8]*6)-cZ)*kc;cXw+=(LP[1]*.85-cXw)*kc;cH+=(1.5+LP[8]*.8-cH)*kc}else if(TC){const e=V.e[TC[0]],t=TC[1],tzc=e[2]-SG*(6.5-Math.min(2.2,t*.7)),txc=e[1]+Math.sin(t*.8)*2.4,kc=1-Math.exp(-dt*3.5);cZ+=(tzc-cZ)*kc;cXw+=(txc-cXw)*kc;cH+=(2.3-cH)*kc}else{cZ+=(tz-cZ)*k;cXw+=(tx-cXw)*k;cH+=(th-cH)*k}
  mode7();skyDecor(cx,CW,HZ,0,SG<0?240:0,true);bleachers();
  if(V.wl>0){const z=V.los+.7;for(let x=-26;x<26;x+=1.6){const a=proj(x,z),b2=proj(x+1.4,z);if(!a||!b2)continue;const h=Math.max(2,Math.round(1.3*a.k*Math.min(1,V.wl*2.5)));cx.fillStyle=`rgba(255,255,255,${(.18+.25*V.wl).toFixed(2)})`;cx.fillRect(Math.round(Math.min(a.sx,b2.sx)),Math.round(a.sy-h),Math.max(1,Math.round(Math.abs(b2.sx-a.sx))),h);cx.fillStyle='rgba(255,255,255,.8)';cx.fillRect(Math.round(Math.min(a.sx,b2.sx)),Math.round(a.sy-h),Math.max(1,Math.round(Math.abs(b2.sx-a.sx))),1)}}
@@ -1849,7 +1851,9 @@ for(const id of['#hsSize','#hsQL','#hsQ','#hsWall'])$(id).onchange=hsSum;
 const PO_N=5,PO_PRIZE=3000,PO_RN=['ROUND 1','ROUND 2','QUARTERFINAL','SEMIFINAL','THE FINAL'];
 function trophyShow(){const o=document.createElement('div');o.className='trov';o.innerHTML=`<div class="trconf">${Array.from({length:60},(_,i)=>`<i style="left:${(i*37)%100}%;background:${['#ffd23c','#e8003c','#3cbcfc','#5cfc5c','#fff'][i%5]};animation-delay:${(i%12)*.12}s;animation-duration:${2+(i%5)*.4}s"></i>`).join('')}</div><div class="trbox"><img src="${PKEMB.gold}" alt=""><b>CHAMPIONS!</b><span>You won all ${PO_N} playoff games</span><span class="trc">+3,000 COINS · TROPHY ${LAB.trophies|0}</span><button class="btn hot">Awesome!</button></div>`;document.body.appendChild(o);sfx('td');o.querySelector('button').onclick=()=>o.remove();setTimeout(()=>o.isConnected&&o.remove(),12000)}
 function poResult(won){const P=LAB.po;if(!P)return;if(won){P.r++;if(P.r>=PO_N){LAB.trophies=(LAB.trophies|0)+1;LAB.coins+=PO_PRIZE;LASTC+=PO_PRIZE;M.poRes='champ';LAB.po=null}else M.poRes='next'}else{M.poRes='out';LAB.po=null}saveLab()}
-function fillDiff(){$('#diffSeg').innerHTML=DIFN.map((d,i)=>`<button data-df="${i}" class="${dif()===i?'on':''}">${d}${i===2?' x1.6':i===0?' x0.6':''}</button>`).join('')}
+const QLS=[[60,'1 min'],[120,'2 min'],[180,'3 min'],[300,'5 min']];function fillQL(){const v=LAB.qlen||120;$('#qlSeg').innerHTML=QLS.map(([n,l])=>`<button data-ql="${n}" class="${v===n?'on':''}">${l}</button>`).join('')}
+$('#qlSeg').addEventListener('click',e=>{const b=e.target.closest('[data-ql]');if(!b)return;LAB.qlen=+b.dataset.ql;saveLab();fillQL();play('ok')});
+function fillDiff(){fillQL();$('#diffSeg').innerHTML=DIFN.map((d,i)=>`<button data-df="${i}" class="${dif()===i?'on':''}">${d}${i===2?' x1.6':i===0?' x0.6':''}</button>`).join('')}
 $('#diffSeg').addEventListener('click',e=>{const b=e.target.closest('[data-df]');if(!b)return;LAB.diff=+b.dataset.df;saveLab();fillDiff();play('ok')});
 function fillTeamSel(){fillDiff();fillPO();selA.innerHTML=LAB.teams.map((t,k)=>`<option value="${k}">${esc(t.name)} · ${TEAMS[t.fr].ab} · ${teamOvr(k)} OVR</option>`).join('');selA.value=LAB.tsel}fillTeamSel();selA.onchange=()=>{LAB.tsel=+selA.value;saveLab()};
 function goFull(){const st=$('#stage');if(document.fullscreenElement||!st.requestFullscreen)return;try{const p=st.requestFullscreen({navigationUI:'hide'});if(p&&p.catch)p.catch(()=>{})}catch(e){}}
@@ -1944,7 +1948,7 @@ $('#fuse').onclick=()=>{const base=byId(LB);if(!base||!PREV){$('#fMsg').textCont
  LAB.hy=LAB.hy.filter(p=>!ids.has(p.id));for(const T of LAB.teams)T.slots=T.slots.map(x=>ids.has(x)?null:x);DN=noDN();DONOR='';saveLab();buildParts();updateLab();play('td');
  const f=$('#labfig');f.classList.remove('flash');void f.offsetWidth;f.classList.add('flash');$('#fMsg').textContent=pname(base)+': '+before+' → '+best(base)[1]+' OVR.'};
 const byRar=(a,b)=>((b.tr|0)-(a.tr|0))||(best(b)[1]-best(a)[1]);
-const SELLV=[0,10,20,35,60,120,500,800,800];function sellVal(h){return Math.round((h.kind==='made'?60:SELLV[h.tr|0]||10)*(1+(h.star|0)*.5))}
+const SELLV=[0,10,20,35,60,120,10000,800,800];function sellVal(h){return Math.round((h.kind==='made'?60:SELLV[h.tr|0]||10)*(1+(h.star|0)*.5))}
 const dupKey=h=>h.kind==='pull'||h.nm?(h.nm||pname(h)):null;
 function mergeOf(a,b){const s={};for(const k of ST)s[k]=Math.min(99,Math.max(a.s[k],b.s[k])+3);return s}
 function buildMerge(){const g={};for(const h of LAB.hy){const k=dupKey(h);if(k)(g[k]=g[k]||[]).push(h)}const L=Object.values(g).filter(a=>a.length>1).map(a=>a.sort((x,y)=>best(y)[1]-best(x)[1])).sort((a,b)=>byRar(a[0],b[0]));
