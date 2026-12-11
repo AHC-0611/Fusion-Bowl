@@ -84,7 +84,7 @@ html.lock{overflow:hidden}
   <button class="ai" data-go="controls">CONTROLS</button>
  </nav>
  <p class="tiny">↑ ↓ CHOOSE · ENTER SELECT</p></div>
- <div class="hcoin" id="hCoin"></div><div class="hver">VERSION 15.19</div></div>
+ <div class="hcoin" id="hCoin"></div><div class="hver">VERSION 15.20</div></div>
 <header class="top"><h1>Fusion <b>Bowl</b></h1><nav><a href="#play">Play</a><a href="#packs">Packs</a><a href="#me">Create Player</a><a href="#locker">Customize</a><a href="#lab">Player Lab</a><a href="#team">My Players</a><a href="#trade" class="trl">Trade</a><a href="#teams">My Teams</a><a href="#book">Vault</a><a href="#controls">Controls</a><a href="#credits" id="credL" class="credl">Credits</a></nav><button class="tmus musbtn" id="musH" title="Turn the music on or off">Music on</button><span class="tcoin" id="tCoin" title="Your coins"></span></header>
 
 <style>
@@ -179,7 +179,7 @@ html.lock{overflow:hidden}
     <div class="mgrp"><h3>On this computer</h3><div class="diffrow"><span>CPU difficulty</span><div class="seg" id="diffSeg"></div></div><div class="diffrow"><span>Quarter length</span><div class="seg" id="qlSeg"></div></div><div class="modes"><button class="btn hot" id="goCpu">1P vs CPU</button><button class="btn" id="goLocal">2P same keyboard</button><button class="btn" id="goTut">Tutorial</button></div><button class="btn hot" id="poBtn"></button><p class="trophies" id="trophies"></p></div>
     <div class="mgrp"><h3>Online with a friend</h3><p class="mnote">One player hosts and reads out the 4-letter code. The other types it in and joins.</p>
     <details class="hsd"><summary>Host settings: 5 on 5, 4 quarters of 3 min</summary><div class="hostset"><label>Players per side<select id="hsSize"><option value="5">5 on 5</option><option value="7">7 on 7</option></select></label><label>Quarter length<select id="hsQL"><option value="60">1 min</option><option value="120">2 min</option><option value="180" selected>3 min</option><option value="300">5 min</option></select></label><select id="hsQ" hidden><option value="4" selected>4</option></select><label>Pass-rush wall<select id="hsWall"><option value="1">On</option><option value="0">Off</option></select></label></div></details><div class="online"><button class="btn" id="goHost">Host online</button><input id="code" maxlength="4" placeholder="CODE" aria-label="Room code"><button class="btn" id="goJoin">Join</button></div></div>
-    <p class="status" id="status" role="status"></p><p class="mver">Game version 15.19</p>
+    <p class="status" id="status" role="status"></p><p class="mver">Game version 15.20</p>
    </div>
   </div>
   <div class="ov" id="final" hidden><div class="final"><div class="wsign" id="wsign" hidden></div><h2 id="fbig"></h2><p id="fsmall"></p><div id="fpo"></div><div id="fstats"></div><div class="row"><button class="btn hot" id="again">Rematch</button><button class="btn" id="tomenu">Main menu</button></div></div></div>
@@ -1231,11 +1231,36 @@ const cloudC=mkc(480,34);{const g=cloudC.getContext('2d'),r=mul(5);const puff=(x
  for(let i=0;i<7;i++)puff(20+i*68+r()*20,12+r()*12,4+r()*5)}
 const BIRDS=Array.from({length:7},(_,i)=>({x:Math.random()*400,y:6+Math.random()*24,v:6+Math.random()*8,p:Math.random()*6}));
 function birds(g,W,t,top){for(const b of BIRDS){const x=Math.round(((b.x+t*b.v)%(W+40))-20),y=Math.round(top+b.y+Math.sin(t*1.3+b.p)*2),up=Math.floor(t*6+b.p)%2;g.fillStyle='#2a3448';g.fillRect(x,y,1,1);g.fillRect(x-1,y-(up?1:-1)*0,1,1);g.fillRect(x+1,y,1,1);g.fillRect(x-2,y+(up?-1:1),1,1);g.fillRect(x+2,y+(up?-1:1),1,1)}}
-function skyRow(y,hz){const t=y/hz;return [60+t*130,124+t*102,224+t*31]}
-function skyDecor(g,W,hz,t,pan,crowd){const sx=Math.round(W*.8-pan*.2);g.fillStyle='#fff6c0';g.fillRect(sx-5,6,10,10);g.fillRect(sx-6,8,12,6);g.fillRect(sx-3,5,6,12);g.fillStyle='#fffbe8';g.fillRect(sx-3,8,6,6);
- const co=Math.round(((t*3+pan*.3)%480+480)%480);g.drawImage(cloudC,-co,0);g.drawImage(cloudC,480-co,0);
- {const sy=hz-(crowd?24:0)-44;if(crowd){g.fillStyle='#6f88ae';g.fillRect(0,sy+44,W,hz-(sy+44));for(const o of[30,16]){g.drawImage(skyline,o===30?-150:-60,sy+o);g.drawImage(skyline,o===30?330:420,sy+o)}}g.drawImage(skyline,0,sy);g.drawImage(skyline,480,sy)}
- birds(g,W,performance.now()/1000,4)}
+/* ---------- Scenery behind the stadium: changes with the field skin ---------- */
+const SCN_DEF=[null,
+ {top:[150,170,200],bot:[220,230,242],fill:'#c8d4e4',sun:0,cloud:1,birds:0,fx:'snow'},
+ {top:[236,150,70],bot:[252,222,150],fill:'#d8b070',sun:1,cloud:0,birds:1,fx:''},
+ {top:[10,6,30],bot:[70,20,90],fill:'#1a1430',sun:2,cloud:0,birds:0,fx:'stars'},
+ {top:[40,8,8],bot:[200,70,20],fill:'#3a1410',sun:0,cloud:0,birds:0,fx:'ember'},
+ {top:[250,170,220],bot:[255,225,240],fill:'#f0a8d0',sun:1,cloud:1,birds:0,fx:''},
+ {top:[200,120,30],bot:[255,220,120],fill:'#b8902c',sun:1,cloud:0,birds:1,fx:'spark'}];
+const SCN_BD={};
+function scnBackdrop(k){if(SCN_BD[k])return SCN_BD[k];const c=mkc(480,44),g=c.getContext('2d'),r=mul(31+k*7),R=(x,y,w,h,col)=>{g.fillStyle=col;g.fillRect(Math.round(x),Math.round(y),Math.max(1,Math.round(w)),Math.max(1,Math.round(h)))};
+ const tri=(cx,base,w,h,col,cap)=>{for(let y=0;y<h;y++){const ww=w*(y/h);R(cx-ww/2,base-h+y,ww,1,cap&&y<h*.3?cap:col)}};
+ if(k===1){for(let i=0;i<9;i++){const cx=i*58+r()*30,h=22+r()*20,w=h*2.2;tri(cx,44,w,h,i%2?'#8ea2bc':'#7c92b0','#f4f8ff')}for(let i=0;i<40;i++){const x=r()*480,h=5+r()*7;tri(x,44,h*.8,h,'#2c5a44');R(x-.5,43,1,1,'#3a2a1c')}}
+ else if(k===2){for(let i=0;i<7;i++){const cx=i*80+r()*30,w=120,h=10+r()*8;for(let x=-w/2;x<w/2;x++){const y=h*Math.cos(x/w*Math.PI);R(cx+x,44-y,1,y,x<0?'#e8bc78':'#d8a860')}}for(const px of[90,150,330]){const h=px===150?30:22;for(let y=0;y<h;y++){const ww=h*2*(y/h);R(px-ww/2,44-h+y,ww/2,1,'#e0b46a');R(px,44-h+y,ww/2,1,'#c4924c')}}for(let i=0;i<10;i++){const x=r()*480;R(x,32,3,12,'#3c8a3c');R(x-3,35,3,2,'#3c8a3c');R(x-3,32,2,3,'#3c8a3c');R(x+3,36,3,2,'#3c8a3c');R(x+5,33,2,3,'#3c8a3c')}}
+ else if(k===3){let x=0;while(x<480){const w=10+r()*18,h=14+r()*30,neo=['#ff4cf0','#3cf8ff','#fcf03c','#7c5cff'][(r()*4)|0];R(x,44-h,w,h,'#120c24');R(x,44-h,w,1,neo);R(x,44-h,1,h,neo+'99');for(let wy=44-h+3;wy<42;wy+=4)for(let wx=x+2;wx<x+w-2;wx+=3)if(r()<.3)R(wx,wy,1,1,r()<.5?neo:'#fff8c0');if(r()<.3){R(x+w/2,44-h-6,1,6,neo);R(x+w/2-1,44-h-7,3,1,'#fff')}x+=w+1+r()*3}}
+ else if(k===4){for(let i=0;i<6;i++){const cx=i*90+r()*40,h=28+r()*14,w=h*2;tri(cx,44,w,h,'#2a1410');tri(cx,44,w*.18,h*.25,'#ff7a1c');for(let j=0;j<3;j++){let x=cx+(r()-.5)*6;for(let y=44-h*.8;y<44;y++){x+=(r()-.5)*1.5;R(x,y,1.5,1,y<44-h*.4?'#ffd23c':'#ff5a1c')}}}}
+ else if(k===5){for(let i=0;i<8;i++){const cx=i*64+r()*20,h=16+r()*16,w=h*2.4;tri(cx,44,w,h,i%2?'#ff9cd0':'#c88cff','#fff')}for(let i=0;i<9;i++){const x=20+r()*440,h=14+r()*12;R(x,44-h,1,h,'#fff');const rr=4;for(let a=0;a<rr*2;a++)for(let b=0;b<rr*2;b++){const dx=a-rr,dy=b-rr;if(dx*dx+dy*dy<=rr*rr)R(x-rr+a,44-h-rr+b,1,1,(Math.atan2(dy,dx)*2+Math.hypot(dx,dy))%2<1?'#ff3c8c':'#fff')}}for(let i=0;i<14;i++){const x=r()*480,w=6+r()*6;for(let yy=0;yy<w/2;yy++){const ww=Math.sqrt(1-(yy/(w/2))**2)*w;R(x-ww/2,44-yy,ww,1,['#5cfc8c','#ffd23c','#ff6cc8','#7cc8ff'][i%4])}}}
+ else if(k===6){R(0,38,480,6,'#c89c3c');for(let i=0;i<3;i++){const cx=80+i*160,w=90,h=22;R(cx-w/2,44-h,w,h,'#e8c060');for(let p=0;p<7;p++)R(cx-w/2+4+p*12.5,44-h+6,3,h-6,'#fff0b0');R(cx-w/2-3,44-h-2,w+6,3,'#ffe08a');const dr=12;for(let y=0;y<dr;y++){const ww=Math.sqrt(1-(y/dr)**2)*dr*2;R(cx-ww/2,44-h-2-dr+y,ww,1,y<3?'#fff6c8':'#f0c84c')}R(cx-.5,44-h-2-dr-6,1,6,'#fff6c8');R(cx-1.5,44-h-2-dr-8,3,2,'#ffd23c')}}
+ SCN_BD[k]=c;return c}
+const SCN=()=>{const k=LAB.fld|0;return k?SCN_DEF[k]:null};
+function skyRow(y,hz){const t=y/hz,S=SCN();if(S){const a=S.top,b=S.bot;return [a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t,a[2]+(b[2]-a[2])*t]}return [60+t*130,124+t*102,224+t*31]}
+function skyDecor(g,W,hz,t,pan,crowd){const S=SCN(),now=performance.now()/1000,sx=Math.round(W*.8-pan*.2);
+ if(S&&S.fx==='stars')for(let i=0;i<50;i++){const x=(i*97+Math.floor(pan*.1))%W,y=(i*37)%(hz-20);g.fillStyle=(Math.floor(now*3+i)%7)?'#ffffff':'#ff9cf0';g.fillRect(x,y,1,1)}
+ if(!S||S.sun===1){g.fillStyle=S?'#fff0a0':'#fff6c0';g.fillRect(sx-5,6,10,10);g.fillRect(sx-6,8,12,6);g.fillRect(sx-3,5,6,12);g.fillStyle='#fffbe8';g.fillRect(sx-3,8,6,6)}
+ else if(S.sun===2){g.fillStyle='#f0f0ff';g.fillRect(sx-5,6,10,10);g.fillRect(sx-6,8,12,6);g.fillRect(sx-3,5,6,12);g.fillStyle=`rgb(${S.top})`;g.fillRect(sx-1,6,6,8)}
+ if(!S||S.cloud){const co=Math.round(((t*3+pan*.3)%480+480)%480);g.drawImage(cloudC,-co,0);g.drawImage(cloudC,480-co,0)}
+ {const sy=hz-(crowd?24:0)-44,bd=S?scnBackdrop(LAB.fld|0):skyline;if(crowd){g.fillStyle=S?S.fill:'#6f88ae';g.fillRect(0,sy+44,W,hz-(sy+44));for(const o of[30,16]){g.drawImage(bd,o===30?-150:-60,sy+o);g.drawImage(bd,o===30?330:420,sy+o)}}g.drawImage(bd,0,sy);g.drawImage(bd,480,sy)}
+ if(S&&S.fx==='snow')for(let i=0;i<60;i++){const x=((i*53+now*(8+i%5)*2)%(W+10))-5,y=((i*29+now*(12+i%7))%(hz+10))-5;g.fillStyle='#fff';g.fillRect(Math.round(x),Math.round(y),1+(i%3===0),1+(i%3===0))}
+ if(S&&S.fx==='ember')for(let i=0;i<40;i++){const x=((i*71+Math.sin(now+i)*6)%W+W)%W,y=hz-((i*23+now*(10+i%6))%hz);g.fillStyle=i%3?'#ff7a1c':'#ffd23c';g.fillRect(Math.round(x),Math.round(y),1,1)}
+ if(S&&S.fx==='spark')for(let i=0;i<14;i++){if(Math.floor(now*4+i)%3)continue;const x=(i*131)%W,y=(i*17)%(hz-24);g.fillStyle='#fff8c0';g.fillRect(x-1,y,3,1);g.fillRect(x,y-1,1,3)}
+ if(!S||S.birds)birds(g,W,now,4)}
 let cZ=20,cXw=0,cH=6,SG=1;
 const proj=(x,z)=>{const d=(z-cZ)*SG;if(d<.8)return null;return {sx:CW/2+(cXw-x)*SG*FOC/d,sy:HZ+cH*FOC/d,k:FOC/d,d}};
 function mode7(){const D=img.data,F=fieldD,BW=bg.width,BH=bg.height,T7=performance.now()/1000;
