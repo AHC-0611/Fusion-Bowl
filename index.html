@@ -84,7 +84,7 @@ html.lock{overflow:hidden}
   <button class="ai" data-go="controls">CONTROLS</button>
  </nav>
  <p class="tiny">↑ ↓ CHOOSE · ENTER SELECT</p></div>
- <div class="hcoin" id="hCoin"></div><div class="hver">VERSION 15.7</div></div>
+ <div class="hcoin" id="hCoin"></div><div class="hver">VERSION 15.8</div></div>
 <header class="top"><h1>Fusion <b>Bowl</b></h1><nav><a href="#play">Play</a><a href="#packs">Packs</a><a href="#me">Create Player</a><a href="#locker">Customize</a><a href="#lab">Player Lab</a><a href="#team">My Players</a><a href="#trade" class="trl">Trade</a><a href="#teams">My Teams</a><a href="#book">Vault</a><a href="#controls">Controls</a><a href="#credits" id="credL" class="credl">Credits</a></nav><button class="tmus musbtn" id="musH" title="Turn the music on or off">Music on</button><span class="tcoin" id="tCoin" title="Your coins"></span></header>
 
 <style>
@@ -177,7 +177,7 @@ html.lock{overflow:hidden}
     <div class="mgrp"><h3>On this computer</h3><div class="diffrow"><span>CPU difficulty</span><div class="seg" id="diffSeg"></div></div><div class="modes"><button class="btn hot" id="goCpu">1P vs CPU</button><button class="btn" id="goLocal">2P same keyboard</button><button class="btn" id="goTut">Tutorial</button></div><button class="btn hot" id="poBtn"></button><p class="trophies" id="trophies"></p></div>
     <div class="mgrp"><h3>Online with a friend</h3><p class="mnote">One player hosts and reads out the 4-letter code. The other types it in and joins.</p>
     <details class="hsd"><summary>Host settings: 5 on 5, 4 quarters of 3 min</summary><div class="hostset"><label>Players per side<select id="hsSize"><option value="5">5 on 5</option><option value="7">7 on 7</option></select></label><label>Quarter length<select id="hsQL"><option value="60">1 min</option><option value="120">2 min</option><option value="180" selected>3 min</option><option value="300">5 min</option></select></label><select id="hsQ" hidden><option value="4" selected>4</option></select><label>Pass-rush wall<select id="hsWall"><option value="1">On</option><option value="0">Off</option></select></label></div></details><div class="online"><button class="btn" id="goHost">Host online</button><input id="code" maxlength="4" placeholder="CODE" aria-label="Room code"><button class="btn" id="goJoin">Join</button></div></div>
-    <p class="status" id="status" role="status"></p><p class="mver">Game version 15.7</p>
+    <p class="status" id="status" role="status"></p><p class="mver">Game version 15.8</p>
    </div>
   </div>
   <div class="ov" id="final" hidden><div class="final"><h2 id="fbig"></h2><p id="fsmall"></p><div id="fpo"></div><div id="fstats"></div><div class="row"><button class="btn hot" id="again">Rematch</button><button class="btn" id="tomenu">Main menu</button></div></div></div>
@@ -1061,12 +1061,21 @@ function musicTick(){if(!AC||AC.state!=='running')return;if(!musicOn||muted){if(
 function setMusic(on){musicOn=on;try{localStorage.setItem('fb_music',on?'1':'0')}catch(e){}document.querySelectorAll('.musbtn').forEach(b=>b.textContent=on?'Music on':'Music off');unlock();if(!on)musStop()}
 /* ---------- crowd cheers ---------- */
 let CRB=null,CROWD_T=0;
-function crowd(lv){if(muted||!AC||!lv)return;try{if(!CRB){CRB=AC.createBuffer(2,AC.sampleRate*5,AC.sampleRate);for(let c=0;c<2;c++){const a=CRB.getChannelData(c);let b0=0,b1=0;for(let i=0;i<a.length;i++){const w=Math.random()*2-1;b0=.97*b0+.03*w;b1=.6*b1+.4*w;a[i]=(b0*3+b1*.6)*.5}}}
- const t=AC.currentTime,D=[0,1.5,2.8,4.6][lv],V=[0,.16,.26,.36][lv],s=AC.createBufferSource(),f=AC.createBiquadFilter(),f2=AC.createBiquadFilter(),g=AC.createGain();s.buffer=CRB;f.type='bandpass';f.frequency.setValueAtTime(700,t);f.frequency.linearRampToValueAtTime(1100,t+D*.3);f.frequency.linearRampToValueAtTime(800,t+D);f.Q.value=.6;f2.type='lowshelf';f2.frequency.value=300;f2.gain.value=6;
- g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(V,t+.18);g.gain.setValueAtTime(V,t+D*.45);g.gain.linearRampToValueAtTime(0,t+D);s.connect(f).connect(f2).connect(g).connect(AC.destination);s.start(t,Math.random()*.4);s.stop(t+D+.05);CROWD_T=t+D*.8;
- const woos=[0,2,5,10][lv];for(let i=0;i<woos;i++){const o=AC.createOscillator(),lf=AC.createOscillator(),lg=AC.createGain(),og=AC.createGain(),st=t+.1+Math.random()*D*.5,d=.5+Math.random()*.9,f0=500+Math.random()*500;o.type='sine';o.frequency.setValueAtTime(f0,st);o.frequency.linearRampToValueAtTime(f0*1.6,st+d*.4);o.frequency.linearRampToValueAtTime(f0*1.2,st+d);lf.frequency.value=6+Math.random()*3;lg.gain.value=f0*.03;lf.connect(lg).connect(o.frequency);og.gain.setValueAtTime(0,st);og.gain.linearRampToValueAtTime(.012,st+.08);og.gain.linearRampToValueAtTime(0,st+d);o.connect(og).connect(AC.destination);o.start(st);lf.start(st);o.stop(st+d+.02);lf.stop(st+d+.02)}
- const claps=[0,4,10,26][lv];for(let i=0;i<claps;i++){const st=t+.15+Math.random()*D*.75,b=AC.createBufferSource(),hf=AC.createBiquadFilter(),cg=AC.createGain();b.buffer=CRB;hf.type='highpass';hf.frequency.value=1800;cg.gain.setValueAtTime(.06+Math.random()*.05,st);cg.gain.exponentialRampToValueAtTime(.001,st+.05);b.connect(hf).connect(cg).connect(AC.destination);b.start(st,Math.random()*4);b.stop(st+.06)}
- if(lv===3){[523,659,784,1047].forEach((fq,i)=>{const o=AC.createOscillator(),og=AC.createGain(),st=t+.2+i*.12;o.type='square';o.frequency.value=fq;og.gain.setValueAtTime(.025,st);og.gain.linearRampToValueAtTime(0,st+.35);o.connect(og).connect(AC.destination);o.start(st);o.stop(st+.4)})}}catch(e){}}
+function crowd(lv){if(muted||!AC||!lv)return;try{if(!CRB){CRB=AC.createBuffer(1,AC.sampleRate*2,AC.sampleRate);const a=CRB.getChannelData(0);for(let i=0;i<a.length;i++)a[i]=Math.random()*2-1}
+ const t=AC.currentTime,D=[0,1.6,2.8,4.4][lv],N=[0,10,18,30][lv],VV=[0,.016,.019,.022][lv],out=AC.createGain(),comp=AC.createDynamicsCompressor();out.gain.value=1;out.connect(comp).connect(AC.destination);CROWD_T=t+D*.8;
+ const VOW=[[750,1150],[550,1750],[500,900],[700,1250]];
+ for(let i=0;i<N;i++){const female=Math.random()<.45,f0=female?190+Math.random()*130:100+Math.random()*80,st=t+Math.random()*D*.25,d=D*(.5+Math.random()*.5),v=VOW[(Math.random()*4)|0],
+   o=AC.createOscillator(),lfo=AC.createOscillator(),lg=AC.createGain(),f1=AC.createBiquadFilter(),f2=AC.createBiquadFilter(),g1=AC.createGain(),g2=AC.createGain(),env=AC.createGain(),pan=AC.createStereoPanner?AC.createStereoPanner():null;
+   o.type='sawtooth';o.frequency.setValueAtTime(f0,st);o.frequency.linearRampToValueAtTime(f0*(1.25+Math.random()*.25),st+.25+Math.random()*.2);o.frequency.linearRampToValueAtTime(f0*(1.1+Math.random()*.2),st+d*.7);o.frequency.linearRampToValueAtTime(f0*.85,st+d);
+   lfo.frequency.value=4.5+Math.random()*3;lg.gain.value=f0*(.02+Math.random()*.03);lfo.connect(lg).connect(o.frequency);
+   f1.type='bandpass';f1.frequency.value=v[0]*(female?1.12:1);f1.Q.value=5;f2.type='bandpass';f2.frequency.value=v[1]*(female?1.15:1);f2.Q.value=7;g1.gain.value=1;g2.gain.value=.55;
+   env.gain.setValueAtTime(0,st);env.gain.linearRampToValueAtTime(VV*(.6+Math.random()*.6),st+.06+Math.random()*.1);env.gain.setValueAtTime(VV*.8,st+d*.6);env.gain.linearRampToValueAtTime(0,st+d);
+   o.connect(f1).connect(g1).connect(env);o.connect(f2).connect(g2).connect(env);if(pan){pan.pan.value=Math.random()*1.6-.8;env.connect(pan).connect(out)}else env.connect(out);
+   o.start(st);lfo.start(st);o.stop(st+d+.05);lfo.stop(st+d+.05)}
+ {const s=AC.createBufferSource(),f=AC.createBiquadFilter(),g=AC.createGain();s.buffer=CRB;s.loop=true;f.type='bandpass';f.frequency.value=2200;f.Q.value=.8;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime([0,.012,.02,.03][lv],t+.2);g.gain.linearRampToValueAtTime(0,t+D);s.connect(f).connect(g).connect(out);s.start(t);s.stop(t+D+.05)}
+ const claps=[0,8,22,55][lv];for(let i=0;i<claps;i++){const st=t+.2+Math.random()*D*.8,b=AC.createBufferSource(),bf=AC.createBiquadFilter(),cg=AC.createGain(),pn=AC.createStereoPanner?AC.createStereoPanner():null;b.buffer=CRB;bf.type='bandpass';bf.frequency.value=1100+Math.random()*1400;bf.Q.value=1.2;const cv=.05+Math.random()*.06;cg.gain.setValueAtTime(0,st);cg.gain.linearRampToValueAtTime(cv,st+.002);cg.gain.exponentialRampToValueAtTime(.001,st+.03+Math.random()*.03);b.connect(bf).connect(cg);if(pn){pn.pan.value=Math.random()*1.8-.9;cg.connect(pn).connect(out)}else cg.connect(out);b.start(st,Math.random()*1.5);b.stop(st+.08)}
+ const wh=[0,0,1,3][lv];for(let i=0;i<wh;i++){const st=t+.3+Math.random()*D*.4,o=AC.createOscillator(),og=AC.createGain(),f0=2200+Math.random()*900;o.type='sine';o.frequency.setValueAtTime(f0,st);o.frequency.linearRampToValueAtTime(f0*1.25,st+.12);o.frequency.setValueAtTime(f0*1.25,st+.35);o.frequency.linearRampToValueAtTime(f0*.9,st+.6);og.gain.setValueAtTime(0,st);og.gain.linearRampToValueAtTime(.02,st+.03);og.gain.setValueAtTime(.02,st+.5);og.gain.linearRampToValueAtTime(0,st+.62);o.connect(og).connect(out);o.start(st);o.stop(st+.65)}
+}catch(e){}}
 
 
 /* ---------- pixel renderer ---------- */
@@ -1190,7 +1199,7 @@ function drawPV(g,X,Y,v,ti,fr,view,dir,st){if(v.hs&&v.hs!==1&&!v._in){hsg.clearR
   if(cage){R(dir>0?5:-6,yH+4,1,4,G);R(dir>0?fx:fx-1,yH+7,5,1,G)}}}
 function stars(R,yH){R(-5,yH-3,1,1,'#fcbc3c');R(0,yH-5,1,1,'#fff');R(5,yH-3,1,1,'#fcbc3c')}
 function drawP(g,X,Y,v,ti,fr,dir,st){drawPV(g,X,Y,v,ti,fr,'side',dir,st)}
-const SC=document.createElement('canvas');SC.width=34;SC.height=46;const scx=SC.getContext('2d',{willReadFrequently:true});
+const SC=document.createElement('canvas');SC.width=34;SC.height=46;const scx=SC.getContext('2d');
 /* Sprite polish: dark outline, light from the top-left, soft shade toward the feet */
 let SPFX=true;const spfxBuf=new Uint8ClampedArray(34*46*4);
 function spriteFX(g){const im=g.getImageData(0,0,34,46),d=im.data,s0=spfxBuf;s0.set(d);const W=34,H=46,sol=(x,y)=>x>=0&&y>=0&&x<W&&y<H&&s0[(y*W+x)*4+3]>200;
@@ -1386,7 +1395,6 @@ function render(V,dt){const now=performance.now()/1000;
   else if(cel===7){cdx=Math.round(Math.sin(now*16+p.li)*3*s);pose=Math.floor(now*8)%2?'up':'';fr=1+Math.floor(now*12)%4}
   const spun=Math.abs(rs)>.05||LF>.05;
   scx.clearRect(0,0,34,46);drawPV(scx,17,44,{sh:a[0],sa:a[1],b:a[2],ab:a[3],h:a[4],hy:a[5],lk:a[7],sl:a[8],cl:a[9],num:a[6],pose,ball:!!p.hb,nosh:spun,sp:a[13]},V.tm[p.li<14?0:1],fr,spun?'side':view,spun?(rs>=0?1:-1):dir,p.st===2?2:p.st===1?1:0);
-  if(SPFX&&s>=.55)spriteFX(scx);
   const hsc=a[14]||1,sw=(hsc>1?1+(hsc-1)*.2:hsc)*spq,sh2=hsc,W2=Math.max(1,Math.round(34*s*sw)),H2=Math.max(1,Math.round(46*s*sh2));
   if(spun){const ls=Math.abs(Math.sin(rs));if(true){cx.fillStyle='rgba(0,0,0,.3)';cx.fillRect(Math.round(p.P.sx-8*s),Math.round(p.P.sy-s),Math.round(16*s),Math.max(1,Math.round(2*s)))}cx.save();const piv=cel===2?22*s:0;cx.translate(Math.round(p.P.sx-(cel===2?0:Math.sin(rs)*15*s)),Math.round(p.P.sy-LF*p.P.k-(cel===2?piv:ls*7*s)));cx.rotate(rs);cx.drawImage(SC,Math.round(-17*s*sw),Math.round(-44*s*sh2+piv),W2,H2);cx.restore()}
   else if(p.st===8||p.st===9){const ph=now*18+p.li,RAM=p.st===9&&view!=='side',lean=p.st===8?Math.sin(ph)*.3:RAM?0:(dir>0?1:-1)*.42,cr=p.st===9?(RAM?.8:.86):1,rw=RAM?1.12:1,jx=p.st===8?Math.round(Math.sin(ph)*4*s):0,px=Math.round(p.P.sx)+cdx+jx,py=Math.round(p.P.sy)+cdy;
