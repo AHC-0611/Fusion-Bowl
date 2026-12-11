@@ -84,7 +84,7 @@ html.lock{overflow:hidden}
   <button class="ai" data-go="controls">CONTROLS</button>
  </nav>
  <p class="tiny">↑ ↓ CHOOSE · ENTER SELECT</p></div>
- <div class="hcoin" id="hCoin"></div><div class="hver">VERSION 15.8</div></div>
+ <div class="hcoin" id="hCoin"></div><div class="hver">VERSION 15.9</div></div>
 <header class="top"><h1>Fusion <b>Bowl</b></h1><nav><a href="#play">Play</a><a href="#packs">Packs</a><a href="#me">Create Player</a><a href="#locker">Customize</a><a href="#lab">Player Lab</a><a href="#team">My Players</a><a href="#trade" class="trl">Trade</a><a href="#teams">My Teams</a><a href="#book">Vault</a><a href="#controls">Controls</a><a href="#credits" id="credL" class="credl">Credits</a></nav><button class="tmus musbtn" id="musH" title="Turn the music on or off">Music on</button><span class="tcoin" id="tCoin" title="Your coins"></span></header>
 
 <style>
@@ -177,7 +177,7 @@ html.lock{overflow:hidden}
     <div class="mgrp"><h3>On this computer</h3><div class="diffrow"><span>CPU difficulty</span><div class="seg" id="diffSeg"></div></div><div class="modes"><button class="btn hot" id="goCpu">1P vs CPU</button><button class="btn" id="goLocal">2P same keyboard</button><button class="btn" id="goTut">Tutorial</button></div><button class="btn hot" id="poBtn"></button><p class="trophies" id="trophies"></p></div>
     <div class="mgrp"><h3>Online with a friend</h3><p class="mnote">One player hosts and reads out the 4-letter code. The other types it in and joins.</p>
     <details class="hsd"><summary>Host settings: 5 on 5, 4 quarters of 3 min</summary><div class="hostset"><label>Players per side<select id="hsSize"><option value="5">5 on 5</option><option value="7">7 on 7</option></select></label><label>Quarter length<select id="hsQL"><option value="60">1 min</option><option value="120">2 min</option><option value="180" selected>3 min</option><option value="300">5 min</option></select></label><select id="hsQ" hidden><option value="4" selected>4</option></select><label>Pass-rush wall<select id="hsWall"><option value="1">On</option><option value="0">Off</option></select></label></div></details><div class="online"><button class="btn" id="goHost">Host online</button><input id="code" maxlength="4" placeholder="CODE" aria-label="Room code"><button class="btn" id="goJoin">Join</button></div></div>
-    <p class="status" id="status" role="status"></p><p class="mver">Game version 15.8</p>
+    <p class="status" id="status" role="status"></p><p class="mver">Game version 15.9</p>
    </div>
   </div>
   <div class="ov" id="final" hidden><div class="final"><h2 id="fbig"></h2><p id="fsmall"></p><div id="fpo"></div><div id="fstats"></div><div class="row"><button class="btn hot" id="again">Rematch</button><button class="btn" id="tomenu">Main menu</button></div></div></div>
@@ -1036,9 +1036,9 @@ const SONGS={
  menu:{n:'Locker Room',bpm:112,lead:seq(`E5 - - - D5 - C5 - | C5 - - - G4 - - - | A4 - - - C5 - D5 - | D5 - - - - - - - | E5 - - - G5 - E5 - | D5 - C5 - A4 - - - | C5 - - - D5 - B4 - | C5 - - - - - - -`),
   arp:seq(`C5 E5 G5 E5 C5 E5 G5 E5 | A4 C5 E5 C5 A4 C5 E5 C5 | F4 A4 C5 A4 F4 A4 C5 A4 | G4 B4 D5 B4 G4 B4 D5 B4 | C5 E5 G5 E5 C5 E5 G5 E5 | A4 C5 E5 C5 A4 C5 E5 C5 | F4 A4 C5 A4 G4 B4 D5 B4 | C5 E5 G5 C6 G5 E5 C5 -`),
   bass:['C3','A2','F2','G2','C3','A2','F2','C3'],kit:'soft'},
- game:{n:'Kickoff Anthem',bpm:150,lead:seq(`E5 - G5 A5 - G5 E5 D5 | C5 - D5 E5 - D5 C5 A4 | E5 - G5 A5 - C6 B5 A5 | G5 - E5 D5 - - - - | A5 - A5 G5 E5 - D5 - | C5 - E5 G5 - E5 D5 C5 | D5 - D5 E5 G5 - A5 - | B5 A5 G5 E5 D5 - - -`),
-  arp:seq(`C5 - G4 - C5 - G4 - | A4 - E4 - A4 - E4 - | F4 - C5 - F4 - C5 - | G4 - D5 - G4 - B4 - | F4 - C5 - F4 - C5 - | C5 - G4 - C5 - E5 - | G4 - D5 - G4 - D5 - | G4 - B4 - D5 - G5 -`),
-  bass:['C3','A2','F2','G2','F2','C3','G2','G2'],kit:'rock'},
+ game:{n:'Gridiron Groove',bpm:144,lead:seq(`G5 - B5 D6 - B5 G5 - | A5 - - G5 E5 - D5 - | G5 - B5 D6 - E6 D6 B5 | A5 - - - - - - - | C6 - B5 A5 - G5 E5 - | D5 - E5 G5 - A5 B5 - | C6 - B5 A5 G5 - E5 - | D5 - G5 - - - - -`),
+  arp:seq(`G4 B4 D5 B4 G4 B4 D5 B4 | E4 G4 B4 G4 E4 G4 B4 G4 | C5 E5 G5 E5 C5 E5 G5 E5 | D5 F#5 A5 F#5 D5 F#5 A5 F#5 | C5 E5 G5 E5 C5 E5 G5 E5 | G4 B4 D5 B4 G4 B4 D5 B4 | A4 C5 E5 C5 A4 C5 E5 C5 | D5 F#5 A5 F#5 D5 A4 F#4 D4`),
+  bass:['G2','E2','C3','D3','C3','G2','A2','D3'],kit:'rock'},
  clutch:{n:'Final Drive',bpm:168,lead:seq(`A5 A5 - A5 G5 - E5 - | F5 F5 - F5 E5 - C5 - | G5 G5 - G5 F5 - D5 - | E5 - G#5 - B5 - E6 - | A5 - C6 - B5 A5 G5 - | F5 - A5 - G5 F5 E5 - | D5 - F5 - E5 D5 C5 - | B4 - E5 - G#5 - B5 -`),
   arp:seq(`A4 E5 A4 E5 A4 E5 A4 E5 | F4 C5 F4 C5 F4 C5 F4 C5 | G4 D5 G4 D5 G4 D5 G4 D5 | E4 B4 E4 B4 G#4 B4 E5 B4 | A4 E5 A4 E5 A4 E5 A4 E5 | F4 C5 F4 C5 F4 C5 F4 C5 | D4 A4 D4 A4 G4 D5 G4 D5 | E4 B4 E4 B4 G#4 B4 E5 G#5`),
   bass:['A2','F2','G2','E2','A2','F2','D2','E2'],kit:'drive'}};
@@ -1143,9 +1143,8 @@ function drawPV(g,X,Y,v,ti,fr,view,dir,st){if(v.hs&&v.hs!==1&&!v._in){hsg.clearR
   if(L===12){R(tx,yT,bw,1,'#ffffff');R(tx+1,yT+2,1,2,'#9ce4fc');R(tx+bw-2,yT+4,1,2,'#9ce4fc');R(tx+Math.floor(bw/2),yT+6,1,1,'#ffffff');R(tx,yPants+2,bw,1,'#9ce4fc');R(-2,yLeg+1,1,2,'#ffffff');R(1,yLeg+4,1,2,'#ffffff')}}}
  if(MUD){const md='#3e2810';R(tx+1,yT+5,2,1,md);R(tx+bw-3,yT+1,2,2,md);R(tx,yPants+1,2,2,md);R(tx+bw-2,yBelt-3,1,2,md);R(-2,yLeg+2,2,2,md);R(1,yLeg+lh-2,2,1,md)}
  if(v.ball&&pose==='throw'){const hx=side?(dir>0?0:-3):tx+bw+1;FB(hx-1,aY-14,0)}
- if(v.ball&&pose!=='throw'&&view==='front'){FB(-3,aY+3,1);R(tx,aY+6,bw,2,skA);R(tx,aY+7,bw,1,skAd)}
- if(v.ball&&pose!=='throw'&&view==='back'){FB(tx+bw-2,aY+4,0)}
- if(side){if(v.ball&&pose!=='throw'){const bx=dir>0?0:-4;R(-1-(dir<0?aw-2:0),aY,aw,3,slc);FB(bx,aY+3,0);R(bx-(dir>0?0:-2),aY+5,aw+2,2,skA)}else if(pose!=='up'&&pose!=='throw')arm(-1+dir*sw*2-(dir<0?aw-2:0),aY+(sw>0?-2:0))}
+ if(v.ball&&pose!=='throw'&&pose!=='up'&&!side){const hx=tx+bw+1,hy=aY-sw+7;if(view==='front'){FB(hx-1,hy,0);R(hx,hy+1,aw,1,skA)}else FB(hx-1,hy,0)}
+ if(side&&pose!=='up'&&pose!=='throw'){const ax=-1+dir*sw*2-(dir<0?aw-2:0),ay=aY+(sw>0?-2:0);arm(ax,ay);if(v.ball){const bx=ax+(dir>0?aw-2:-3);FB(bx,ay+6,0);R(ax,ay+7,aw,1,skA)}}
  R(px,yP,pw,3,c1);R(px,yP,pw,1,c1l);R(px+pw-1,yP,1,3,c1d);R(-2,yP-1,4,1,shd(sk,-.25));if(!REF&&!MUD){const L=v.lk|0;if(L===10){R(px,yP,2,1,'#ffd23c');R(px+pw-2,yP,2,1,'#ffd23c');R(px+1,yP+1,1,1,'#f8681c');R(px+pw-2,yP+1,1,1,'#f8681c')}else if(L===11){R(px,yP,1,1,'#ffd23c');R(px+pw-1,yP,1,1,'#ffd23c');R(px+2,yP+1,1,1,'#fff')}else if(L===12){R(px,yP,pw,1,'#ffffff');R(px,yP+1,1,2,'#9ce4fc');R(px+pw-1,yP+1,1,2,'#9ce4fc')}}
  if(run&&side)X+=dir;
  if(REF){R(px,yP,pw,3,'#f4f4f4');for(let x=px+1;x<px+pw;x+=2)R(x,yP,1,3,'#141418');const CP='#141418',skd=shd(sk,-.22);
@@ -1394,8 +1393,9 @@ function render(V,dt){const now=performance.now()/1000;
   else if(cel===6){const an=now*14+p.li,c=((Math.floor(an/(Math.PI/4))%8)+8)%8;view=['front','side','side','back','back','side','side','front'][c];dir=[1,1,1,1,-1,-1,-1,1][c];spq=Math.max(.3,Math.abs(Math.cos(an)));pose='up'}
   else if(cel===7){cdx=Math.round(Math.sin(now*16+p.li)*3*s);pose=Math.floor(now*8)%2?'up':'';fr=1+Math.floor(now*12)%4}
   const spun=Math.abs(rs)>.05||LF>.05;
-  scx.clearRect(0,0,34,46);drawPV(scx,17,44,{sh:a[0],sa:a[1],b:a[2],ab:a[3],h:a[4],hy:a[5],lk:a[7],sl:a[8],cl:a[9],num:a[6],pose,ball:!!p.hb,nosh:spun,sp:a[13]},V.tm[p.li<14?0:1],fr,spun?'side':view,spun?(rs>=0?1:-1):dir,p.st===2?2:p.st===1?1:0);
+  scx.clearRect(0,0,34,46);const celB=!!p.hb&&(p.st===6||p.st===7||p.st===4);drawPV(scx,17,44,{sh:a[0],sa:a[1],b:a[2],ab:a[3],h:a[4],hy:a[5],lk:a[7],sl:a[8],cl:a[9],num:a[6],pose,ball:!!p.hb&&!celB,nosh:spun,sp:a[13]},V.tm[p.li<14?0:1],fr,spun?'side':view,spun?(rs>=0?1:-1):dir,p.st===2?2:p.st===1?1:0);
   const hsc=a[14]||1,sw=(hsc>1?1+(hsc-1)*.2:hsc)*spq,sh2=hsc,W2=Math.max(1,Math.round(34*s*sw)),H2=Math.max(1,Math.round(46*s*sh2));
+  if(celB){const gx=Math.round(p.P.sx+(p.li%2?11:-11)*s),gy=Math.round(p.P.sy-1.5*s);cx.fillStyle='rgba(0,0,0,.28)';cx.fillRect(gx-Math.round(4*s),gy+Math.round(1.2*s),Math.round(8*s),Math.max(1,Math.round(1.2*s)));pxBall(cx,gx,gy,Math.max(2,4*s),Math.max(1.5,2.4*s),.15)}
   if(spun){const ls=Math.abs(Math.sin(rs));if(true){cx.fillStyle='rgba(0,0,0,.3)';cx.fillRect(Math.round(p.P.sx-8*s),Math.round(p.P.sy-s),Math.round(16*s),Math.max(1,Math.round(2*s)))}cx.save();const piv=cel===2?22*s:0;cx.translate(Math.round(p.P.sx-(cel===2?0:Math.sin(rs)*15*s)),Math.round(p.P.sy-LF*p.P.k-(cel===2?piv:ls*7*s)));cx.rotate(rs);cx.drawImage(SC,Math.round(-17*s*sw),Math.round(-44*s*sh2+piv),W2,H2);cx.restore()}
   else if(p.st===8||p.st===9){const ph=now*18+p.li,RAM=p.st===9&&view!=='side',lean=p.st===8?Math.sin(ph)*.3:RAM?0:(dir>0?1:-1)*.42,cr=p.st===9?(RAM?.8:.86):1,rw=RAM?1.12:1,jx=p.st===8?Math.round(Math.sin(ph)*4*s):0,px=Math.round(p.P.sx)+cdx+jx,py=Math.round(p.P.sy)+cdy;
    if(p.st===8){cx.globalAlpha=.3;cx.drawImage(SC,px-jx*3-Math.round(17*s*sw),py-Math.round(44*s*sh2),W2,H2);cx.globalAlpha=.15;cx.drawImage(SC,px-jx*5-Math.round(17*s*sw),py-Math.round(44*s*sh2),W2,H2);cx.globalAlpha=1}
