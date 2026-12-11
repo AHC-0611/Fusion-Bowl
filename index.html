@@ -23,7 +23,30 @@ select,input{min-height:44px;font-size:10px;border:3px solid var(--line);backgro
 html{-webkit-tap-highlight-color:transparent}body{-webkit-user-select:none;user-select:none}input,textarea{-webkit-user-select:text;user-select:text}
 :focus:not(:focus-visible){outline:none}#stage:focus,#stage:focus-visible,canvas:focus{outline:none}::selection{background:transparent}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-</style></head><body>
+
+#blkN{position:fixed;inset:0;z-index:9000;background:rgba(0,0,0,.78);display:flex;align-items:center;justify-content:center;padding:14px}
+#blkN[hidden],#rcvMsg[hidden]{display:none}
+#blkN .bx{background:#141a2e;border:4px solid var(--gold);box-shadow:6px 6px 0 #000;max-width:560px;width:100%;max-height:92vh;overflow:auto;padding:18px 18px 16px;color:#fff;font-size:15px;line-height:1.5}
+#blkN h3{font-family:'Press Start 2P',monospace;font-size:13px;color:var(--gold);margin:0 0 12px}
+#blkN p{margin:0 0 10px}
+#blkN .nx{color:#7fe3ff;font-weight:bold;word-break:break-all}
+.svrow{display:flex;gap:8px;margin:6px 0 4px}
+.svrow input{flex:1;min-width:0;background:#000;color:#9f9;border:2px solid #555;padding:8px;font:12px monospace}
+.svbtn{background:var(--gold);color:#000;border:0;padding:8px 14px;font-family:'Press Start 2P',monospace;font-size:10px;cursor:pointer;box-shadow:3px 3px 0 #000}
+.svbtn.alt{background:#3a4466;color:#fff}
+.svok{color:#7f7;font-size:13px;min-height:18px}
+#rcvBox{width:100%;min-height:110px;background:#000;color:#9f9;border:2px solid #555;padding:10px;font:12px monospace;box-sizing:border-box}
+</style></head><body><div id="blkN" hidden role="dialog" aria-label="Game notice"><div class="bx">
+<h3>HELLO PLAYER!</h3>
+<p>If this game gets blocked, the next available game will be at this link:<br><span class="nx" id="blkNext"></span></p>
+<p>If <b id="blkV2">v2</b> gets blocked, try <b id="blkV3">v3</b>, and so on.</p>
+<p><b>To save your data:</b> copy the link below and put it in a doc or in the Notes app. When you open the next version that's unblocked, go to the <b>Recovery</b> tab, paste that link into the box, and you'll get all your stuff back on your old account.</p>
+<p>The link you copy right now only has the stuff you have right now. Anything you get after you copy it won't be saved to it. So every now and then, copy a new link and put it in your doc.</p>
+<div class="svrow"><input id="svLink" readonly value="Making your save link..." aria-label="Your save link"><button class="svbtn" id="svCopy">COPY</button></div>
+<div class="svok" id="svOk"></div>
+<div class="svrow" style="justify-content:flex-end;margin-top:10px"><button class="svbtn alt" id="blkRcv">RECOVERY TAB</button><button class="svbtn" id="blkClose">PLAY</button></div>
+</div></div>
+
 
 <style>
 .tmus{font:9px "Press Start 2P",monospace;color:#fff;background:#000;border:3px solid #fff;padding:8px 10px;box-shadow:4px 4px 0 #000;cursor:pointer;margin-left:auto;margin-right:8px;white-space:nowrap}.tmus:focus-visible{outline:3px solid var(--gold)}
@@ -84,8 +107,8 @@ html.lock{overflow:hidden}
   <button class="ai" data-go="controls">CONTROLS</button>
  </nav>
  <p class="tiny">↑ ↓ CHOOSE · ENTER SELECT</p></div>
- <div class="hcoin" id="hCoin"></div><div class="hver">VERSION 15.21</div></div>
-<header class="top"><h1>Fusion <b>Bowl</b></h1><nav><a href="#play">Play</a><a href="#packs">Packs</a><a href="#me">Create Player</a><a href="#locker">Customize</a><a href="#lab">Player Lab</a><a href="#team">My Players</a><a href="#trade" class="trl">Trade</a><a href="#teams">My Teams</a><a href="#book">Vault</a><a href="#controls">Controls</a><a href="#credits" id="credL" class="credl">Credits</a></nav><button class="tmus musbtn" id="musH" title="Turn the music on or off">Music on</button><span class="tcoin" id="tCoin" title="Your coins"></span></header>
+ <div class="hcoin" id="hCoin"></div><div class="hver">VERSION 15.22</div></div>
+<header class="top"><h1>Fusion <b>Bowl</b></h1><nav><a href="#play">Play</a><a href="#packs">Packs</a><a href="#me">Create Player</a><a href="#locker">Customize</a><a href="#lab">Player Lab</a><a href="#team">My Players</a><a href="#trade" class="trl">Trade</a><a href="#teams">My Teams</a><a href="#book">Vault</a><a href="#controls">Controls</a><a href="#recover">Recovery</a><a href="#credits" id="credL" class="credl">Credits</a></nav><button class="tmus musbtn" id="musH" title="Turn the music on or off">Music on</button><span class="tcoin" id="tCoin" title="Your coins"></span></header>
 
 <style>
 .gameband{padding:0 max(4vw,14px)}
@@ -179,7 +202,7 @@ html.lock{overflow:hidden}
     <div class="mgrp"><h3>On this computer</h3><div class="diffrow"><span>CPU difficulty</span><div class="seg" id="diffSeg"></div></div><div class="diffrow"><span>Quarter length</span><div class="seg" id="qlSeg"></div></div><div class="modes"><button class="btn hot" id="goCpu">1P vs CPU</button><button class="btn" id="goLocal">2P same keyboard</button><button class="btn" id="goTut">Tutorial</button></div><button class="btn hot" id="poBtn"></button><p class="trophies" id="trophies"></p></div>
     <div class="mgrp"><h3>Online with a friend</h3><p class="mnote">One player hosts and reads out the 4-letter code. The other types it in and joins.</p>
     <details class="hsd"><summary>Host settings: 5 on 5, 4 quarters of 3 min</summary><div class="hostset"><label>Players per side<select id="hsSize"><option value="5">5 on 5</option><option value="7">7 on 7</option></select></label><label>Quarter length<select id="hsQL"><option value="60">1 min</option><option value="120">2 min</option><option value="180" selected>3 min</option><option value="300">5 min</option></select></label><select id="hsQ" hidden><option value="4" selected>4</option></select><label>Pass-rush wall<select id="hsWall"><option value="1">On</option><option value="0">Off</option></select></label></div></details><div class="online"><button class="btn" id="goHost">Host online</button><input id="code" maxlength="4" placeholder="CODE" aria-label="Room code"><button class="btn" id="goJoin">Join</button></div></div>
-    <p class="status" id="status" role="status"></p><p class="mver">Game version 15.21</p>
+    <p class="status" id="status" role="status"></p><p class="mver">Game version 15.22</p>
    </div>
   </div>
   <div class="ov" id="final" hidden><div class="final"><div class="wsign" id="wsign" hidden></div><h2 id="fbig"></h2><p id="fsmall"></p><div id="fpo"></div><div id="fstats"></div><div class="row"><button class="btn hot" id="again">Rematch</button><button class="btn" id="tomenu">Main menu</button></div></div></div>
@@ -443,6 +466,19 @@ table{width:100%;border-collapse:collapse;font-size:10px}th,td{padding:4px 8px;b
 kbd{display:inline-block;min-width:26px;padding:3px 6px;background:#000;border:2px solid var(--ink);font:9px "Press Start 2P",monospace;text-align:center;margin:1px}
 .ctrls td:first-child{white-space:nowrap}
 </style>
+<section class="band page" id="recover"><div class="wrap">
+ <h2 class="px" style="font-size:clamp(20px,3vw,30px);color:var(--gold);text-shadow:3px 3px 0 var(--acc)">Recovery</h2>
+ <div class="panel" style="max-width:720px">
+  <p>Paste the save link you copied from an older version of Fusion Bowl, then press <b>Recover</b>. Your coins, players, teams and everything else will come back.</p>
+  <textarea id="rcvBox" placeholder="Paste your save link here"></textarea>
+  <div class="svrow"><button class="svbtn" id="rcvGo">RECOVER</button><button class="svbtn alt" id="rcvYes" hidden>YES, REPLACE MY SAVE</button></div>
+  <div class="svok" id="rcvMsg" hidden></div>
+  <h3 class="px" style="font-size:11px;margin:22px 0 6px">Your save link right now</h3>
+  <p>Copy this and keep it in a doc or the Notes app. It only has the stuff you have right now.</p>
+  <div class="svrow"><input id="svLink2" readonly value="Making your save link..." aria-label="Your save link"><button class="svbtn" id="svCopy2">COPY</button></div>
+  <div class="svok" id="svOk2"></div>
+ </div>
+</div></section>
 <section class="band page" id="controls"><div class="wrap">
  <h2 class="px" style="font-size:clamp(20px,3vw,30px);color:var(--gold);text-shadow:3px 3px 0 var(--acc)">Controls</h2>
  <div class="ctrls">
@@ -2383,8 +2419,31 @@ function drawLockers(t){drawCels(t);if(location.hash==='#locker'){drawBalls(t);d
  LKC.forEach((g,j)=>{const i=LKIDS[j];g.clearRect(0,0,36,46);drawPV(g,18,44,{...p.v,num:p.num,lk:i},ti,fr,vw,Math.floor(t/1.2)%4===1?1:-1,0)})}
 markLocker();
 /* ---------- pages ---------- */
-const PAGES=['play','packs','me','locker','lab','team','teams','book','controls'];let PAGE='play';
+const PAGES=['play','packs','me','locker','lab','team','teams','book','controls','recover'];let PAGE='play';
 function showPage(id){if(id==='trade'){id='team';setTimeout(()=>{const d=$('#trade');if(d){d.open=true;d.scrollIntoView({behavior:'smooth',block:'start'})}},60)}if(!PAGES.includes(id))id='play';if(id!=='play'&&PAGE==='play'&&M&&!NET.role){if(M.po&&LAB.po&&M.ph!=='final'){}M=null;showMenu()}if(id!=='play'){for(const k of ['comm','tut','patc','kready','routeEd','ctlOv'])$('#'+k).hidden=true;PAUSED=false}PAGE=id;for(const p of PAGES)document.getElementById(p).hidden=p!==id;document.querySelectorAll('.top nav a').forEach(a=>a.classList.toggle('cur',a.getAttribute('href')==='#'+id));scrollTo(0,0);if(id==='lab'){buildParts();updateLab();buildMerge()}if(id==='team')buildSign();if(id==='book')buildBook();if(id==='locker')buildCels();if(id==='teams')buildTeams();if(id==='play')fillTeamSel();if(id==='packs')renderPacks()}
+/* ---------- save links / block notice ---------- */
+const SV_HOST=(()=>{const m=location.hostname.match(/^fusionfootbowl(?:v(\d+))?\.vercel\.app$/i);return {n:m&&m[1]?+m[1]:1}})();
+const svURL=n=>'https://fusionfootbowl'+(n>1?'v'+n:'')+'.vercel.app/';
+const SV_HERE=/\.vercel\.app$/i.test(location.hostname)?location.origin+location.pathname:svURL(2);
+const b64u=b=>{let t='';for(let i=0;i<b.length;i+=8192)t+=String.fromCharCode.apply(null,b.subarray(i,i+8192));return btoa(t).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')};
+const ub64=t=>{t=t.replace(/-/g,'+').replace(/_/g,'/');while(t.length%4)t+='=';const r=atob(t),b=new Uint8Array(r.length);for(let i=0;i<r.length;i++)b[i]=r.charCodeAt(i);return b};
+async function packSave(){const s=JSON.stringify(LAB);try{if(window.CompressionStream){const st=new Blob([s]).stream().pipeThrough(new CompressionStream('deflate-raw'));return 'z'+b64u(new Uint8Array(await new Response(st).arrayBuffer()))}}catch(e){}return 'p'+b64u(new TextEncoder().encode(s))}
+async function unpackSave(txt){txt=(txt||'').trim();const i=txt.indexOf('save=');if(i>=0)txt=txt.slice(i+5);txt=txt.replace(/\s+/g,'');if(txt.length<4)throw 0;const k=txt[0],b=ub64(txt.slice(1));let s;
+ if(k==='z'){const st=new Blob([b]).stream().pipeThrough(new DecompressionStream('deflate-raw'));s=await new Response(st).text()}else if(k==='p')s=new TextDecoder().decode(b);else throw 0;
+ const j=JSON.parse(s);if(!j||!Array.isArray(j.hy)||!j.sw||typeof j.sw!=='object')throw 0;return j}
+async function fillSaveLinks(){let u;try{u=SV_HERE+'#save='+await packSave()}catch(e){u='Could not make a save link on this browser.'}for(const id of ['svLink','svLink2']){const el=$('#'+id);if(el)el.value=u}return u}
+function copySave(inp,ok){const el=$('#'+inp),o=$('#'+ok);const done=()=>{o.textContent='Copied! Now paste it in a doc or the Notes app.'};fillSaveLinks().then(u=>{el.value=u;
+ const fb=()=>{el.focus();el.select();el.setSelectionRange(0,u.length);let r=false;try{r=document.execCommand('copy')}catch(e){}if(r)done();else o.textContent='Press Ctrl+C (or hold and pick Copy) to copy the selected link.'};
+ if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(u).then(done,fb);else fb()})}
+function showBlockNote(){const n=$('#blkN');if(!n)return;$('#blkNext').textContent=svURL(SV_HOST.n+1);$('#blkV2').textContent='v'+(SV_HOST.n+1);$('#blkV3').textContent='v'+(SV_HOST.n+2);$('#svOk').textContent='';n.hidden=false;fillSaveLinks()}
+$('#svCopy').onclick=()=>copySave('svLink','svOk');$('#svCopy2').onclick=()=>copySave('svLink2','svOk2');
+$('#blkClose').onclick=()=>{$('#blkN').hidden=true};$('#blkRcv').onclick=()=>{$('#blkN').hidden=true;if(!home.hidden)closeHome('recover');else location.hash='recover';fillSaveLinks()};
+{let RJ=null;const msg=(t,c)=>{const m=$('#rcvMsg');m.hidden=false;m.textContent=t;m.style.color=c||'#7f7'};
+ $('#rcvGo').onclick=async()=>{RJ=null;$('#rcvYes').hidden=true;try{RJ=await unpackSave($('#rcvBox').value)}catch(e){msg("That link didn't work. Make sure you pasted the whole link.",'#f77');return}
+  const np=(RJ.team||RJ.pl||[]).length;msg('Save found'+(typeof RJ.coins==='number'?' with '+RJ.coins.toLocaleString()+' coins':'')+'. This will replace the save on this version. Press YES to finish.','#ffd54a');$('#rcvYes').hidden=false};
+ $('#rcvYes').onclick=()=>{if(!RJ)return;LAB=RJ;saveLab();msg('Your stuff is back! Reloading...');$('#rcvYes').hidden=true;setTimeout(()=>{location.hash='play';location.reload()},900)}}
+let SV_FROMLINK=false;if(location.hash.startsWith('#save=')){SV_FROMLINK=true;$('#rcvBox').value=location.href;history.replaceState(null,'',location.pathname+location.search+'#recover')}
+addEventListener('hashchange',()=>{if(location.hash==='#recover')fillSaveLinks()});
 addEventListener('hashchange',()=>showPage(location.hash.slice(1)));
 showPage(location.hash.slice(1)||'play');
 /* ---------- loading screen ---------- */
@@ -2407,7 +2466,7 @@ showPage(location.hash.slice(1)||'play');
   gb.fillStyle='rgba(0,0,0,.45)';gb.fillRect(16+Math.round(q*168),2,168-Math.round(q*168),14);
   const bx=12+Math.round(q*172);pxBall(gb,bx+4,9,6,3,0);
   const yds=Math.round(q*100);msg.textContent=q>=1?'TOUCHDOWN!':msgs[Math.min(msgs.length-1,Math.floor(q*msgs.length))]+'.'.repeat(1+Math.floor(t*3)%3)+'  '+yds+' YDS';
-  if(q>=1){if(!done){done=1;msg.style.color='#fcbc3c';const L=$('#loading');setTimeout(()=>{L.classList.add('out');setTimeout(()=>{L.hidden=true},500)},650)}}
+  if(q>=1){if(!done){done=1;msg.style.color='#fcbc3c';const L=$('#loading');setTimeout(()=>{L.classList.add('out');setTimeout(()=>{L.hidden=true;if(!SV_FROMLINK)showBlockNote();else{if(!home.hidden)closeHome('recover');fillSaveLinks()}},500)},650)}}
   if(!$('#loading').hidden)requestAnimationFrame(tick)};requestAnimationFrame(tick)}
 /* ---------- boot ---------- */
 const menuField=()=>{drawField(TEAMS[0],TEAMS[1]);fieldD=bgx.getImageData(0,0,bg.width,bg.height).data};menuField();if(document.fonts)document.fonts.load('8px "Press Start 2P"').then(()=>{fieldKey='';if(!M)menuField()}).catch(()=>{});
