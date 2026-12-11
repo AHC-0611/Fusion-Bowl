@@ -84,7 +84,7 @@ html.lock{overflow:hidden}
   <button class="ai" data-go="controls">CONTROLS</button>
  </nav>
  <p class="tiny">↑ ↓ CHOOSE · ENTER SELECT</p></div>
- <div class="hcoin" id="hCoin"></div><div class="hver">VERSION 15.10</div></div>
+ <div class="hcoin" id="hCoin"></div><div class="hver">VERSION 15.11</div></div>
 <header class="top"><h1>Fusion <b>Bowl</b></h1><nav><a href="#play">Play</a><a href="#packs">Packs</a><a href="#me">Create Player</a><a href="#locker">Customize</a><a href="#lab">Player Lab</a><a href="#team">My Players</a><a href="#trade" class="trl">Trade</a><a href="#teams">My Teams</a><a href="#book">Vault</a><a href="#controls">Controls</a><a href="#credits" id="credL" class="credl">Credits</a></nav><button class="tmus musbtn" id="musH" title="Turn the music on or off">Music on</button><span class="tcoin" id="tCoin" title="Your coins"></span></header>
 
 <style>
@@ -177,7 +177,7 @@ html.lock{overflow:hidden}
     <div class="mgrp"><h3>On this computer</h3><div class="diffrow"><span>CPU difficulty</span><div class="seg" id="diffSeg"></div></div><div class="modes"><button class="btn hot" id="goCpu">1P vs CPU</button><button class="btn" id="goLocal">2P same keyboard</button><button class="btn" id="goTut">Tutorial</button></div><button class="btn hot" id="poBtn"></button><p class="trophies" id="trophies"></p></div>
     <div class="mgrp"><h3>Online with a friend</h3><p class="mnote">One player hosts and reads out the 4-letter code. The other types it in and joins.</p>
     <details class="hsd"><summary>Host settings: 5 on 5, 4 quarters of 3 min</summary><div class="hostset"><label>Players per side<select id="hsSize"><option value="5">5 on 5</option><option value="7">7 on 7</option></select></label><label>Quarter length<select id="hsQL"><option value="60">1 min</option><option value="120">2 min</option><option value="180" selected>3 min</option><option value="300">5 min</option></select></label><select id="hsQ" hidden><option value="4" selected>4</option></select><label>Pass-rush wall<select id="hsWall"><option value="1">On</option><option value="0">Off</option></select></label></div></details><div class="online"><button class="btn" id="goHost">Host online</button><input id="code" maxlength="4" placeholder="CODE" aria-label="Room code"><button class="btn" id="goJoin">Join</button></div></div>
-    <p class="status" id="status" role="status"></p><p class="mver">Game version 15.10</p>
+    <p class="status" id="status" role="status"></p><p class="mver">Game version 15.11</p>
    </div>
   </div>
   <div class="ov" id="final" hidden><div class="final"><h2 id="fbig"></h2><p id="fsmall"></p><div id="fpo"></div><div id="fstats"></div><div class="row"><button class="btn hot" id="again">Rematch</button><button class="btn" id="tomenu">Main menu</button></div></div></div>
@@ -1036,9 +1036,9 @@ const SONGS={
  menu:{n:'Locker Room',bpm:112,lead:seq(`E5 - - - D5 - C5 - | C5 - - - G4 - - - | A4 - - - C5 - D5 - | D5 - - - - - - - | E5 - - - G5 - E5 - | D5 - C5 - A4 - - - | C5 - - - D5 - B4 - | C5 - - - - - - -`),
   arp:seq(`C5 E5 G5 E5 C5 E5 G5 E5 | A4 C5 E5 C5 A4 C5 E5 C5 | F4 A4 C5 A4 F4 A4 C5 A4 | G4 B4 D5 B4 G4 B4 D5 B4 | C5 E5 G5 E5 C5 E5 G5 E5 | A4 C5 E5 C5 A4 C5 E5 C5 | F4 A4 C5 A4 G4 B4 D5 B4 | C5 E5 G5 C6 G5 E5 C5 -`),
   bass:['C3','A2','F2','G2','C3','A2','F2','C3'],kit:'soft'},
- game:{n:'Gridiron Groove',bpm:144,lead:seq(`G5 - B5 D6 - B5 G5 - | A5 - - G5 E5 - D5 - | G5 - B5 D6 - E6 D6 B5 | A5 - - - - - - - | C6 - B5 A5 - G5 E5 - | D5 - E5 G5 - A5 B5 - | C6 - B5 A5 G5 - E5 - | D5 - G5 - - - - -`),
-  arp:seq(`G4 B4 D5 B4 G4 B4 D5 B4 | E4 G4 B4 G4 E4 G4 B4 G4 | C5 E5 G5 E5 C5 E5 G5 E5 | D5 F#5 A5 F#5 D5 F#5 A5 F#5 | C5 E5 G5 E5 C5 E5 G5 E5 | G4 B4 D5 B4 G4 B4 D5 B4 | A4 C5 E5 C5 A4 C5 E5 C5 | D5 F#5 A5 F#5 D5 A4 F#4 D4`),
-  bass:['G2','E2','C3','D3','C3','G2','A2','D3'],kit:'rock'},
+ game:{n:'Game Day',bpm:116,vol:.38,lv:.55,av:.7,lead:seq(`D5 - - - - - - - | - - - - F5 - E5 - | D5 - - - - - - - | - - - - A4 - C5 - | D5 - - - - - - - | - - - - F5 - G5 - | A5 - - - G5 - F5 - | E5 - - - - - - -`),
+  arp:seq(`D4 - A4 - D4 - A4 - | Bb3 - F4 - Bb3 - F4 - | C4 - G4 - C4 - G4 - | A3 - E4 - A3 - E4 - | D4 - A4 - D4 - A4 - | Bb3 - F4 - Bb3 - F4 - | C4 - G4 - C4 - E4 - | A3 - E4 - C#4 - E4 -`),
+  bass:['D2','Bb1','C2','A1','D2','Bb1','C2','A1'],kit:'stadium'},
  clutch:{n:'Final Drive',bpm:168,lead:seq(`A5 A5 - A5 G5 - E5 - | F5 F5 - F5 E5 - C5 - | G5 G5 - G5 F5 - D5 - | E5 - G#5 - B5 - E6 - | A5 - C6 - B5 A5 G5 - | F5 - A5 - G5 F5 E5 - | D5 - F5 - E5 D5 C5 - | B4 - E5 - G#5 - B5 -`),
   arp:seq(`A4 E5 A4 E5 A4 E5 A4 E5 | F4 C5 F4 C5 F4 C5 F4 C5 | G4 D5 G4 D5 G4 D5 G4 D5 | E4 B4 E4 B4 G#4 B4 E5 B4 | A4 E5 A4 E5 A4 E5 A4 E5 | F4 C5 F4 C5 F4 C5 F4 C5 | D4 A4 D4 A4 G4 D5 G4 D5 | E4 B4 E4 B4 G#4 B4 E5 G#5`),
   bass:['A2','F2','G2','E2','A2','F2','D2','E2'],kit:'drive'}};
@@ -1047,17 +1047,18 @@ function mNote(f,t,d,type,v){if(!f)return;const o=AC.createOscillator(),g=AC.cre
 let NZB=null;function mNoise(t,d,v,hp){if(!NZB){NZB=AC.createBuffer(1,AC.sampleRate*.5,AC.sampleRate);const a=NZB.getChannelData(0);for(let i=0;i<a.length;i++)a[i]=Math.random()*2-1}const s=AC.createBufferSource(),f=AC.createBiquadFilter(),g=AC.createGain();s.buffer=NZB;f.type='highpass';f.frequency.value=hp;g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+d);s.connect(f).connect(g).connect(MG);s.start(t);s.stop(t+d+.02)}
 function mKick(t,v){const o=AC.createOscillator(),g=AC.createGain();o.type='sine';o.frequency.setValueAtTime(150,t);o.frequency.exponentialRampToValueAtTime(40,t+.12);g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+.15);o.connect(g).connect(MG);o.start(t);o.stop(t+.17)}
 function musStep(S,i,t){const st=60/S.bpm/2,bar=Math.floor(i/8)%8,p=i%8,j=i%S.lead.length;
- if(S.lead[j]!=='-'){let L=1;while(L<4&&S.lead[(j+L)%S.lead.length]==='-')L++;mNote(NOTE(S.lead[j]),t,st*L*.95,'pw',.05)}
- mNote(NOTE(S.arp[i%S.arp.length]),t,st*.5,'square',.016);
+ if(S.lead[j]!=='-'){let L=1;while(L<8&&S.lead[(j+L)%S.lead.length]==='-')L++;mNote(NOTE(S.lead[j]),t,st*Math.min(L,6)*.95,'pw',.05*(S.lv||1))}
+ mNote(NOTE(S.arp[i%S.arp.length]),t,st*.5,S.kit==='stadium'?'triangle':'square',.016*(S.av||1)*(S.kit==='stadium'?2.2:1));
  const r=NOTE(S.bass[bar]),bp=[1,1,2,1,1,2,1,1.5][p];mNote(r*bp,t,st*.85,'triangle',.11);
- if(S.kit==='soft'){if(p===0)mKick(t,.25);if(p===4)mNoise(t,.08,.05,1500);if(p%2===0)mNoise(t,.03,.012,7000)}
+ if(S.kit==='stadium'){if(p===0||p===2)mKick(t,.42);if(p===4){mNoise(t,.16,.11,900);mNoise(t+.012,.12,.06,1600);mNoise(t+.025,.1,.04,2200)}if(p%2===0)mNoise(t,.02,.008,8000)}
+ else if(S.kit==='soft'){if(p===0)mKick(t,.25);if(p===4)mNoise(t,.08,.05,1500);if(p%2===0)mNoise(t,.03,.012,7000)}
  else{if(p===0||p===4||(S.kit==='drive'&&(p===3||p===7)))mKick(t,.35);if(p===2||p===6)mNoise(t,.12,.09,1200);mNoise(t,.025,p%2?.014:.022,7000);if(S.kit==='drive'&&bar===7&&p>3)mNoise(t,.1,.06,900)}}
 function musPlay(key){if(!AC||!musicOn||muted){musStop();return}musInit();if(MUS&&MUS.key===key)return;const fresh=!MUS;if(MUS){clearInterval(MUS.iv)}const S=SONGS[key];const M2={key,S,i:0,next:AC.currentTime+.08};MUS=M2;
- MG.gain.cancelScheduledValues(AC.currentTime);MG.gain.setValueAtTime(fresh?0:MG.gain.value,AC.currentTime);MG.gain.linearRampToValueAtTime(.55,AC.currentTime+1.2);
+ MG.gain.cancelScheduledValues(AC.currentTime);MG.gain.setValueAtTime(fresh?0:MG.gain.value,AC.currentTime);MG.gain.linearRampToValueAtTime(S.vol||.55,AC.currentTime+1.2);
  M2.iv=setInterval(()=>{if(MUS!==M2)return;const st=60/S.bpm/2;while(M2.next<AC.currentTime+.25){musStep(S,M2.i,M2.next);M2.i++;M2.next+=st}},40)}
 function musStop(){if(MUS){clearInterval(MUS.iv);MUS=null}if(MG&&AC){MG.gain.cancelScheduledValues(AC.currentTime);MG.gain.setValueAtTime(0,AC.currentTime)}}
 function musicTick(){if(!AC||AC.state!=='running')return;if(!musicOn||muted){if(MUS)musStop();return}const inGame=PAGE==='play'&&M&&M.ph!=='final'||NET.role==='guest'&&NET.V&&PAGE==='play';
- const key=inGame?((M?(M.q>=4||M.po):(NET.V&&NET.V.q>=4))?'clutch':'game'):'menu';musPlay(key);if(MG){const duck=CROWD_T>AC.currentTime?.25:.55;if(Math.abs(MG.gain.value-duck)>.05&&!MG.__d){MG.__d=1;MG.gain.cancelScheduledValues(AC.currentTime);MG.gain.setValueAtTime(MG.gain.value,AC.currentTime);MG.gain.linearRampToValueAtTime(duck,AC.currentTime+.4);setTimeout(()=>MG.__d=0,450)}}}
+ const key=inGame?((M?(M.q>=4||M.po):(NET.V&&NET.V.q>=4))?'clutch':'game'):'menu';musPlay(key);if(MG){const base=MUS?MUS.S.vol||.55:.55,duck=CROWD_T>AC.currentTime?base*.45:base;if(Math.abs(MG.gain.value-duck)>.05&&!MG.__d){MG.__d=1;MG.gain.cancelScheduledValues(AC.currentTime);MG.gain.setValueAtTime(MG.gain.value,AC.currentTime);MG.gain.linearRampToValueAtTime(duck,AC.currentTime+.4);setTimeout(()=>MG.__d=0,450)}}}
 function setMusic(on){musicOn=on;try{localStorage.setItem('fb_music',on?'1':'0')}catch(e){}document.querySelectorAll('.musbtn').forEach(b=>b.textContent=on?'Music on':'Music off');unlock();if(!on)musStop()}
 /* ---------- crowd cheers ---------- */
 let CRB=null,CROWD_T=0;
