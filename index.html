@@ -84,7 +84,7 @@ html.lock{overflow:hidden}
   <button class="ai" data-go="controls">CONTROLS</button>
  </nav>
  <p class="tiny">↑ ↓ CHOOSE · ENTER SELECT</p></div>
- <div class="hcoin" id="hCoin"></div><div class="hver">VERSION 15.9</div></div>
+ <div class="hcoin" id="hCoin"></div><div class="hver">VERSION 15.10</div></div>
 <header class="top"><h1>Fusion <b>Bowl</b></h1><nav><a href="#play">Play</a><a href="#packs">Packs</a><a href="#me">Create Player</a><a href="#locker">Customize</a><a href="#lab">Player Lab</a><a href="#team">My Players</a><a href="#trade" class="trl">Trade</a><a href="#teams">My Teams</a><a href="#book">Vault</a><a href="#controls">Controls</a><a href="#credits" id="credL" class="credl">Credits</a></nav><button class="tmus musbtn" id="musH" title="Turn the music on or off">Music on</button><span class="tcoin" id="tCoin" title="Your coins"></span></header>
 
 <style>
@@ -177,7 +177,7 @@ html.lock{overflow:hidden}
     <div class="mgrp"><h3>On this computer</h3><div class="diffrow"><span>CPU difficulty</span><div class="seg" id="diffSeg"></div></div><div class="modes"><button class="btn hot" id="goCpu">1P vs CPU</button><button class="btn" id="goLocal">2P same keyboard</button><button class="btn" id="goTut">Tutorial</button></div><button class="btn hot" id="poBtn"></button><p class="trophies" id="trophies"></p></div>
     <div class="mgrp"><h3>Online with a friend</h3><p class="mnote">One player hosts and reads out the 4-letter code. The other types it in and joins.</p>
     <details class="hsd"><summary>Host settings: 5 on 5, 4 quarters of 3 min</summary><div class="hostset"><label>Players per side<select id="hsSize"><option value="5">5 on 5</option><option value="7">7 on 7</option></select></label><label>Quarter length<select id="hsQL"><option value="60">1 min</option><option value="120">2 min</option><option value="180" selected>3 min</option><option value="300">5 min</option></select></label><select id="hsQ" hidden><option value="4" selected>4</option></select><label>Pass-rush wall<select id="hsWall"><option value="1">On</option><option value="0">Off</option></select></label></div></details><div class="online"><button class="btn" id="goHost">Host online</button><input id="code" maxlength="4" placeholder="CODE" aria-label="Room code"><button class="btn" id="goJoin">Join</button></div></div>
-    <p class="status" id="status" role="status"></p><p class="mver">Game version 15.9</p>
+    <p class="status" id="status" role="status"></p><p class="mver">Game version 15.10</p>
    </div>
   </div>
   <div class="ov" id="final" hidden><div class="final"><h2 id="fbig"></h2><p id="fsmall"></p><div id="fpo"></div><div id="fstats"></div><div class="row"><button class="btn hot" id="again">Rematch</button><button class="btn" id="tomenu">Main menu</button></div></div></div>
@@ -1142,9 +1142,9 @@ function drawPV(g,X,Y,v,ti,fr,view,dir,st){if(v.hs&&v.hs!==1&&!v._in){hsg.clearR
   if(L===11){const st=[[1,1],[bw-2,2],[2,5],[bw-3,6],[Math.floor(bw/2),3]];for(const[a,b]of st)if(a>=0&&a<bw)R(tx+a,yT+b,1,1,(a+b)&1?'#ffffff':'#ffd23c');R(tx,yT+3,bw,1,'#3c2c8c');R(-2,yLeg+3,1,1,'#fff');R(2,yLeg+5,1,1,'#ffd23c')}
   if(L===12){R(tx,yT,bw,1,'#ffffff');R(tx+1,yT+2,1,2,'#9ce4fc');R(tx+bw-2,yT+4,1,2,'#9ce4fc');R(tx+Math.floor(bw/2),yT+6,1,1,'#ffffff');R(tx,yPants+2,bw,1,'#9ce4fc');R(-2,yLeg+1,1,2,'#ffffff');R(1,yLeg+4,1,2,'#ffffff')}}}
  if(MUD){const md='#3e2810';R(tx+1,yT+5,2,1,md);R(tx+bw-3,yT+1,2,2,md);R(tx,yPants+1,2,2,md);R(tx+bw-2,yBelt-3,1,2,md);R(-2,yLeg+2,2,2,md);R(1,yLeg+lh-2,2,1,md)}
- if(v.ball&&pose==='throw'){const hx=side?(dir>0?0:-3):tx+bw+1;FB(hx-1,aY-14,0)}
- if(v.ball&&pose!=='throw'&&pose!=='up'&&!side){const hx=tx+bw+1,hy=aY-sw+7;if(view==='front'){FB(hx-1,hy,0);R(hx,hy+1,aw,1,skA)}else FB(hx-1,hy,0)}
- if(side&&pose!=='up'&&pose!=='throw'){const ax=-1+dir*sw*2-(dir<0?aw-2:0),ay=aY+(sw>0?-2:0);arm(ax,ay);if(v.ball){const bx=ax+(dir>0?aw-2:-3);FB(bx,ay+6,0);R(ax,ay+7,aw,1,skA)}}
+ if(v.ball&&pose==='throw'){const hx=side?(dir>0?0:-3):tx+bw+1;FB(hx-2,aY-15,1)}
+ if(v.ball&&pose!=='throw'&&pose!=='up'&&!side){const hx=tx+bw+1,hy=aY-sw+7;if(view==='front'){FB(hx-2,hy-1,1);R(hx,hy+1,aw,1,skA)}else FB(hx-2,hy-1,1)}
+ if(side&&pose!=='up'&&pose!=='throw'){const ax=-1+dir*sw*2-(dir<0?aw-2:0),ay=aY+(sw>0?-2:0);arm(ax,ay);if(v.ball){const bx=ax+(dir>0?aw-3:-4);FB(bx,ay+5,1);R(ax,ay+7,aw,1,skA)}}
  R(px,yP,pw,3,c1);R(px,yP,pw,1,c1l);R(px+pw-1,yP,1,3,c1d);R(-2,yP-1,4,1,shd(sk,-.25));if(!REF&&!MUD){const L=v.lk|0;if(L===10){R(px,yP,2,1,'#ffd23c');R(px+pw-2,yP,2,1,'#ffd23c');R(px+1,yP+1,1,1,'#f8681c');R(px+pw-2,yP+1,1,1,'#f8681c')}else if(L===11){R(px,yP,1,1,'#ffd23c');R(px+pw-1,yP,1,1,'#ffd23c');R(px+2,yP+1,1,1,'#fff')}else if(L===12){R(px,yP,pw,1,'#ffffff');R(px,yP+1,1,2,'#9ce4fc');R(px+pw-1,yP+1,1,2,'#9ce4fc')}}
  if(run&&side)X+=dir;
  if(REF){R(px,yP,pw,3,'#f4f4f4');for(let x=px+1;x<px+pw;x+=2)R(x,yP,1,3,'#141418');const CP='#141418',skd=shd(sk,-.22);
