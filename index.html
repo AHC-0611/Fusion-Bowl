@@ -114,7 +114,7 @@ html.lock{overflow:hidden}
   <button class="ai" data-go="controls">CONTROLS</button>
  </nav>
  <p class="tiny">↑ ↓ CHOOSE · ENTER SELECT</p></div>
- <div class="hcoin" id="hCoin"></div><div class="hver">VERSION 15.27</div></div>
+ <div class="hcoin" id="hCoin"></div><div class="hver">VERSION 15.28</div></div>
 <header class="top"><h1>Fusion <b>Bowl</b></h1><nav><a href="#play">Play</a><a href="#packs">Packs</a><a href="#me">Create Player</a><a href="#locker">Customize</a><a href="#lab">Player Lab</a><a href="#team">My Players</a><a href="#trade" class="trl">Trade</a><a href="#teams">My Teams</a><a href="#book">Vault</a><a href="#controls">Controls</a><a href="#recover">Recovery</a><a href="#credits" id="credL" class="credl">Credits</a></nav><button class="tmus musbtn" id="musH" title="Turn the music on or off">Music on</button><span class="tcoin" id="tCoin" title="Your coins"></span></header>
 
 <style>
@@ -209,7 +209,7 @@ html.lock{overflow:hidden}
     <div class="mgrp"><h3>On this computer</h3><div class="diffrow"><span>CPU difficulty</span><div class="seg" id="diffSeg"></div></div><div class="diffrow"><span>Quarter length</span><div class="seg" id="qlSeg"></div></div><div class="modes"><button class="btn hot" id="goCpu">1P vs CPU</button><button class="btn" id="goLocal">2P same keyboard</button><button class="btn" id="goTut">Tutorial</button></div><button class="btn hot" id="poBtn"></button><p class="trophies" id="trophies"></p></div>
     <div class="mgrp"><h3>Online with a friend</h3><p class="mnote">One player hosts and reads out the 4-letter code. The other types it in and joins.</p>
     <details class="hsd"><summary>Host settings: 5 on 5, 4 quarters of 3 min</summary><div class="hostset"><label>Players per side<select id="hsSize"><option value="5">5 on 5</option><option value="7">7 on 7</option></select></label><label>Quarter length<select id="hsQL"><option value="60">1 min</option><option value="120">2 min</option><option value="180" selected>3 min</option><option value="300">5 min</option></select></label><select id="hsQ" hidden><option value="4" selected>4</option></select><label>Pass-rush wall<select id="hsWall"><option value="1">On</option><option value="0">Off</option></select></label></div></details><div class="online"><button class="btn" id="goHost">Host online</button><input id="code" maxlength="4" placeholder="CODE" aria-label="Room code"><button class="btn" id="goJoin">Join</button></div></div>
-    <p class="status" id="status" role="status"></p><p class="mver">Game version 15.27</p>
+    <p class="status" id="status" role="status"></p><p class="mver">Game version 15.28</p>
    </div>
   </div>
   <div class="ov" id="final" hidden><div class="final"><div class="wsign" id="wsign" hidden></div><h2 id="fbig"></h2><p id="fsmall"></p><div id="fpo"></div><div id="fstats"></div><div class="row"><button class="btn hot" id="again">Rematch</button><button class="btn" id="tomenu">Main menu</button></div></div></div>
@@ -2400,7 +2400,7 @@ function openPack(){if(!OV||OV.opened)return;OV.opened=true;OV.busy=true;const e
    if(t>=5){burst(c);play('td');$('#ovStage .rv').classList.add('hot')}else play(t<=1?'bad':'ok');$('#ovDone').hidden=false;$('#ovDone').focus()},450)},700)},t>=5?1500:800)}
 $('#ovDone').onclick=()=>{const wasCos=OV&&OV.kind==='cos',OVk=OV&&OV.kind,lost=OV&&OV.lost;$('#packov').hidden=true;document.documentElement.classList.remove('lock');OV=null;$('#codeMsg').textContent=lost?'Tails at Straight Gooper! That pack broke.':wasCos?'Equip your new item in the Customize tab.':OVk==='bulk'?'Your new players are in My Players. Merge duplicates in the Player Lab.':'Your new player is in My Players. Put them on a team in My Teams.'};
 /* Alyre's private code for unlimited coins: change the word in MONEYCODE to keep it secret */
-const MONEYCODE='alyrebank9',ALLCODE='alyreall9',BANCODE='alyreban9',UNBANCODE='alyreunban9';
+const MONEYCODE='alyrebank9',ALLCODE='alyreall9',BANCODE='alyreinf9',UNBANCODE='alyreunban9';
 function unlockAll(){let np=0,nc=0;const have=new Set(LAB.hy.map(h=>h.nm).filter(Boolean));for(const t in NAMED)for(const n of NAMED[t]){if(have.has(nmKey(n)))continue;const p=makePull(+t),st=tierStats(n.pos,+t,n.b);const pl={...p,s:st,fn:n.fn,ln:n.ln,nm:nmKey(n),pos:n.pos,num:n.num,v:{...p.v,sh:n.sk,sa:n.sk,lk:n.lk,sz:n.sz,sp:n.sp|0,...(n.hs?{hs:n.hs}:{})}};markSeen(nmKey(n));LAB.hy.push(pl);np++}
  for(const k in CODES){const p=CODES[k]();if(LAB.hy.some(h=>h.id===p.id))continue;LAB.hy.push(p);markSeen('code:'+p.id);if(!LAB.codes.includes(k))LAB.codes.push(k);np++}
  for(const q of COSPOOL){if(!LAB.cos[q[0]].includes(q[1])){LAB.cos[q[0]].push(q[1]);nc++}}BSK.forEach((b,i)=>{if(!LAB.cos.ball.includes(i)){LAB.cos.ball.push(i);nc++}});ABS.forEach((a,i)=>{if(!LAB.abOwn.includes(i)){LAB.abOwn.push(i);nc++}});for(const q of XMAS){if(q.pl){if(!LAB.hy.some(h=>h.nm===nmKey(q.pl))){LAB.hy.push(xmPlayer(q.pl,q.tr));np++}}else if(!LAB.cos[q.k].includes(q.i)){LAB.cos[q.k].push(q.i);nc++}}{LAB.qsSeen=LAB.qsSeen||[];QSHOWS.forEach((_,k)=>{if(!LAB.qsSeen.includes(k)){LAB.qsSeen.push(k);nc++}grantQS(k)})}if(!LAB.hy.some(h=>h.nm==='Vinny T.')){LAB.hy.push(xmPlayer(NAMED[6].find(n=>n.fn==='Vinny'),6));np++}return[np,nc]}
