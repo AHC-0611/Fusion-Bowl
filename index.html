@@ -242,7 +242,7 @@ html.lock{overflow:hidden}
   <button class="ai" data-go="controls">CONTROLS</button>
  </nav>
  <p class="tiny">↑ ↓ CHOOSE · ENTER SELECT</p></div>
- <div class="hcoin" id="hCoin"></div><button class="hfr" data-go="franchise" id="hFr" aria-label="Franchise Mode (new)"><img id="hFrL" width="44" height="44" alt=""><span class="hfrt"><span>FUSION BOWL</span><b>FRANCHISE MODE</b></span><i class="newb">NEW!</i></button><button class="hfr hcr" data-go="career" id="hCr" aria-label="Career Mode (new)"><img id="hCrL" height="56" alt="" style="width:auto;height:56px;margin:-6px 0"><span class="hfrt"><span>FUSION BOWL</span><b>CAREER MODE</b></span><i class="newb">NEW!</i></button><div class="hver">VERSION 16.35</div></div>
+ <div class="hcoin" id="hCoin"></div><button class="hfr" data-go="franchise" id="hFr" aria-label="Franchise Mode (new)"><img id="hFrL" width="44" height="44" alt=""><span class="hfrt"><span>FUSION BOWL</span><b>FRANCHISE MODE</b></span><i class="newb">NEW!</i></button><button class="hfr hcr" data-go="career" id="hCr" aria-label="Career Mode (new)"><img id="hCrL" height="56" alt="" style="width:auto;height:56px;margin:-6px 0"><span class="hfrt"><span>FUSION BOWL</span><b>CAREER MODE</b></span><i class="newb">NEW!</i></button><div class="hver">VERSION 16.36</div></div>
 <header class="top"><h1>Fusion <b>Bowl</b></h1><nav><a href="#play">Play</a><a href="#packs">Packs</a><a href="#me">Create Player</a><a href="#locker">Customize</a><a href="#lab">Player Lab</a><a href="#team">My Players</a><a href="#trade" class="trl">Trade</a><a href="#teams">My Teams</a><a href="#book">Vault</a><a href="#controls">Controls</a><a href="#help">Help</a><a href="#recover">Recovery</a><a href="#credits" id="credL" class="credl">Credits</a></nav><button class="tmus musbtn" id="musH" title="Turn the music on or off">Music on</button><span class="tcoin" id="tCoin" title="Your coins"></span><button class="frbtn" id="frGo" title="Switch to Franchise Mode"><img class="frico" id="frIco" alt="">FRANCHISE MODE<i class="newb">NEW!</i></button><button class="frbtn" id="frBack" title="Go back to normal Fusion Bowl">BACK TO FUSION BOWL</button><button class="frbtn" id="crGo" title="Switch to Career Mode"><img class="frico" id="crIco" alt="">CAREER MODE<i class="newb">NEW!</i></button><button class="frbtn" id="crBack" title="Go back to normal Fusion Bowl">BACK TO FUSION BOWL</button></header>
 
 <style>
@@ -279,6 +279,15 @@ html.lock{overflow:hidden}
 .ov[hidden],.pick[hidden],.hint[hidden],.banner[hidden],.bug[hidden],.tools[hidden]{display:none}
 .menu{width:min(640px,100%);text-align:center;background:#16161f;border:4px solid var(--line);box-shadow:8px 8px 0 #000;padding:20px 22px}
 #menu{background:rgba(8,8,14,.55)}
+body:not(.ingame) #play .stage{max-width:none;width:100%;aspect-ratio:auto;max-height:none;height:var(--stH,78vh)}
+#menu{overscroll-behavior:contain;contain:paint}#menu .menu{will-change:transform;transform:translateZ(0);backface-visibility:hidden}
+body:not(.ingame) #menu .menu{width:min(1120px,100%);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:30px;align-items:start;padding:18px 26px}
+body:not(.ingame) #menu .menu>h2,body:not(.ingame) #menu .menu>.teams,body:not(.ingame) #menu .menu>.status,body:not(.ingame) #menu .menu>.mver{grid-column:1/-1}
+body:not(.ingame) #menu .menu>h2{margin:0 0 6px}
+body:not(.ingame) #menu .menu>.teams{max-width:760px;justify-self:center;width:100%}
+@media(max-width:860px){body:not(.ingame) #menu .menu{grid-template-columns:1fr}}
+@media(max-height:820px){body:not(.ingame) #menu .menu{padding:12px 22px}body:not(.ingame) #menu .menu>h2{font-size:clamp(22px,3vw,32px);margin:0 0 2px}body:not(.ingame) #menu .mgrp{margin-top:8px;padding-top:9px}body:not(.ingame) #menu .mgrp h3{margin:0 0 7px}body:not(.ingame) #menu .diffrow{margin:0 0 7px}body:not(.ingame) #menu .modes{gap:8px}body:not(.ingame) #menu .modes .btn,body:not(.ingame) #menu #poBtn{min-height:38px;padding:7px 10px}body:not(.ingame) #menu .teams{margin-bottom:4px}body:not(.ingame) #menu .trophies{margin:6px 0 0}body:not(.ingame) #menu .mver{margin:4px 0 0}body:not(.ingame) #menu .status:empty{display:none}}
+html{scroll-behavior:smooth}
 .diffrow{display:flex;gap:10px;align-items:center;justify-content:center;margin:0 0 12px;font:9px "Press Start 2P",monospace;color:var(--mute)}.seg{display:flex}.seg button{min-height:36px;padding:6px 10px;border:3px solid var(--line);background:var(--bg2);color:#fff;font:9px "Press Start 2P",monospace;cursor:pointer;margin-left:-3px}.seg button.on{background:#3a2a10;border-color:var(--gold);color:var(--gold);position:relative}
 #poBtn{width:100%;margin-top:10px}.trophies{font:9px "Press Start 2P",monospace;color:var(--gold);margin:8px 0 0}
 .hsd{margin:0 0 10px;text-align:left}.hsd summary{cursor:pointer;font:9px "Press Start 2P",monospace;color:var(--gold);padding:4px 0}.hsd[open] summary{margin-bottom:8px}
@@ -348,7 +357,7 @@ html.lock{overflow:hidden}
     <div class="mgrp"><h3>On this computer</h3><div class="diffrow"><span>CPU difficulty</span><div class="seg" id="diffSeg"></div></div><div class="diffrow"><span>Quarter length</span><div class="seg" id="qlSeg"></div></div><div class="modes"><button class="btn hot" id="goCpu">1P vs CPU</button><button class="btn" id="goLocal">2P same keyboard</button><button class="btn" id="goTut">Tutorial</button><button class="btn" id="goTrain">Training field</button></div><button class="btn hot" id="poBtn"></button><p class="trophies" id="trophies"></p></div>
     <div class="mgrp"><h3>Online with a friend</h3><p class="mnote">One player hosts and reads out the 4-letter code. The other types it in and joins.</p>
     <details class="hsd"><summary>Host settings: 5 on 5, 4 quarters of 3 min</summary><div class="hostset"><label>Players per side<select id="hsSize"><option value="5">5 on 5</option><option value="7">7 on 7</option></select></label><label>Quarter length<select id="hsQL"><option value="60">1 min</option><option value="120">2 min</option><option value="180" selected>3 min</option><option value="300">5 min</option></select></label><select id="hsQ" hidden><option value="4" selected>4</option></select><label>Pass-rush wall<select id="hsWall"><option value="1">On</option><option value="0">Off</option></select></label></div></details><div class="online"><button class="btn" id="goHost">Host online</button><input id="code" maxlength="4" placeholder="CODE" aria-label="Room code"><button class="btn" id="goJoin">Join</button></div></div>
-    <p class="status" id="status" role="status"></p><p class="mver">Game version 16.35</p>
+    <p class="status" id="status" role="status"></p><p class="mver">Game version 16.36</p>
    </div>
   </div>
   <div class="ov" id="final" hidden><div class="final"><div class="wsign" id="wsign" hidden></div><h2 id="fbig"></h2><p id="fsmall"></p><div id="fpo"></div><div id="fstats"></div><div class="row"><button class="btn hot" id="again">Rematch</button><button class="btn" id="tomenu">Main menu</button></div></div></div>
@@ -1840,7 +1849,9 @@ const kcol=T=>{const lum=c=>((c>>16)&255)*.3+((c>>8)&255)*.59+(c&255)*.11;return
 function shoeCan(tm){if(shoeKey===tm&&SHOEC)return SHOEC;shoeKey=tm;const P={K:'#141418',T:kcol(TEAMS[tm]),W:'#f6f6fa',G:'#c4c4d2',L:'#8a8a9a',S:'#2a2a30',D:'#dcdce4',H:'#ffffff'},c=document.createElement('canvas');c.width=32;c.height=14;const g=c.getContext('2d');
  SHOE.forEach((r,y)=>{for(let x=0;x<r.length;x++)if(P[r[x]]){g.fillStyle=P[r[x]];g.fillRect(x,y,1,1)}});SHOEC=c;return c}
 function setCW(w){w=clamp(Math.round(w),150,560);if(w===CW)return;CW=w;const v=$('#view');v.width=CW;cx.imageSmoothingEnabled=false;img=cx.createImageData(CW,CH);wc.width=CW;wimg=wcx.createImageData(CW,CH);kcx.imageSmoothingEnabled=false}
-function fitTab(){if(document.body.classList.contains('ingame'))setCW(CH*innerWidth/Math.max(1,innerHeight));else setCW(320)}
+function fitTab(){const st=$('#stage');if(document.body.classList.contains('ingame')){setCW(CH*innerWidth/Math.max(1,innerHeight));return}
+ if(st){const top=st.getBoundingClientRect().top+scrollY;st.style.setProperty('--stH',Math.max(440,innerHeight-top-16)+'px');const w=st.clientWidth,h=st.clientHeight;setCW(h>0?clamp(Math.round(CH*w/h),240,560):320)}else setCW(320)}
+addEventListener('hashchange',()=>setTimeout(fitTab,30));addEventListener('load',()=>setTimeout(fitTab,60));setTimeout(fitTab,200);
 addEventListener('resize',fitTab);
 function blitK(){if(CW>=320){const sc=CW/320,h=Math.round(CH*sc);cx.drawImage(KCV,0,CH-h,CW,h)}else{cx.fillStyle='#78b4f8';cx.fillRect(0,0,CW,CH);cx.drawImage(KCV,Math.round((CW-320)/2),0)}}
 function kickBG(tm){if(kbgKey===tm&&KBG)return KBG;kbgKey=tm;const c=document.createElement('canvas');c.width=320;c.height=CH;const g=c.getContext('2d');let sd=7;const R=()=>(sd=(sd*16807)%2147483647)/2147483647;
@@ -3422,7 +3433,8 @@ function frame(now){const dt=Math.min(.05,(now-last)/1000);last=now;let V=null;
    if((V.rp|0)!==lastRp){const was=lastRp;lastRp=V.rp|0;if(was||REC.length>20){const fr=REC.filter(r=>r.t>now-3600).map(r=>r.V);if(fr.length>20)REP={at:now+900,fr,start:0}}}}
   if(REP&&V&&!['dead','tackle','live'].includes(V.ph))REP=null;
   if(REP&&now>=REP.at){if(!REP.start)REP.start=now;const i=Math.floor((now-REP.start)/1000*30);if(i>=REP.fr.length||(HIT.has('Space')||HIT.has('Enter'))&&now-REP.start>500){REP=null;HIT.delete('Space');HIT.delete('Enter')}else{const RV=REP.fr[i];lastSnd=RV.sn[0];if(RV.cr)lastCr=RV.cr[0];render(RV,dt);drawReplay(now);V=null}}
-  if(V||!REP||now<REP.at){render(V,dt);whipFX(now/1000)}touchUI();trUI();qcUI();drawLab(now/1000);drawLockers(now/1000);drawVault(now/1000);musicTick();drawMe(now/1000);drawHome(now/1000)}catch(err){console.error(err)}
+  const ingm=document.body.classList.contains('ingame'),showSt=ingm||PAGE==='play'||!!NET.role;frame.k=(frame.k|0)+1;
+  if((V||!REP||now<REP.at)&&showSt&&(M||NET.role||ingm||frame.k%2===0)){render(V,dt);whipFX(now/1000)}touchUI();trUI();qcUI();drawLab(now/1000);drawLockers(now/1000);drawVault(now/1000);musicTick();drawMe(now/1000);drawHome(now/1000)}catch(err){console.error(err)}
  requestAnimationFrame(frame)}
 requestAnimationFrame(frame);
 }
