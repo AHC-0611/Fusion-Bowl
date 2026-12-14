@@ -242,7 +242,7 @@ html.lock{overflow:hidden}
   <button class="ai" data-go="controls">CONTROLS</button>
  </nav>
  <p class="tiny">↑ ↓ CHOOSE · ENTER SELECT</p></div>
- <div class="hcoin" id="hCoin"></div><button class="hfr" data-go="franchise" id="hFr" aria-label="Franchise Mode (new)"><img id="hFrL" width="44" height="44" alt=""><span class="hfrt"><span>FUSION BOWL</span><b>FRANCHISE MODE</b></span><i class="newb">NEW!</i></button><button class="hfr hcr" data-go="career" id="hCr" aria-label="Career Mode (new)"><img id="hCrL" height="56" alt="" style="width:auto;height:56px;margin:-6px 0"><span class="hfrt"><span>FUSION BOWL</span><b>CAREER MODE</b></span><i class="newb">NEW!</i></button><div class="hver">VERSION 16.40</div></div>
+ <div class="hcoin" id="hCoin"></div><button class="hfr" data-go="franchise" id="hFr" aria-label="Franchise Mode (new)"><img id="hFrL" width="44" height="44" alt=""><span class="hfrt"><span>FUSION BOWL</span><b>FRANCHISE MODE</b></span><i class="newb">NEW!</i></button><button class="hfr hcr" data-go="career" id="hCr" aria-label="Career Mode (new)"><img id="hCrL" height="56" alt="" style="width:auto;height:56px;margin:-6px 0"><span class="hfrt"><span>FUSION BOWL</span><b>CAREER MODE</b></span><i class="newb">NEW!</i></button><div class="hver">VERSION 16.41</div></div>
 <header class="top"><h1>Fusion <b>Bowl</b></h1><nav><a href="#play">Play</a><a href="#packs">Packs</a><a href="#me">Create Player</a><a href="#locker">Customize</a><a href="#lab">Player Lab</a><a href="#team">My Players</a><a href="#trade" class="trl">Trade</a><a href="#teams">My Teams</a><a href="#book">Vault</a><a href="#controls">Controls</a><a href="#help">Help</a><a href="#recover">Recovery</a><a href="#credits" id="credL" class="credl">Credits</a></nav><button class="tmus musbtn" id="musH" title="Turn the music on or off">Music on</button><span class="tcoin" id="tCoin" title="Your coins"></span><button class="frbtn" id="frGo" title="Switch to Franchise Mode"><img class="frico" id="frIco" alt="">FRANCHISE MODE<i class="newb">NEW!</i></button><button class="frbtn" id="frBack" title="Go back to normal Fusion Bowl">BACK TO FUSION BOWL</button><button class="frbtn" id="crGo" title="Switch to Career Mode"><img class="frico" id="crIco" alt="">CAREER MODE<i class="newb">NEW!</i></button><button class="frbtn" id="crBack" title="Go back to normal Fusion Bowl">BACK TO FUSION BOWL</button></header>
 
 <style>
@@ -359,7 +359,7 @@ html{scroll-behavior:smooth}
     <div class="mgrp"><h3>On this computer</h3><div class="diffrow"><span>CPU difficulty</span><div class="seg" id="diffSeg"></div></div><div class="diffrow"><span>Quarter length</span><div class="seg" id="qlSeg"></div></div><div class="modes"><button class="btn hot" id="goCpu">1P vs CPU</button><button class="btn" id="goLocal">2P same keyboard</button><button class="btn" id="goTut">Tutorial</button><button class="btn" id="goTrain">Training field</button></div><button class="btn hot" id="poBtn"></button><p class="trophies" id="trophies"></p></div>
     <div class="mgrp"><h3>Online with a friend</h3><p class="mnote">One player hosts and reads out the 4-letter code. The other types it in and joins.</p>
     <details class="hsd"><summary>Host settings: 5 on 5, 4 quarters of 3 min</summary><div class="hostset"><label>Players per side<select id="hsSize"><option value="5">5 on 5</option><option value="7">7 on 7</option></select></label><label>Quarter length<select id="hsQL"><option value="60">1 min</option><option value="120">2 min</option><option value="180" selected>3 min</option><option value="300">5 min</option></select></label><select id="hsQ" hidden><option value="4" selected>4</option></select><label>Pass-rush wall<select id="hsWall"><option value="1">On</option><option value="0">Off</option></select></label></div></details><div class="online"><button class="btn" id="goHost">Host online</button><input id="code" maxlength="4" placeholder="CODE" aria-label="Room code"><button class="btn" id="goJoin">Join</button></div></div>
-    <p class="status" id="status" role="status"></p><p class="mver">Game version 16.40</p>
+    <p class="status" id="status" role="status"></p><p class="mver">Game version 16.41</p>
    </div>
   </div>
   <div class="ov" id="final" hidden><div class="final"><div class="wsign" id="wsign" hidden></div><h2 id="fbig"></h2><p id="fsmall"></p><div id="fpo"></div><div id="fstats"></div><div class="row"><button class="btn hot" id="again">Rematch</button><button class="btn" id="tomenu">Main menu</button></div></div></div>
@@ -1096,8 +1096,9 @@ function useSig(s,e){if(!M||M.tut!=null||M.ph!=='live'||!e||e.team!==s)return;co
 const hasPert=s=>M&&M.lu&&M.lu[s]&&M.lu[s].some(p=>p&&p.id==='code-mr-perticone');
 function pertLeft(s){if(!hasPert(s))return 0;M.pert=M.pert||[2,2];return M.pert[s]}
 function pertTargets(s){const o=1-s;return M.E.filter(e=>e.team===o&&!['QB','C'].includes(e.role))}
-function pertify(s,li){if(!M||M.ph!=='select'||pertLeft(s)<=0)return;const e=M.E.find(x=>x.li===li&&x.team===1-s);if(!e||['QB','C'].includes(e.role))return;const nm=pname(e.p),ins=(rnd()*3)|0;
- for(let q=0;q<6;q++)M.fx.push({x:e.x+(rnd()-.5)*2,z:e.z+(rnd()-.5)*2,t:q*.05,big:q<3?4+ins:2});M.out={team:1-s,li,n:1,nm};M.pert[s]--;buildEnts();M.pops=M.pops||[];M.pops.push({x:e.x,z:e.z,t:0,txt:['GUITAR SMASH!','TRUMPET BLAST!','FLUTE WHACK!'][ins],c:2});
+function pertify(s,li){if(!M||M.ph!=='select'||pertLeft(s)<=0)return;const e=M.E.find(x=>x.li===li&&x.team===1-s);if(!e||['QB','C'].includes(e.role))return;const nm=pname(e.p),ins=(rnd()*4)|0,INS=['GUITAR SMASH!','TRUMPET BLAST!','TUBA TAKEDOWN!','DRUM BONK!'];const pc=(M.lu[s]||[]).find(p=>p&&p.id==='code-mr-perticone');
+ for(let q=0;q<4;q++)M.fx.push({x:e.x+(rnd()-.5)*2,z:e.z+(rnd()-.5)*2,t:q*.05,big:2});M.out={team:1-s,li,n:1,nm};M.pert[s]--;buildEnts();M.pops=M.pops||[];M.pops.push({x:e.x,z:e.z,t:0,txt:INS[ins],c:2});
+ try{moment('pert',{pv:pc?pc.v:{sk:0},pt:M.tm[s],v:e.p.v||{},t:M.tm[1-s],ins,cap:'MR. PERTICONE: '+INS[ins],sub:nm+' is out of the stadium for this play.'})}catch(x){}
  flash(nm.toUpperCase()+' GOT PERTIFIED!');M.small=nm+' was blasted out of the stadium for this play.';sfx('slam');cheer(3);M.shake=.4;PERTO=0}
 let PERTO=0,pertKey='';
 function pertUI(V){const el=$('#pert');const H=humans();const s=!NET.role&&M&&V&&V.ph==='select'&&!ovHold()&&!(QSL&&performance.now()/1000-QSL.start<QD[QSL.k])?H.find(x=>pertLeft(x)>0):undefined;
@@ -2995,8 +2996,8 @@ try{$('#hFrL').src=PKEMB.gold}catch(e){}
 /* ================= MOMENT ANIMATIONS (draft, trade, signing, awards, titles, Hall of Fame) ================= */
 const MOQ=[];let MOA=null;const MOC=document.createElement('canvas');MOC.width=320;MOC.height=180;const MOG=MOC.getContext('2d');MOG.imageSmoothingEnabled=false;
 const MOS=document.createElement('canvas');MOS.width=34;MOS.height=46;const MOSG=MOS.getContext('2d',{willReadFrequently:true});
-const MOP={legend:10,unlock:9,hof:9,champ:8,draft:7,award:6,trade:5,sign:5,retire:6,starter:3};function moment(k,o){MOQ.push({k,o:o||{}});while(MOQ.length>2){let lo=0;MOQ.forEach((m,i)=>{if((MOP[m.k]||0)<(MOP[MOQ[lo].k]||0))lo=i});MOQ.splice(lo,1)}if(!MOA)moNext()}
-function moNext(){const n=MOQ.shift();if(!n){MOA=null;$('#moOv').hidden=true;return}MOA={...n,t0:performance.now()/1000,D:n.k==='hof'?7.5:n.k==='legend'?9.5:n.k==='unlock'?7:n.k==='draft'?5:4.2};$('#moOv').hidden=false;const skB=$('#moSkip');if(skB)skB.hidden=n.k==='legend';$('#moCap').textContent=n.o.cap||'';$('#moSub').textContent=n.o.sub||'';try{play(n.k==='hof'||n.k==='champ'?'td':'ok');crowd(n.k==='hof'||n.k==='champ'?3:2)}catch(e){}requestAnimationFrame(moTick)}
+const MOP={pert:8,legend:10,unlock:9,hof:9,champ:8,draft:7,award:6,trade:5,sign:5,retire:6,starter:3};function moment(k,o){MOQ.push({k,o:o||{}});while(MOQ.length>2){let lo=0;MOQ.forEach((m,i)=>{if((MOP[m.k]||0)<(MOP[MOQ[lo].k]||0))lo=i});MOQ.splice(lo,1)}if(!MOA)moNext()}
+function moNext(){const n=MOQ.shift();if(!n){MOA=null;$('#moOv').hidden=true;return}MOA={...n,t0:performance.now()/1000,D:n.k==='hof'?7.5:n.k==='pert'?3.8:n.k==='legend'?9.5:n.k==='unlock'?7:n.k==='draft'?5:4.2};$('#moOv').hidden=false;const skB=$('#moSkip');if(skB)skB.hidden=n.k==='legend';$('#moCap').textContent=n.o.cap||'';$('#moSub').textContent=n.o.sub||'';try{play(n.k==='hof'||n.k==='champ'?'td':'ok');crowd(n.k==='hof'||n.k==='champ'?3:2)}catch(e){}requestAnimationFrame(moTick)}
 function moSkip(force){if(MOA){if(MOA.k==='legend'&&!force)return;MOA.t0=-99}}
 function moMan(v,ti,o){MOSG.clearRect(0,0,34,46);drawPV(MOSG,17,44,{sh:2,sa:2,b:1,ab:1,h:1,hy:0,lk:0,sl:0,cl:0,num:0,...v,pose:o.pose||'',nosh:true},ti,o.fr||0,o.view||'front',o.dir||1,0);
  if(o.bare){const D=MOSG.getImageData(0,0,34,46),d=D.data;let top=46;for(let y=0;y<46&&top===46;y++)for(let x=0;x<34;x++)if(d[(y*34+x)*4+3]>10){top=y;break}const sk=hex(SKINS[clamp(v.sh|0,0,5)]);MOSG.clearRect(0,top,34,10);MOSG.fillStyle='#141418';MOSG.fillRect(12,top+1,10,9);MOSG.fillStyle=sk;MOSG.fillRect(13,top+2,8,7);MOSG.fillStyle=['#2a1a10','#141418','#5a3a1c'][(v.sh|0)%3];MOSG.fillRect(13,top+1,8,2);MOSG.fillStyle='#141418';if(o.view==='side')MOSG.fillRect(o.dir>0?18:15,top+4,1,1);else{MOSG.fillRect(15,top+4,1,1);MOSG.fillRect(19,top+4,1,1)}}
@@ -3023,6 +3024,28 @@ function moTick(){if(!MOA)return;const A=MOA,t=performance.now()/1000-A.t0,o=A.o
  else if(A.k==='sign'){moR(0,0,W,H,'#20283c');moLogo(ti,250,58,60);moR(40,118,240,8,'#6a4020');moR(48,126,10,54,'#4a2a10');moR(262,126,10,54,'#4a2a10');moR(110,108,70,12,'#f4f0dc');for(let i=0;i<4;i++)moR(116,111+i*2,40,1,'#aaa');
   moMan(v,ti,{view:'front'});moBlit(MOS,145,118,2);const pen=Math.min(1,Math.max(0,(t-.8)/1.6)),sx=118+pen*48+Math.sin(t*20)*2;moR(sx,104,2,8,'#141418');if(pen>0)for(let i=0;i<pen*48;i+=2)moR(118+i,117+Math.round(Math.sin(i*.6)*1.5),2,1,'#1c3cdc');
   if(t>2.6){MOG.font='9px '+PF;MOG.textAlign='center';MOG.fillStyle='#7f7';MOG.fillText('SIGNED!',145,40);moConfetti(t,30,[c1,c2,'#ffd23c'])}}
+ else if(A.k==='pert'){const sh=t>1.72&&t<2?Math.round(Math.sin(t*90)*3):0;g.save();g.translate(sh,0);
+  moR(-6,0,W+12,60,'#5c94fc');for(let y=40;y<78;y+=3)for(let x=-6;x<W+6;x+=3){const h=(x*7+y*13)%11;moR(x,y,2,2,['#e83c3c','#fcbc3c','#5cd8fc','#f8f8f8','#a85cfc','#3a3a4a'][h%6])}moR(-6,78,W+12,4,'#2a2a3a');
+  for(let y=82;y<H;y+=10)moR(-6,y,W+12,10,((y/10)|0)%2?'#2a8a2a':'#269026');for(const lx of[40,140,240])moR(lx,82,2,H-82,'rgba(255,255,255,.5)');
+  const ins=o.ins|0,run=Math.min(1,t/1.25),px=Math.round(30+run*170),py=158,sc=2,tx=232,ty=158;
+  const drawIns=(x,y,a)=>{g.save();g.translate(Math.round(x),Math.round(y));g.rotate(a);const B=(xx,yy,w,h,c)=>{g.fillStyle=c;g.fillRect(xx,yy,w,h)};
+   if(ins===0){B(-3,-30,6,22,'#141418');B(-2,-29,4,20,'#6b3a1a');B(-4,-34,8,5,'#141418');B(-3,-33,6,3,'#3a2010');B(-9,-9,18,20,'#141418');B(-8,-8,16,18,'#c0602a');B(-6,-6,12,4,'#e08040');B(-3,-1,6,6,'#141418');B(-1,-30,1,36,'#e8e8e8')}
+   else if(ins===1){B(-2,-26,4,24,'#141418');B(-1,-25,2,22,'#fcbc3c');B(-6,-34,12,9,'#141418');B(-5,-33,10,7,'#fcd050');B(-3,-31,6,3,'#fff2a0');B(-4,-12,8,3,'#a8700c');B(2,-18,3,3,'#a8700c')}
+   else if(ins===2){B(-10,-30,20,30,'#141418');B(-9,-29,18,28,'#d8a020');B(-6,-24,12,12,'#a8700c');B(-4,-22,8,8,'#d8a020');B(-14,-38,28,10,'#141418');B(-13,-37,26,8,'#fcd050');B(-9,-35,18,3,'#fff2a0')}
+   else{B(-10,-24,20,22,'#141418');B(-9,-23,18,20,'#d83c3c');B(-9,-23,18,4,'#f8f8f8');B(-9,-6,18,3,'#fcbc3c');for(let k=0;k<3;k++)B(-7+k*6,-19,2,13,'#fcbc3c');B(-1,-34,2,12,'#e8c890')}
+   g.restore()};
+  // target
+  if(t<1.75){moMan(v,ti,{view:'side',dir:-1,pose:t>1.3?'up':''});moBlit(MOS,tx,ty,sc)}
+  else{const q=t-1.75,fx2=tx+q*150,fy2=ty-q*190+q*q*30,ang=q*9;if(fy2>-60){moMan(v,ti,{view:'side',dir:-1});g.save();g.translate(Math.round(fx2),Math.round(fy2-46));g.rotate(ang);g.drawImage(MOS,-34,-46,68,92);g.restore()}
+   if(q<.5)for(let k=0;k<10;k++){const a=k/10*Math.PI*2,r=8+q*80;moR(tx-8+Math.cos(a)*r,ty-50+Math.sin(a)*r,3,3,k%2?'#fff36a':'#fff')}}
+  // perticone
+  const pti=o.pt|0,pv=o.pv||{},up=t>2.2;moMan(pv,pti,{view:'side',dir:1,fr:t<1.25?Math.floor(t*12)%4:0,pose:up?'up':''});moBlit(MOS,px,py,sc);
+  const wind=t<1.25?1.1:t<1.6?1.1-2.5*(t-1.25)/.35:t<1.75?-1.4+3.2*(t-1.6)/.15:t<2.2?1.8:-.4;const hx=px+(t<1.25?14:10),hy=py-(t<1.25?30:t<1.6?30+18*(t-1.25)/.35:48);drawIns(hx+(up?-4:0),hy+(up?-14:0),up?0:wind);
+  if(t>=1.72&&t<1.9){moR(-6,0,W+12,H,'rgba(255,255,255,'+(1-(t-1.72)/.18)*.8+')')}
+  if(t>1.75&&t<2.6){const q=t-1.75,s2=12+q*20;for(let k=0;k<8;k++){const a=k/8*Math.PI*2+.3;moR(tx-6+Math.cos(a)*s2,ty-56+Math.sin(a)*s2*.7,4,4,'#fcbc3c')}MOG.font='14px '+PF;MOG.textAlign='center';MOG.fillStyle='#000';MOG.fillText(['SMASH!','BLAST!','BWOMP!','BONK!'][ins],tx-9,ty-84);MOG.fillStyle='#fff36a';MOG.fillText(['SMASH!','BLAST!','BWOMP!','BONK!'][ins],tx-10,ty-85)}
+  if(!A.snd&&t>1.72){A.snd=1;try{sfx('slam');cheer(3);[392,330,262].forEach((f,i)=>tone(f,.12,'square',.05,undefined,i*.1))}catch(e){}}
+  if(t>2.6){MOG.font='10px '+PF;MOG.textAlign='center';MOG.fillStyle='#000';MOG.fillText('PERTIFIED!',161,31);MOG.fillStyle=Math.floor(t*6)%2?'#fcbc3c':'#fff';MOG.fillText('PERTIFIED!',160,30)}
+  g.restore()}
  else if(A.k==='legend'){const GD='#fcbc3c',sh=t>1.05&&t<1.25?Math.round(Math.sin(t*90)*3):t>3.2&&t<3.6?Math.round(Math.sin(t*80)*4):t>4.4&&t<4.7?Math.round(Math.sin(t*90)*3):0;g.save();g.translate(sh,0);
   moR(-6,0,W+12,H,'#05040a');
   if(!moTick.ang){const a=new Float32Array(160*90);for(let y=0;y<90;y++)for(let x=0;x<160;x++)a[y*160+x]=Math.atan2(y-48,x-80);moTick.ang=a;moTick.rc=document.createElement('canvas');moTick.rc.width=160;moTick.rc.height=90}
