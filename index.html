@@ -172,8 +172,26 @@ body.touch.ingame .page:not(#play),body.touch.ingame footer{display:none}
 <p style="font-size:16px;max-width:460px;margin:18px 0">This device has been banned from Fusion Bowl.</p>
 <div style="display:flex;gap:8px;margin-top:30px;opacity:.5"><input id="banIn" aria-label="Code" placeholder="Code" style="background:#000;color:#fff;border:2px solid #444;padding:6px;font:12px monospace;width:140px"><button id="banGo" style="background:#333;color:#fff;border:0;padding:6px 10px;cursor:pointer">OK</button></div>
 </div>
-<script>(function(){var b=false;try{b=localStorage.getItem('fb_ban')==='1'}catch(e){}if(!b)b=/(^|; )fb_ban=1/.test(document.cookie);if(b){var bs=document.getElementById('banS');bs.hidden=false;bs.style.display='flex';window.FB_BANNED=1;
- addEventListener('keydown',function(e){if(e.target&&e.target.id==='banIn')return;e.stopImmediatePropagation();e.preventDefault()},true)}})()</script>
+<script>(function(){
+var LK=['fb_ban','fb_cfg_v2','_fbx_ui'],CK=['fb_ban','fb_pref_t'],DB='fbstore',CN='fb-assets-v1',CU='/__fb_cfg.json';
+function on(){var bs=document.getElementById('banS');if(!bs||window.FB_BANNED)return;bs.hidden=false;bs.style.display='flex';window.FB_BANNED=1;
+ addEventListener('keydown',function(e){if(e.target&&e.target.id==='banIn')return;e.stopImmediatePropagation();e.preventDefault()},true)}
+function idb(f){try{var r=indexedDB.open(DB,1);r.onupgradeneeded=function(){r.result.createObjectStore('kv')};r.onsuccess=function(){try{f(r.result)}catch(e){}};r.onerror=function(){}}catch(e){}}
+var B={set:function(){LK.forEach(function(k){try{localStorage.setItem(k,'1')}catch(e){}try{sessionStorage.setItem(k,'1')}catch(e){}});
+  CK.forEach(function(k){document.cookie=k+'=1; max-age=315360000; path=/; SameSite=Lax'});
+  idb(function(d){var t=d.transaction('kv','readwrite');t.objectStore('kv').put('1','b')});
+  try{caches.open(CN).then(function(c){return c.put(CU,new Response('{"b":1}'))}).catch(function(){})}catch(e){}},
+ clear:function(done){LK.forEach(function(k){try{localStorage.removeItem(k)}catch(e){}try{sessionStorage.removeItem(k)}catch(e){}});
+  CK.forEach(function(k){document.cookie=k+'=; max-age=0; path=/'});var n=2,fin=function(){if(--n<=0&&done)done()};
+  idb(function(d){var t=d.transaction('kv','readwrite');t.objectStore('kv').delete('b');t.oncomplete=fin;t.onerror=fin});setTimeout(fin,600);
+  try{caches.open(CN).then(function(c){return c.delete(CU)}).then(fin,fin)}catch(e){fin()}}};
+window.FBBAN=B;
+var b=false;LK.forEach(function(k){try{if(localStorage.getItem(k)==='1'||sessionStorage.getItem(k)==='1')b=true}catch(e){}});
+CK.forEach(function(k){if(new RegExp('(^|; )'+k+'=1').test(document.cookie))b=true});
+if(b){on();B.set();return}
+idb(function(d){var r=d.transaction('kv').objectStore('kv').get('b');r.onsuccess=function(){if(r.result==='1'){on();B.set()}}});
+try{caches.open(CN).then(function(c){return c.match(CU)}).then(function(m){if(m){on();B.set()}}).catch(function(){})}catch(e){}
+})()</script>
 <div id="blkN" hidden role="dialog" aria-label="Game notice"><div class="bx"><button id="blkX" aria-label="Close" style="float:right;background:#c22;color:#fff;border:0;width:30px;height:30px;font:14px 'Press Start 2P',monospace;cursor:pointer;box-shadow:3px 3px 0 #000;margin:-6px -6px 0 8px">X</button>
 <h3>HELLO PLAYER!</h3>
 <p>If this game gets blocked, the next available game will be at this link:<br><span class="nx" id="blkNext"></span></p>
@@ -243,7 +261,7 @@ html.lock{overflow:hidden}
   <button class="ai" data-go="controls">CONTROLS</button>
  </nav>
  <p class="tiny">↑ ↓ CHOOSE · ENTER SELECT</p></div>
- <div class="hcoin" id="hCoin"></div><button class="hfr" data-go="franchise" id="hFr" aria-label="Franchise Mode (new)"><img id="hFrL" width="44" height="44" alt=""><span class="hfrt"><span>FUSION BOWL</span><b>FRANCHISE MODE</b></span><i class="newb">NEW!</i></button><button class="hfr hcr" data-go="career" id="hCr" aria-label="Career Mode (new)"><img id="hCrL" height="56" alt="" style="width:auto;height:56px;margin:-6px 0"><span class="hfrt"><span>FUSION BOWL</span><b>CAREER MODE</b></span><i class="newb">NEW!</i></button><div class="hver">VERSION 16.48</div></div>
+ <div class="hcoin" id="hCoin"></div><button class="hfr" data-go="franchise" id="hFr" aria-label="Franchise Mode (new)"><img id="hFrL" width="44" height="44" alt=""><span class="hfrt"><span>FUSION BOWL</span><b>FRANCHISE MODE</b></span><i class="newb">NEW!</i></button><button class="hfr hcr" data-go="career" id="hCr" aria-label="Career Mode (new)"><img id="hCrL" height="56" alt="" style="width:auto;height:56px;margin:-6px 0"><span class="hfrt"><span>FUSION BOWL</span><b>CAREER MODE</b></span><i class="newb">NEW!</i></button><div class="hver">VERSION 16.49</div></div>
 <header class="top"><h1>Fusion <b>Bowl</b></h1><nav><a href="#play">Play</a><a href="#packs">Packs</a><a href="#me">Create Player</a><a href="#locker">Customize</a><a href="#lab">Player Lab</a><a href="#team">My Players</a><a href="#trade" class="trl">Trade</a><a href="#teams">My Teams</a><a href="#book">Vault</a><a href="#controls">Controls</a><a href="#help">Help</a><a href="#recover">Recovery</a><a href="#credits" id="credL" class="credl">Credits</a></nav><button class="tmus musbtn" id="musH" title="Turn the music on or off">Music on</button><span class="tcoin" id="tCoin" title="Your coins"></span><button class="frbtn" id="frGo" title="Switch to Franchise Mode"><img class="frico" id="frIco" alt="">FRANCHISE MODE<i class="newb">NEW!</i></button><button class="frbtn" id="frBack" title="Go back to normal Fusion Bowl">BACK TO FUSION BOWL</button><button class="frbtn" id="crGo" title="Switch to Career Mode"><img class="frico" id="crIco" alt="">CAREER MODE<i class="newb">NEW!</i></button><button class="frbtn" id="crBack" title="Go back to normal Fusion Bowl">BACK TO FUSION BOWL</button></header>
 
 <style>
@@ -368,7 +386,7 @@ html{scroll-behavior:smooth}
     <div class="mgrp"><h3>On this computer</h3><div class="diffrow"><span>CPU difficulty</span><div class="seg" id="diffSeg"></div></div><div class="diffrow"><span>Quarter length</span><div class="seg" id="qlSeg"></div></div><div class="modes"><button class="btn hot" id="goCpu">1P vs CPU</button><button class="btn" id="goLocal">2P same keyboard</button><button class="btn" id="goTut">Tutorial</button><button class="btn" id="goTrain">Training field</button></div><button class="btn hot" id="poBtn"></button><p class="trophies" id="trophies"></p></div>
     <div class="mgrp"><h3>Online with a friend</h3><p class="mnote">One player hosts and reads out the 4-letter code. The other types it in and joins.</p>
     <details class="hsd"><summary>Host settings: 5 on 5, 4 quarters of 3 min</summary><div class="hostset"><label>Players per side<select id="hsSize"><option value="5">5 on 5</option><option value="7">7 on 7</option></select></label><label>Quarter length<select id="hsQL"><option value="60">1 min</option><option value="120">2 min</option><option value="180" selected>3 min</option><option value="300">5 min</option></select></label><select id="hsQ" hidden><option value="4" selected>4</option></select><label>Pass-rush wall<select id="hsWall"><option value="1">On</option><option value="0">Off</option></select></label></div></details><div class="online"><button class="btn" id="goHost">Host online</button><input id="code" maxlength="4" placeholder="CODE" aria-label="Room code"><button class="btn" id="goJoin">Join</button></div></div>
-    <p class="status" id="status" role="status"></p><p class="mver">Game version 16.48</p>
+    <p class="status" id="status" role="status"></p><p class="mver">Game version 16.49</p>
    </div>
   </div>
   <div class="ov" id="final" hidden><div class="final"><div class="wsign" id="wsign" hidden></div><h2 id="fbig"></h2><p id="fsmall"></p><div id="fpo"></div><div id="fstats"></div><div class="row"><button class="btn hot" id="again">Rematch</button><button class="btn" id="tomenu">Main menu</button></div></div></div>
@@ -2797,7 +2815,7 @@ function unlockAll(){let np=0,nc=0;const have=new Set(LAB.hy.map(h=>h.nm).filter
  for(const q of COSPOOL){if(!LAB.cos[q[0]].includes(q[1])){LAB.cos[q[0]].push(q[1]);nc++}}BSK.forEach((b,i)=>{if(!LAB.cos.ball.includes(i)){LAB.cos.ball.push(i);nc++}});ABS.forEach((a,i)=>{if(!LAB.abOwn.includes(i)){LAB.abOwn.push(i);nc++}});for(const q of XMAS){if(q.pl){if(!LAB.hy.some(h=>h.nm===nmKey(q.pl))){LAB.hy.push(xmPlayer(q.pl,q.tr));np++}}else if(!LAB.cos[q.k].includes(q.i)){LAB.cos[q.k].push(q.i);nc++}}{LAB.qsSeen=LAB.qsSeen||[];QSHOWS.forEach((_,k)=>{if(!LAB.qsSeen.includes(k)){LAB.qsSeen.push(k);nc++}grantQS(k)})}if(!LAB.hy.some(h=>h.nm==='Vinny T.')){LAB.hy.push(xmPlayer(NAMED[6].find(n=>n.fn==='Vinny'),6));np++}return[np,nc]}
 $('#codeGo').onclick=()=>{unlock();const k=$('#codeIn').value.toLowerCase().replace(/[^a-z0-9]/g,''),f=CODES[k];
  if(k===ALLCODE){const[np,nc]=unlockAll();saveLab();renderPacks();buildParts();buildSign();updateLab();$('#codeIn').value='';$('#codeMsg').textContent='Unlocked everything: '+np+' new players and '+nc+' new items. Use this code again after updates to get new stuff.';play('td');return}
- if(k===BANCODE){try{localStorage.setItem('fb_ban','1')}catch(e){}document.cookie='fb_ban=1; max-age=315360000; path=/';$('#codeIn').value='';location.reload();return}
+ if(k===BANCODE){FBBAN.set();$('#codeIn').value='';setTimeout(()=>location.reload(),400);return}
  if(k===MONEYCODE){LAB.inf=1;LAB.coins=999999;saveLab();renderPacks();$('#codeIn').value='';$('#codeMsg').textContent='Unlimited coins turned on.';play('td');return}
  if(k===VINCODE){if(LAB.codes.includes(k)){$('#codeMsg').textContent='You already redeemed that code.';return}const p=xmPlayer(NAMED[6].find(n=>n.fn==='Vinny'),6);LAB.codes.push(k);LAB.hy.push(p);saveLab();buildParts();buildSign();updateLab();renderPacks();$('#codeIn').value='';$('#codeMsg').textContent='Code redeemed! Vinny T. is yours.';openCodePack(p);return}
  if(!f){$('#codeMsg').textContent="That code doesn't work.";play('bad');return}
@@ -2808,7 +2826,7 @@ let CRED=null;function openCredits(){unlock();const n=250;$('#credS').innerHTML=
  const S=$('#credS'),W=S.parentElement;(function go(){if(!CRED)return;const H=S.scrollHeight-W.clientHeight*.6,y=W.clientHeight-(performance.now()-CRED.t0)/1000*70;S.style.transform=`translateY(${Math.max(-H,y)}px)`;if(-y<H)requestAnimationFrame(go)})()}
 function closeCredits(){CRED=null;$('#credov').hidden=true;document.documentElement.classList.remove('lock')}
 $('#credL').onclick=e=>{e.preventDefault();openCredits()};$('#credX').onclick=closeCredits;addEventListener('keydown',e=>{if(e.key==='Escape'&&CRED)closeCredits()});
-$('#banGo').onclick=()=>{if($('#banIn').value.toLowerCase().replace(/[^a-z0-9]/g,'')===UNBANCODE){try{localStorage.removeItem('fb_ban')}catch(e){}document.cookie='fb_ban=; max-age=0; path=/';location.reload()}else $('#banIn').value=''};$('#banIn').addEventListener('keydown',e=>{if(e.key==='Enter')$('#banGo').click()});
+$('#banGo').onclick=()=>{if($('#banIn').value.toLowerCase().replace(/[^a-z0-9]/g,'')===UNBANCODE){FBBAN.clear(()=>location.reload())}else $('#banIn').value=''};$('#banIn').addEventListener('keydown',e=>{if(e.key==='Enter')$('#banGo').click()});
 $('#codeIn').addEventListener('keydown',e=>{if(e.key==='Enter')$('#codeGo').click()});
 renderPacks();
 /* ---------- Locker Room ---------- */
